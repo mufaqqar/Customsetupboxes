@@ -3,7 +3,7 @@ import React from 'react'
 import { Products } from '@/data/Products'
 import ProductBox from '../Product/ProductBox'
 
-const FeaturedProducts = ({ categories }: any) => {
+const FeaturedProducts = () => {
     const items = Products.slice(0, 8)
     return (
         <section className='py-10'>

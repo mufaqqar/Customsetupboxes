@@ -78,11 +78,10 @@ export default function PackagingGallery() {
 
                     </h2>
                     <p className='mx-auto mt-2 max-w-4/5 text-lg text-desc sm:text-lg text-center'>
-                        Elevate your packaging with stunning premium finishes that enhance appeal and sophistication. From gold and silver foils to holographic effects,<br className='hidden sm:block' />
-                        our high-quality finishing options ensure a luxurious, eye-catching presentation that leaves a lasting impression.
+                        Explore a selection of recent packaging projects, from compact cosmetic cartons to bold retail mailers. Each design shows how structure, print and finishing can work together to give a product a distinctive look.
                     </p>
                     <Link href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" className="text-base font-medium text-primary text-center max-w-fit mx-auto mt-2 flex">
-                        Follow Us On Instagram: @RefinePackaging
+                        Follow Us On Instagram: @RayCustomBoxes
                     </Link>
                 </div>
                 <div className="grid grid-cols-2 items-start gap-3 sm:gap-5 md:grid-cols-4 mt-10">

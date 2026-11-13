@@ -15,8 +15,7 @@ const Sustainable = () => {
                         Better Packaging Choices
                     </h2>
                     <p className='mt-2 text-lg text-desc sm:text-lg md:text-left text-center'>
-                        At Ray Custom Boxes, we specialize in crafting innovative, high-quality packaging solutions that enhance brand identity.
-                        Our focus on sustainability, precision, and creativity ensures your packaging leaves a lasting impact in the competitive market.
+                        Ray Custom Boxes helps brands choose packaging that is easier to recycle, right-sized for the product and produced with responsible paper sourcing in mind. We believe a box should protect what is inside without leaving behind more waste than necessary.
                     </p>
                     <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
                         {sustainabilityFeatures.map((item) => {

@@ -5,7 +5,7 @@ export const blogs = [
     img: "/images/post.jpeg",
     title: "How to Choose the Right Box",
     category: "Featured",
-    excerpt: "Any type of business — whether it’s focused on ecommerce, retail, technology, or services — can benefit from publishing and maintaining a blog. By writing about topics that resonate with your audience and incorporating optimization tactics your business can experience a variety of benefits that result from having a blog.",
+    excerpt: "Compare corrugated mailers, folding cartons and rigid boxes, and learn how product weight, fragility and sales channel should shape your choice.",
   },
   {
     id: 2,
@@ -13,7 +13,7 @@ export const blogs = [
     img: "/images/post2.jpg",
     title: "Step-by-Step Packaging Guide",
     category: "Step-By-Step Guides",
-    excerpt: "Any type of business — whether it’s focused on ecommerce, retail, technology, or services — can benefit from publishing and maintaining a blog. By writing about topics that resonate with your audience and incorporating optimization tactics your business can experience a variety of benefits that result from having a blog.",
+    excerpt: "A practical walkthrough of the packaging process, from measuring your product and choosing materials to approving artwork and planning a production run.",
   },
   {
     id: 3,
@@ -21,7 +21,7 @@ export const blogs = [
     img: "/images/post.jpeg",
     title: "Retail Packaging Tips",
     category: "Retail Packaging",
-    excerpt: "Any type of business — whether it’s focused on ecommerce, retail, technology, or services — can benefit from publishing and maintaining a blog. By writing about topics that resonate with your audience and incorporating optimization tactics your business can experience a variety of benefits that result from having a blog.",
+    excerpt: "Simple ways to improve shelf presence, protect products in store and create retail packaging that encourages shoppers to pick your brand up.",
   },
   {
     id: 4,
@@ -29,7 +29,7 @@ export const blogs = [
     img: "/images/post2.jpg",
     title: "Custom Box Design Ideas",
     category: "Box Customization",
-    excerpt: "Any type of business — whether it’s focused on ecommerce, retail, technology, or services — can benefit from publishing and maintaining a blog. By writing about topics that resonate with your audience and incorporating optimization tactics your business can experience a variety of benefits that result from having a blog.",
+    excerpt: "Design ideas for layout, colour, typography and finishing that help a custom box look distinctive without compromising structure or printability.",
   },
   {
     id: 5,
@@ -37,7 +37,7 @@ export const blogs = [
     img: "/images/post.jpeg",
     title: "Packaging Glossary Explained",
     category: "Packaging Glossary",
-    excerpt: "Any type of business — whether it’s focused on ecommerce, retail, technology, or services — can benefit from publishing and maintaining a blog. By writing about topics that resonate with your audience and incorporating optimization tactics your business can experience a variety of benefits that result from having a blog.",
+    excerpt: "A plain-English glossary of common packaging terms, from dielines and bleeds to GSM, flute profiles and finishing techniques.",
   },
   {
     id: 6,
@@ -45,6 +45,6 @@ export const blogs = [
     img: "/images/post2.jpg",
     title: "Creative Packaging Inspiration",
     category: "Inspiration",
-    excerpt: "Any type of business — whether it’s focused on ecommerce, retail, technology, or services — can benefit from publishing and maintaining a blog. By writing about topics that resonate with your audience and incorporating optimization tactics your business can experience a variety of benefits that result from having a blog.",
+    excerpt: "Fresh packaging concepts for small brands, including minimal cartons, bold mailers and premium unboxing details you can adapt to your product.",
   },
 ];
