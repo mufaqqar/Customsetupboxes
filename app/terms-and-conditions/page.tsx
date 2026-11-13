@@ -13,7 +13,7 @@ export default function TermsAndConditionsPage() {
         <main className="bg-background">
             <PageHero
                 title="Terms & Conditions"
-                subtitle="These terms apply to your use of this website and to any quote, order or purchase with Ray Custom Boxes (Erixum Packaging)."
+                subtitle="These terms apply to your use of this website and to any quote, order or purchase with Ray Custom Boxes."
                 crumbs={[{ label: "Terms & Conditions" }]}
             />
 
@@ -68,7 +68,7 @@ export default function TermsAndConditionsPage() {
                     {
                         heading: "Governing law",
                         paragraphs: [
-                            "These terms are governed by the laws of the State of Texas, United States, without regard to conflict of law rules. Any disputes will be resolved in the courts of Tarrant County, Texas.",
+                            "These terms are governed by the laws of the State of Texas, United States, without regard to conflict of law rules. Any disputes will be resolved in the courts of Travis County, Texas.",
                         ],
                     },
                 ]}

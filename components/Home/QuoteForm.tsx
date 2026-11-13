@@ -406,16 +406,16 @@ export default function QuoteForm() {
                         </p>
                         <div className="mt-3 space-y-3 text-[10px] text-slate-300">
                             <a
-                                href="tel:+18005588047"
+                                href="tel:+15555550100"
                                 className="flex items-center gap-2 hover:text-white"
                             >
-                                <FiPhone size={13} /> 800 558 8047
+                                <FiPhone size={13} /> (555) 555-0100
                             </a>
                             <a
-                                href="mailto:sales@erixumpackaging.com"
+                                href="mailto:sales@raycustomboxes.com"
                                 className="flex items-center gap-2 hover:text-white"
                             >
-                                <FiMessageCircle size={13} /> sales@erixumpackaging.com
+                                <FiMessageCircle size={13} /> sales@raycustomboxes.com
                             </a>
                             <p className="flex items-center gap-2">
                                 <FiClock size={13} /> Mon – Fri: 9 AM – 5 PM

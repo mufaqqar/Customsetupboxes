@@ -8,7 +8,7 @@ import Faqs from "@/components/Home/Faqs";
 export const metadata: Metadata = {
     title: "Contact Us | Ray Custom Boxes",
     description:
-        "Talk to our packaging experts for custom boxes, printed packaging and design support. Call 800 558 8047, email sales@erixumpackaging.com or visit us in Fort Worth, TX.",
+        "Talk to our packaging experts for custom boxes, printed packaging and design support. Call (555) 555-0100, email sales@raycustomboxes.com or visit us in Austin, TX.",
 };
 
 export default function ContactUsPage() {

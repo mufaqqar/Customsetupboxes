@@ -38,26 +38,26 @@ const quickLinks = [
 const socialLinks = [
   {
     label: "Facebook",
-    href: "https://facebook.com",
+    href: "https://www.facebook.com/",
     icon: FaFacebookF,
     className: "bg-[#1877F2]",
   },
   {
     label: "Instagram",
-    href: "https://instagram.com",
+    href: "https://www.instagram.com/",
     icon: FaInstagram,
     className:
       "bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600",
   },
   {
     label: "Pinterest",
-    href: "https://pinterest.com",
+    href: "https://www.pinterest.com/",
     icon: FaPinterestP,
     className: "bg-[#BD081C]",
   },
   {
     label: "YouTube",
-    href: "https://youtube.com",
+    href: "https://www.youtube.com/",
     icon: FaYoutube,
     className: "bg-[#FF0000]",
   },
@@ -103,7 +103,7 @@ export default function Footer() {
             <Link href="/" aria-label="Home">
               <Image
                 src="/images/whitelogo.png"
-                alt="RayCustom Packaging"
+                alt="Ray Custom Boxes"
                 width={250}
                 height={90}
                 priority
@@ -196,34 +196,34 @@ export default function Footer() {
               <li className="flex items-start gap-[9px]">
                 <FaPhoneAlt className="mt-[2px] shrink-0 text-[14px] text-white" />
                 <a
-                  href="tel:+18177042917"
+                  href="tel:+15555550100"
                   className="transition-colors hover:text-white/75"
                 >
-                  (817)-704-2917
+                  (555) 555-0100
                 </a>
               </li>
 
               <li className="flex items-start gap-[9px]">
                 <FaEnvelope className="mt-[2px] shrink-0 text-[14px] text-white" />
                 <a
-                  href="mailto:sales@erixumpackaging.com"
+                  href="mailto:sales@raycustomboxes.com"
                   className="break-all transition-colors hover:text-white/75"
                 >
-                  sales@erixumpackaging.com
+                  sales@raycustomboxes.com
                 </a>
               </li>
 
               <li className="flex items-start gap-[10px]">
                 <FaMapMarkerAlt className="mt-[2px] shrink-0 text-base text-white" />
                 <a
-                  href="https://maps.google.com/?q=4500+Mercantile+Plaza+Suite+300+Fort+Worth+TX+76137"
+                  href="https://maps.google.com/?q=500+W+2nd+Street+Austin+TX+78701"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="transition-colors hover:text-white/75"
                 >
-                  4500 Mercantile Plaza, Suite 300
+                  500 W 2nd Street
                   <br />
-                  Fort Worth, TX 76137 United
+                  Austin, TX 78701 United
                   <br />
                   States
                 </a>
@@ -235,7 +235,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="flex flex-col items-center justify-between gap-5 border-t border-RC_border py-[15px] sm:flex-row sm:gap-4">
           <p className="text-center text-[12px] leading-5 text-white sm:text-left">
-            All rights reserved Ray Custom Packaging © 2026
+            All rights reserved Ray Custom Boxes © 2026
           </p>
 
           {/* Payment methods */}

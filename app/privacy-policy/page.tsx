@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
 
             <PolicyContent
                 updated="October 22, 2026"
-                intro="Ray Custom Boxes (Ray Custom Packaging) respects your privacy. This Privacy Policy describes how we collect, use, disclose and safeguard information when you visit raycustomboxes.com or submit an enquiry through our site."
+                intro="Ray Custom Boxes respects your privacy. This Privacy Policy describes how we collect, use, disclose and safeguard information when you visit raycustomboxes.com or submit an enquiry through our site."
                 sections={[
                     {
                         heading: "Information we collect",
@@ -61,7 +61,7 @@ export default function PrivacyPolicyPage() {
                     {
                         heading: "Your rights",
                         paragraphs: [
-                            "Depending on your location, you may have rights to access, correct, delete or restrict use of your personal information. To make a request, email sales@erixumpackaging.com.",
+                            "Depending on your location, you may have rights to access, correct, delete or restrict use of your personal information. To make a request, email sales@raycustomboxes.com.",
                         ],
                     },
                 ]}

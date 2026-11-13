@@ -6,22 +6,22 @@ const contactCards = [
     {
         icon: FaPhoneAlt,
         title: "Call Us",
-        lines: ["(817) 704-2917", "800 558 8047"],
-        href: "tel:8005588047",
+        lines: ["(555) 555-0100"],
+        href: "tel:+15555550100",
         action: "Request a Call Back",
     },
     {
         icon: FaEnvelope,
         title: "Email Us",
-        lines: ["sales@erixumpackaging.com"],
-        href: "mailto:sales@erixumpackaging.com",
+        lines: ["sales@raycustomboxes.com"],
+        href: "mailto:sales@raycustomboxes.com",
         action: "Send an Email",
     },
     {
         icon: FaMapMarkerAlt,
         title: "Visit Us",
-        lines: ["4500 Mercantile Plaza, Suite 300", "Fort Worth, TX 76137, United States"],
-        href: "https://maps.google.com/?q=4500+Mercantile+Plaza+Suite+300+Fort+Worth+TX+76137",
+        lines: ["500 W 2nd Street", "Austin, TX 78701, United States"],
+        href: "https://maps.google.com/?q=500+W+2nd+Street+Austin+TX+78701",
         action: "Get Directions",
     },
     {
@@ -74,7 +74,7 @@ export default function ContactInfo() {
             <div className="flex-1 overflow-hidden rounded-[12px] border border-RC_border bg-white shadow-[0_6px_20px_rgb(0,0,0,0.04)]">
                 <iframe
                     title="Ray Custom Boxes location on Google Maps"
-                    src="https://www.google.com/maps?q=4500+Mercantile+Plaza+Suite+300+Fort+Worth+TX+76137&output=embed"
+                    src="https://www.google.com/maps?q=500+W+2nd+Street+Austin+TX+78701&output=embed"
                     width="100%"
                     height="320"
                     loading="lazy"

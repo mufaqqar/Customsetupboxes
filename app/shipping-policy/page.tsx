@@ -51,7 +51,7 @@ export default function ShippingPolicyPage() {
                     {
                         heading: "International shipping",
                         paragraphs: [
-                            "At this time, we primarily ship within the United States. If you need delivery outside the US, contact sales@erixumpackaging.com to discuss options.",
+                            "At this time, we primarily ship within the United States. If you need delivery outside the US, contact sales@raycustomboxes.com to discuss options.",
                         ],
                     },
                 ]}

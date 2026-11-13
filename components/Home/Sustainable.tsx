@@ -15,7 +15,7 @@ const Sustainable = () => {
                         Better Packaging Choices
                     </h2>
                     <p className='mt-2 text-lg text-desc sm:text-lg md:text-left text-center'>
-                        At Custom Fit Boxes, we specialize in crafting innovative, high-quality packaging solutions that enhance brand identity.
+                        At Ray Custom Boxes, we specialize in crafting innovative, high-quality packaging solutions that enhance brand identity.
                         Our focus on sustainability, precision, and creativity ensures your packaging leaves a lasting impact in the competitive market.
                     </p>
                     <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
