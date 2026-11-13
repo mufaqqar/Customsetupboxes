@@ -11,12 +11,13 @@ const CTA = () => {
                 </div>
                 <div className='md:w-1/2 w-full'>
                     <h2 className='md:text-5xl text-4xl leading-tight font-semibold text-primary'>
-                        Packaging that protects
-                        the environment.
+                        Packaging built
+                        to waste less.
                     </h2>
                     <p className='lg:text-lg text-base font-normal text-desc mt-6'>
-                        Ecological properties are a set of characteristics
-                        related to the sustainability of packaging.
+                        We help you choose right-sized dimensions, recyclable board
+                        and finishing that keeps packaging practical without adding
+                        unnecessary material.
                     </p>
                     <div className='flex md:flex-row flex-col gap-5 items-center mt-10'>
                         <Link href="/request-quote" className='text-base font-semibold text-white hover:text-primary border border-white hover:border-primary bg-primary hover:bg-transparent rounded-md md:w-60 w-full whitespace-nowrap h-12 duration-300 inline-flex items-center justify-center gap-2.5'>

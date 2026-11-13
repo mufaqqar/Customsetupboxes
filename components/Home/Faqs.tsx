@@ -8,42 +8,42 @@ const faqsData = [
   {
     question: 'Can I get suitable design recommendations for my custom boxes?',
     answer:
-      "Our skilled designers are on hand to recommend the most suitable designs for your custom boxes, tailoring them according to your specifications. With our team's support, you can confidently display your products in a manner that draws in customers.",
+      "Yes. Tell us what you are packaging and where it will be sold, and our design team can suggest a structure, board grade and print approach that fits. We can also prepare a dieline so your artwork is set up correctly before production.",
   },
   {
     question: 'Can I customize my box design?',
     answer:
-      'Yes, we offer full customization, including size, shape, printing, and finishing options to match your product and brand requirements.',
+      'Absolutely. Size, structure, material, printing and finishing can all be adjusted to suit your product and brand. If you already have artwork, we will check it against the dieline before printing.',
   },
   {
     question: 'What is your minimum order quantity?',
     answer:
-      'Our minimum order quantity is flexible depending on the product type, box size, and customization requirements. Contact our team for a quote tailored to your needs.',
+      'Minimum order quantities depend on the box style, size and finishing you choose. Share a few details and we will confirm the smallest run available for your project.',
   },
   {
     question: 'How long does production take?',
     answer:
-      'Production usually takes 7–12 working days after design approval. Delivery time may vary depending on your location and order specifications.',
+      'Most orders move into production within 7 to 12 working days after artwork approval. Transit time then depends on your location and the delivery method.',
   },
   {
     question: 'What materials are used in your packaging?',
     answer:
-      'We use premium-quality cardboard, kraft paper, and corrugated materials, with printing and finishing options to suit your packaging needs.',
+      'We work with corrugated board, kraft paper, folding carton board and rigid greyboard, plus recycled-content options. Your product weight and sales channel usually determine the best choice.',
   },
   {
     question: 'Can I get a sample before placing a bulk order?',
     answer:
-      'Yes, sample options may be available depending on your packaging requirements. Contact our team to discuss your design and sample needs.',
+      'Samples and prototypes can often be arranged before a bulk run. Availability depends on the structure and printing method, so contact us with your specifications.',
   },
   {
     question: 'Can I print my logo on custom boxes?',
     answer:
-      'Absolutely! We offer custom printing options so you can add your logo, brand colors, product information, and other artwork to your boxes.',
+      'Yes. We can print logos, brand colours, product details and other artwork directly onto the box using digital, litho or flexographic printing.',
   },
   {
     question: 'Do you offer shipping across the USA?',
     answer:
-      'We can help arrange delivery for your packaging orders. Contact our team to confirm shipping availability, delivery estimates, and costs for your location.',
+      'We help arrange delivery for packaging orders across the USA. Contact our team with your address and order size for timing and cost.',
   },
 ]
 

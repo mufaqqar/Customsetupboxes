@@ -96,43 +96,43 @@ const Tab2 = () => {
                 <tbody>
                     <tr>
                         <td>Box Style</td>
-                        <td>Cereal Boxes</td>
+                        <td>Custom mailers, folding cartons, corrugated shippers and rigid boxes</td>
                     </tr>
                     <tr>
                         <td>Dimension (L + W + H)</td>
-                        <td>All Custom Sizes and Shapes</td>
+                        <td>Made to your product dimensions</td>
                     </tr>
                     <tr>
                         <td>Quantity</td>
-                        <td>No Minimum</td>
+                        <td>Flexible runs — ask about low-volume options</td>
                     </tr>
                     <tr>
                         <td>Paper Stock</td>
-                        <td>10pt to 28pt (60lb to 400lb) Eco-Friendly Kraft, E-flute Corrugated, Bux Board, Cardstock</td>
+                        <td>Kraft, corrugated, folding carton board and rigid greyboard in a range of thicknesses</td>
                     </tr>
                     <tr>
                         <td>Printing</td>
-                        <td>No Printing, CMYK, CMYK + 1 PMS color, CMYK + 2 PMS colors</td>
+                        <td>Unprinted, full colour or Pantone spot colours</td>
                     </tr>
                     <tr>
                         <td>Finishing</td>
-                        <td>Gloss Lamination, Matte Lamination, Gloss AQ, Gloss UV, Matte UV, Spot UV, Embossing, Foiling</td>
+                        <td>Matte or gloss lamination, spot UV, foil stamping and embossing</td>
                     </tr>
                     <tr>
                         <td>Included Options</td>
-                        <td>Die Cutting, Gluing, Scored,Perforation</td>
+                        <td>Die cutting, gluing, scoring and perforation</td>
                     </tr>
                     <tr>
                         <td>Proof</td>
-                        <td>Flat View, 3D Mock-up, Physical Sampling (On request)</td>
+                        <td>Digital proof plus an optional physical sample</td>
                     </tr>
                     <tr>
                         <td>Turnaround</td>
-                        <td>6-8 Business Days, RUSH</td>
+                        <td>Typically 7–12 working days after artwork approval</td>
                     </tr>
                     <tr>
                         <td>Shipping</td>
-                        <td>Ship Flat, Packed in Boxes, UPS, FedEx, DHL, Skynet, DPD</td>
+                        <td>Flat-packed or assembled, shipped nationwide by trusted carriers</td>
                     </tr>
                 </tbody>
             </table>

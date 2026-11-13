@@ -42,7 +42,7 @@ const Sustainable = () => {
                         })}
                     </div>
                     <Link href="/about-us" className='text-base font-semibold text-white hover:text-primary border border-white hover:border-primary bg-primary hover:bg-transparent rounded-md px-4 whitespace-nowrap h-12 duration-300 inline-flex items-center justify-center gap-2.5 mt-5'>
-                        Explor Sustainable Packaging <FaChevronRight className='border w-7 h-7 rounded-full p-1' />
+                        Explore Sustainable Packaging <FaChevronRight className='border w-7 h-7 rounded-full p-1' />
                     </Link>
                 </div>
             </div>

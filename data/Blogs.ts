@@ -16,7 +16,7 @@ export type BlogPost = {
 export const Blogs: BlogPost[] = [
     {
         slug: "types-of-packaging",
-        title: "Types of Packaging: A Complete Guide to Packaging Materials",
+        title: "Packaging Formats Explained: Which One Suits Your Product?",
         category: "Packaging Basics",
         date: "March 12, 2026",
         image: "/images/gallery/1.jpg",
@@ -57,7 +57,7 @@ export const Blogs: BlogPost[] = [
     },
     {
         slug: "shoe-box-dimensions",
-        title: "Shoe Box Dimensions: A Complete Guide to Standard Sizes",
+        title: "Shoe Box Sizing: How to Measure for a Better Fit",
         category: "Sizing Guides",
         date: "March 4, 2026",
         image: "/images/gallery/2.jpg",
@@ -91,7 +91,7 @@ export const Blogs: BlogPost[] = [
     },
     {
         slug: "what-is-corrugate",
-        title: "What Is Corrugate? Types, Materials, Uses and Benefits",
+        title: "Corrugated Board Explained: Flutes, Grades and Uses",
         category: "Packaging Basics",
         date: "February 24, 2026",
         image: "/images/gallery/3.jpg",

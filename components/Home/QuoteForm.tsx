@@ -491,8 +491,8 @@ export default function QuoteForm() {
                                 Thank you for your request!
                             </h2>
                             <p className="mt-2 max-w-sm text-sm leading-6 text-slate-500">
-                                Your demo submission has been completed. Connect your backend
-                                to receive and process real quote requests.
+                                Thanks for your request. Our packaging team will review your
+                                details and reply with a quote, usually within one business day.
                             </p>
                             <button
                                 type="button"

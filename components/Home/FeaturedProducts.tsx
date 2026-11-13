@@ -13,8 +13,7 @@ const FeaturedProducts = () => {
                         Trending And Popular Products
                     </h2>
                     <p className='mt-2 max-w-4/5 text-lg text-desc sm:text-lg md:text-left text-center'>
-                        Explore our diverse range of customizable packaging solutions designed to suit any business. With endless shape, size,
-                        and color options, create packaging that enhances your brand identity, improves product presentation, and delivers a lasting impression.
+                        Browse a selection of our most requested packaging styles. Every box can be produced in your own dimensions, board and printed artwork, so you can start from a proven format and adapt it to your product.
                     </p>
                 </div>
                 <div className='md:w-fit w-full md:text-left text-center'>

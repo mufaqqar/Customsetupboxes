@@ -1034,8 +1034,8 @@ export default function PackagingCustomizer() {
                                     Quote request prepared
                                 </h3>
                                 <p className="mt-2 text-xs leading-5 text-desc">
-                                    This demo logs the quote configuration to your browser
-                                    console. Connect your backend API to receive real requests.
+                                    Thanks for sharing your configuration. Our packaging team
+                                    will review the details and follow up with pricing.
                                 </p>
                                 <button
                                     type="button"

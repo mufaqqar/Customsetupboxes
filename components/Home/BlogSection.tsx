@@ -10,21 +10,21 @@ const blogs = [
     {
         id: 1,
         title:
-            "Types of Packaging: A Complete Guide to Packaging Materials,...",
+            "Packaging Formats Explained: Which One Suits Your Product?",
         href: "/blog/types-of-packaging",
         image: "/images/gallery/1.jpg",
     },
     {
         id: 2,
         title:
-            "Shoe Box Dimensions: Complete Guide to Standard, Average, and...",
+            "Shoe Box Sizing: How to Measure for a Better Fit",
         href: "/blog/shoe-box-dimensions",
         image: "/images/gallery/2.jpg",
     },
     {
         id: 3,
         title:
-            "What Is Corrugate? Types, Materials, Uses and Benefits",
+            "Corrugated Board Explained: Flutes, Grades and Uses",
         href: "/blog/what-is-corrugate",
         image: "/images/gallery/3.jpg",
     },
@@ -72,8 +72,8 @@ export default function BlogSection() {
                         </h2>
 
                         <p className="mt-2 max-w-4/5 text-lg text-desc sm:text-lg md:text-left text-center">
-                            Stay updated with the latest packaging trends, design ideas,
-                            and expert tips, all curated by Erum Packaging professionals.
+                            Follow the Ray Custom Boxes blog for practical packaging
+                            guidance, material comparisons and design ideas from our team.
                         </p>
                     </div>
 

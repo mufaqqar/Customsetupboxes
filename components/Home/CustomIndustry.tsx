@@ -1,7 +1,6 @@
 import { BsBoxSeam } from 'react-icons/bs'
 import { FaHeadphones } from 'react-icons/fa'
-import { GoShieldCheck } from 'react-icons/go'
-import { LuLeaf, LuTag, LuUsers } from 'react-icons/lu'
+import { LuTag } from 'react-icons/lu'
 import { MdOutlineTimer } from 'react-icons/md'
 import { TbTruckDelivery } from 'react-icons/tb'
 
@@ -17,7 +16,7 @@ const CustomIndustry = () => {
                         Competitive Pricing
                     </h4>
                     <p className='text-sm font-normal text-desc'>
-                        Best Quality at Lowest Prices.
+                        Wholesale rates that scale with your order.
                     </p>
                 </div>
             </div>
@@ -27,10 +26,10 @@ const CustomIndustry = () => {
                 </span>
                 <div>
                     <h4 className='text-base leading-none font-medium text-primary mb-1.5'>
-                        Free Shipping
+                        Nationwide Shipping
                     </h4>
                     <p className='text-sm font-normal text-desc'>
-                        Fast and Free Delivery across USA.
+                        Delivered across the USA by trusted carriers.
                     </p>
                 </div>
             </div>
@@ -43,7 +42,7 @@ const CustomIndustry = () => {
                         Low MOQ
                     </h4>
                     <p className='text-sm font-normal text-desc'>
-                        Order Small or Bulk.
+                        Start small and reorder as you grow.
                     </p>
                 </div>
             </div>
@@ -56,7 +55,7 @@ const CustomIndustry = () => {
                         Fast Turnaround
                     </h4>
                     <p className='text-sm font-normal text-desc'>
-                        Quick Production & On-Time Delivery
+                        Production planned around your launch date.
                     </p>
                 </div>
             </div>
@@ -66,10 +65,10 @@ const CustomIndustry = () => {
                 </span>
                 <div>
                     <h4 className='text-base leading-none font-medium text-primary mb-1.5'>
-                        Free Design Support
+                        Design Support
                     </h4>
                     <p className='text-sm font-normal text-desc'>
-                        Professional Design Assistant.
+                        Dielines and artwork checks from our team.
                     </p>
                 </div>
             </div>
