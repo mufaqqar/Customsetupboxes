@@ -58,28 +58,28 @@ const Tab1 = () => {
                     Custom Boxes Wholesale Suppliers in the USA
                 </h2>
                 <p className=''>
-                    Custom boxes plays a wide role in the retail market and product quality. With all the competition in the retail world, unique packaging today is a key that is required when selling a product to a consumer and when presenting a product to the customer as well as brand awareness. We Print Boxes is a wholesaler supplier of custom boxes in the USA with pride. At We Print Boxes, we manufacture luxury custom boxes at wholesale rates in the USA. Our specialty for custom packaging solutions for many industries is durability, and premium looks. We Print Boxes offers fully customizable packaging solutions at wholesale rates to any type of business ranging between big and small.
+                    Product packaging has to work in several settings at once: on a shelf, in a warehouse and in a customer hands. Ray Custom Boxes manufactures custom-printed boxes at wholesale rates for businesses across the USA, from small independent sellers to larger retail operations. We focus on durable construction, clean print and finishes that give packaging a premium feel without unnecessary complexity.
                 </p>
                 <p>
-                    So are you starting your own venture? Or selling your homemade goods? Or operating a brand at the enterprise level? We have custom boxes in bulk at the most competitive wholesale prices. Whether you require retail display boxes, or need to ship the product in the durable shipping boxes or the luxurious packaging, we have a large variety of the styles, sizes, and finishes available to create a touch of class and pack it safely on its way.
+                    Starting a new product line or scaling an existing one? We supply custom boxes in bulk at competitive wholesale prices. Choose retail display boxes, protective shipping cartons or luxury presentation packaging in the style, size and finish that suit your product. Our range gives you room to create packaging that is both practical and memorable.
                 </p>
                 <h2 className=''>
-                    Customization of Custom Boxes with Logo Wholesale
+                    Custom Logo Printing and Wholesale Finishing
                 </h2>
                 <p>
-                    Logos are needed in custom boxes as they are needed in the identity of brands and uniqueness of products. With the assistance of premium additional choices such as embossing, debossing, foil stamping, soft-touch lamination, and die-cut windows, our facility of custom packaging is provided by We Print Boxes at wholesale prices. Our boxes fit like a glove to create an improved presentation and be unforgettable during the unboxing. Purchasing bulk gets you affordable prices and enhances brand awareness. We can assist you to make your brand bigger, with beautiful, cost effective packaging.
+                    Logos and brand artwork turn a plain box into a recognisable part of your product presentation. We offer full-colour printing alongside embossing, debossing, foil stamping, soft-touch lamination and die-cut windows. These options add texture and visual interest while bulk production helps keep unit costs under control and branding consistent.
                 </p>
                 <h2>
-                    The Significance of Custom Packaging in Branding Protection
+                    How Packaging Protects and Promotes Your Brand
                 </h2>
                 <p>
-                    Packaging serves more purposes than just protecting goods; it also enhances a company's reputation and attracts clients. Custom boxes spread your message, differentiate your brand, and promote customer loyalty. Packaging that is visually appealing attracts attention and encourages people to try your product. Although quality is important, customers can't experience your product until they see it.
+                    Packaging has a dual role: it protects what is inside and communicates what the brand stands for. Well-designed boxes can make a product easier to merchandise, reduce handling damage and create a better unboxing moment. When customers can see and feel the care that went into the packaging, it can strengthen trust and encourage repeat orders.
                 </p>
                 <h2>
-                    Enhance your brands' value with We Print Boxes
+                    Increase Brand Value with Ray Custom Boxes
                 </h2>
                 <p>
-                    In today's market, custom packaging serves more than just protecting your products. Packaging plays three major roles: it helps clients recognize brands, engages them, and boosts the worth of products. Custom boxes from We Print Boxes provide the following objectives:
+                    Every custom box we produce can be tailored to your product and sales channel. Our team can help you choose the right structure, material and finish to support recognition, protection and perceived value. We work with brands of different sizes to create packaging that fits both their product and their budget.
                 </p>
             </div>
         </div>
@@ -96,43 +96,43 @@ const Tab2 = () => {
                 <tbody>
                     <tr>
                         <td>Box Style</td>
-                        <td>Cereal Boxes</td>
+                        <td>Custom mailers, folding cartons, corrugated shippers and rigid boxes</td>
                     </tr>
                     <tr>
                         <td>Dimension (L + W + H)</td>
-                        <td>All Custom Sizes and Shapes</td>
+                        <td>Made to your product dimensions</td>
                     </tr>
                     <tr>
                         <td>Quantity</td>
-                        <td>No Minimum</td>
+                        <td>Flexible runs — ask about low-volume options</td>
                     </tr>
                     <tr>
                         <td>Paper Stock</td>
-                        <td>10pt to 28pt (60lb to 400lb) Eco-Friendly Kraft, E-flute Corrugated, Bux Board, Cardstock</td>
+                        <td>Kraft, corrugated, folding carton board and rigid greyboard in a range of thicknesses</td>
                     </tr>
                     <tr>
                         <td>Printing</td>
-                        <td>No Printing, CMYK, CMYK + 1 PMS color, CMYK + 2 PMS colors</td>
+                        <td>Unprinted, full colour or Pantone spot colours</td>
                     </tr>
                     <tr>
                         <td>Finishing</td>
-                        <td>Gloss Lamination, Matte Lamination, Gloss AQ, Gloss UV, Matte UV, Spot UV, Embossing, Foiling</td>
+                        <td>Matte or gloss lamination, spot UV, foil stamping and embossing</td>
                     </tr>
                     <tr>
                         <td>Included Options</td>
-                        <td>Die Cutting, Gluing, Scored,Perforation</td>
+                        <td>Die cutting, gluing, scoring and perforation</td>
                     </tr>
                     <tr>
                         <td>Proof</td>
-                        <td>Flat View, 3D Mock-up, Physical Sampling (On request)</td>
+                        <td>Digital proof plus an optional physical sample</td>
                     </tr>
                     <tr>
                         <td>Turnaround</td>
-                        <td>6-8 Business Days, RUSH</td>
+                        <td>Typically 7–12 working days after artwork approval</td>
                     </tr>
                     <tr>
                         <td>Shipping</td>
-                        <td>Ship Flat, Packed in Boxes, UPS, FedEx, DHL, Skynet, DPD</td>
+                        <td>Flat-packed or assembled, shipped nationwide by trusted carriers</td>
                     </tr>
                 </tbody>
             </table>

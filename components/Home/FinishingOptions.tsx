@@ -5,7 +5,7 @@ import Slider from 'react-slick'
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa'
 
 const FinishingOptions = () => {
-    const sliderRef = useRef<any>(null)
+    const sliderRef = useRef<Slider>(null)
 
     const goNext = () => {
         sliderRef.current?.slickNext()
@@ -36,8 +36,7 @@ const FinishingOptions = () => {
                     Luxury Finishing Options
                 </h2>
                 <p className='mx-auto mt-2 max-w-4/5 text-lg text-desc sm:text-lg text-center'>
-                    Elevate your packaging with stunning premium finishes that enhance appeal and sophistication. From gold and silver foils to holographic effects,<br className='hidden sm:block' />
-                    our high-quality finishing options ensure a luxurious, eye-catching presentation that leaves a lasting impression.
+                    Give your packaging a more premium feel with finishes that add depth, texture and shine. Choose from gold and silver foil, holographic effects, spot UV and soft-touch lamination to create a presentation that stands out and feels considered.
                 </p>
             </div>
             <div className='max-w-[1400px] mx-auto mt-10 px-5 sm:px-10 relative'>

@@ -38,7 +38,7 @@ const IndustrySlider = () => {
                         Choose Your Custom Packaging Boxes Style
                     </h2>
                     <p className='mx-auto mt-2 max-w-4/5 text-lg text-desc sm:text-lg text-center'>
-                        We provide you the best packaging solutions with customized printed box service, which matches your industry and product specific needs. Get high-quality custom boxes with logo with a flexible and simple packaging process.
+                        Browse a few of our most requested box styles and pick a starting point for your project. Every format can be adapted with your own dimensions, material and printed artwork, so the finished packaging fits the product rather than the other way around.
                     </p>
                 </div>
             </div>

@@ -29,7 +29,7 @@ const Feature = () => {
                     <div className='bg-[#f7d6de] h-full py-2 px-3 rounded-xl flex items-center justify-center gap-2.5 hover:-translate-y-1 transition-all ease-in-out duration-300'>
                         <Image src="/images/shipping.svg" alt='shipping' width={32} height={32} />
                         <h4 className='text-base leading-none font-medium text-primary text-center'>
-                            Free Shipping
+                            Nationwide Shipping
                         </h4>
                     </div>
                     <div className='bg-[#f3e6d3] h-full py-2 px-3 rounded-xl flex items-center justify-center gap-2.5 hover:-translate-y-1 transition-all ease-in-out duration-300'>
@@ -41,7 +41,7 @@ const Feature = () => {
                     <div className='bg-[#e3f1d9] h-full py-2 px-3 rounded-xl flex items-center justify-center gap-2.5 hover:-translate-y-1 transition-all ease-in-out duration-300'>
                         <Image src="/images/graphic.svg" alt='graphic' width={32} height={32} />
                         <h4 className='text-base leading-none font-medium text-primary text-center'>
-                            Free Graphic Designing
+                            Design Support Included
                         </h4>
                     </div>
                 </div>

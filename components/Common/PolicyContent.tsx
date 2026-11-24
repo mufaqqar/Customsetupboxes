@@ -48,17 +48,17 @@ export default function PolicyContent({ updated, intro, sections }: Props) {
                         <p className="text-sm leading-6 text-desc">
                             Email{" "}
                             <a
-                                href="mailto:sales@erixumpackaging.com"
+                                href="mailto:sales@raycustomboxes.com"
                                 className="font-semibold text-primary underline decoration-RC_Green underline-offset-2"
                             >
-                                sales@erixumpackaging.com
+                                sales@raycustomboxes.com
                             </a>{" "}
                             or call{" "}
                             <a
-                                href="tel:+18005588047"
+                                href="tel:+15555550100"
                                 className="font-semibold text-primary underline decoration-RC_Green underline-offset-2"
                             >
-                                800 558 8047
+                                (555) 555-0100
                             </a>
                             . Our team is available Monday to Friday, 9 AM – 5 PM.
                         </p>

@@ -13,8 +13,8 @@ function CTA() {
                     </h2>
 
                     <p className="mt-2 max-w-4/5 text-lg text-white sm:text-lg">
-                        Stay updated with the latest packaging trends, design ideas,
-                        and expert tips, all curated by Erum Packaging professionals.
+                        Follow the Ray Custom Boxes blog for practical packaging
+                        guidance, material comparisons and design ideas from our team.
                     </p>
                 </div>
 

@@ -6,7 +6,6 @@ import {
     FiArrowRight,
     FiAward,
     FiCalendar,
-    FiCheck,
     FiChevronLeft,
     FiChevronRight,
     FiPackage,
@@ -16,55 +15,55 @@ import { FaStar } from "react-icons/fa";
 
 const reviews = [
     {
-        company: "Glow Beauty",
+        company: "Aurelia Beauty",
         subtitle: "Cosmetics Brand",
         category: "Custom Product Boxes",
-        initials: "GB",
+        initials: "AB",
         color: "#51409b",
         image:
             "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=85",
         review:
-            "The print quality and box finish are amazing. Our brand looks more premium now!",
-        reviewer: "Sarah M.",
+            "The printed cartons matched our brand colours closely and the finish feels far more premium than we expected.",
+        reviewer: "Hannah P.",
         position: "View Project",
     },
     {
-        company: "Naturals Co.",
+        company: "Verdant Skin",
         subtitle: "Skincare Brand",
         category: "Custom Product Boxes",
-        initials: "NC",
+        initials: "VS",
         color: "#47713b",
         image:
             "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=700&q=85",
         review:
-            "Perfect packaging, on-time delivery and excellent customer support.",
-        reviewer: "Emma R.",
+            "Clear communication from the first proof to delivery. The team flagged a sizing issue early and fixed it before production.",
+        reviewer: "Maya L.",
         position: "View Project",
     },
     {
-        company: "Fresh Bites",
+        company: "Crumb & Co.",
         subtitle: "Food Brand",
         category: "Custom Shipping Boxes",
-        initials: "FB",
+        initials: "CC",
         color: "#aa7950",
         image:
             "https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=700&q=85",
         review:
-            "Sturdy boxes, great printing and eco-friendly. Highly recommended!",
-        reviewer: "James T.",
+            "Our mailers held up well in transit and the inserts kept everything in place. Reordering was straightforward too.",
+        reviewer: "Daniel K.",
         position: "View Project",
     },
     {
-        company: "Fresh Bites",
-        subtitle: "Food Brand",
-        category: "Custom Shipping Boxes",
-        initials: "FB",
-        color: "#aa7950",
+        company: "North Trail",
+        subtitle: "Outdoor Brand",
+        category: "Custom Retail Boxes",
+        initials: "NT",
+        color: "#2f5d62",
         image:
-            "https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=700&q=85",
+            "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=85",
         review:
-            "Sturdy boxes, great printing and eco-friendly. Highly recommended!",
-        reviewer: "James T.",
+            "We needed a sturdier retail carton for a heavier product. The recommendation worked and the samples arrived quickly.",
+        reviewer: "Priya S.",
         position: "View Project",
     },
 ];
@@ -173,9 +172,9 @@ export default function CustomerReviews() {
                     </h2>
 
                     <p className="mx-auto mt-2 max-w-4/5 text-lg text-desc sm:text-lg text-center">
-                        Real stories from real businesses. See how our custom packaging
-                        helps brands elevate their product presentation and customer
-                        experience.
+                        See how different brands use custom packaging to improve
+                        presentation, protect their products and make unboxing
+                        feel more considered.
                     </p>
                 </div>
 

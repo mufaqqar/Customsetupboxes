@@ -18,38 +18,38 @@ export default function CateInfo() {
                     <div className='scrollDiv overflow-y-auto px-[6px] h-[420px] md:h-[500px]'>
                         <div className='scrollContent'>
                             <h2 className='mb-3 text-2xl font-extrabold leading-tight text-primary md:text-[32px]'>
-                                Custom Boxes Wholesale Suppliers in the USA
+                                Wholesale Custom Boxes for Every Industry
                             </h2>
                             <p className='mb-3 text-sm leading-6 text-desc'>
-                                Custom boxes plays a wide role in the retail market and product quality. With all the competition in the retail world, unique packaging today is a key that is required when selling a product to a consumer and when presenting a product to the customer as well as brand awareness. Ray Custom Boxes is a wholesaler supplier of custom boxes in the USA with pride. At Ray Custom Boxes, we manufacture luxury custom boxes at wholesale rates in the USA. Our specialty for custom packaging solutions for many industries is durability, and premium looks. Ray Custom Boxes offers fully customizable packaging solutions at wholesale rates to any type of business ranging between big and small.
+                                The right box can influence how a shopper perceives a product long before it is opened. In crowded retail and e-commerce markets, custom packaging gives growing businesses a way to look established and keep products safe. Ray Custom Boxes supplies custom-printed boxes at wholesale prices to companies of all sizes across the USA, combining durable construction with finishes that reflect each brand identity.
                             </p>
                             <p className='mb-4 text-sm leading-6 text-desc'>
-                                So are you starting your own venture? Or selling your homemade goods? Or operating a brand at the enterprise level? We have custom boxes in bulk at the most competitive wholesale prices. Whether you require retail display boxes, or need to ship the product in the durable shipping boxes or the luxurious packaging, we have a large variety of the styles, sizes, and finishes available to create a touch of class and pack it safely on its way.
+                                Whether you are launching a new line, selling handmade goods or sourcing packaging for a larger operation, we can supply volumes that suit your plan. Choose from retail display boxes, shipping cartons and luxury presentation packaging in a wide range of styles, sizes and finishes. Each option is designed to protect the product while creating a polished first impression.
                             </p>
                             <h2 className='mb-3 text-xl font-extrabold leading-tight text-primary md:text-2xl'>
-                                Customization of Custom Boxes with Logo Wholesale
+                                Logo Printing and Finishing Options
                             </h2>
                             <p className='mb-4 text-sm leading-6 text-desc'>
-                                Logos are needed in custom boxes as they are needed in the identity of brands and uniqueness of products. With the assistance of premium additional choices such as embossing, debossing, foil stamping, soft-touch lamination, and die-cut windows, our facility of custom packaging is provided by Ray Custom Boxes at wholesale prices. Our boxes fit like a glove to create an improved presentation and be unforgettable during the unboxing. Purchasing bulk gets you affordable prices and enhances brand awareness. We can assist you to make your brand bigger, with beautiful, cost effective packaging.
+                                A logo is one of the clearest signals of quality a customer sees. We print logos and artwork directly onto your chosen box, with finishing touches such as embossing, debossing, foil stamping, soft-touch lamination and die-cut windows available to add depth and texture. Wholesale runs keep pricing competitive and help maintain consistent branding across every unit.
                             </p>
                             <h2 className='mb-3 text-xl font-extrabold leading-tight text-primary md:text-2xl'>
-                                The Significance of Custom Packaging in Branding Protection
+                                Packaging That Supports Your Brand
                             </h2>
                             <p className='mb-4 text-sm leading-6 text-desc'>
-                                Packaging serves more purposes than just protecting goods; it also enhances a company's reputation and attracts clients. Custom boxes spread your message, differentiate your brand, and promote customer loyalty. Packaging that is visually appealing attracts attention and encourages people to try your product. Although quality is important, customers can't experience your product until they see it.
+                                Packaging is more than a protective layer; it shapes how customers experience a product. Strong, well-finished boxes can improve shelf appeal, make unboxing feel considered and encourage customers to return. Reliable construction also helps reduce damage and returns, which matters as a business grows.
                             </p>
                             <h2 className='mb-3 text-xl font-extrabold leading-tight text-primary md:text-2xl'>
-                                Enhance your brands' value with Ray Custom Boxes
+                                Build More Value with Ray Custom Boxes
                             </h2>
                             <p className='mb-3 text-sm leading-6 text-desc'>
-                                In today's market, custom packaging serves more than just protecting your products. Packaging plays three major roles: it helps clients recognize brands, engages them, and boosts the worth of products. Custom boxes from Ray Custom Boxes provide the following objectives:
+                                Our team helps you balance appearance, protection and cost so your packaging works hard for your brand. We can advise on box style, material, print and finishing based on how your product will be handled and sold. The result is packaging that looks professional and performs reliably in real-world use.
                             </p>
                             <ul className='space-y-2 text-sm text-desc'>
                                 <li>
-                                    <b className='text-primary'>Brand Recognition:</b> Unique Branding Elements Include Custom Boxes with Logos Together with Special Colors and Graphics.
+                                    <b className='text-primary'>Brand Recognition:</b> Printed logos, brand colours and custom graphics help shoppers recognise your product quickly.
                                 </li>
                                 <li>
-                                    <b className='text-primary'>Product Protection:</b> Increased protection with perfect-sizing boxes designed specifically for each product.
+                                    <b className='text-primary'>Product Protection:</b> Made-to-fit dimensions and suitable board grades reduce movement and transit damage.
                                 </li>
                                 <li>
                                     <Link href="/category/cosmetic-boxes" className='text-primary underline decoration-RC_Green underline-offset-2'>

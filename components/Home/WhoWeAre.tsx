@@ -15,11 +15,10 @@ const WhoWeAre = () => {
                         Who We Are
                     </h2>
                     <p className='text-lg text-desc sm:text-lg'>
-                        At Custom Fit Boxes, we specialize in crafting innovative, high-quality packaging solutions that enhance brand identity.
-                        Our focus on sustainability, precision, and creativity ensures your packaging leaves a lasting impact in the competitive market.
+                        Ray Custom Boxes is built around a simple belief: thoughtful packaging helps a product look as good as it deserves to. We combine practical design advice, reliable production and a wide choice of materials so brands can create packaging that feels consistent with who they are.
                     </p>
                     <p className='text-lg text-desc sm:text-lg'>
-                        Custom Fit Boxes is a USA-based company dedicated to providing high-quality custom packaging solutions to businesses across the USA and worldwide.
+                        As a USA-based company, we provide high-quality custom packaging solutions to businesses across the country and worldwide.
                     </p>
                     <div className='grid md:grid-cols-4 grid-cols-1 gap-4 mt-5'>
                         {packagingFeatures.map((feature, idx) => {

@@ -10,12 +10,12 @@ const steps = [
         heading: "Structural Design",
         img: "/images/workbanner.png",
         description:
-            "The first and most important step is to lay out perfect structural die lines for your boxes. No worries, we will take care of it. Our team will create a dieline for you with no additional charges to set up your artwork. We will make sure the dielines work well after the final production is commenced. How do we do it?",
+            "The first step is getting the structure right. We prepare a die-cut layout, known as a dieline, based on your product dimensions at no extra setup cost so artwork and production both start from an accurate template. Here is how the process works:",
         points: [
-            "We will create a custom structural dieline",
-            "You can put up your artwork in those dielines as per instructions",
-            "Our team will recheck everything and create a dummy to ensure perfection",
-            "We will send you the final version of file for approval",
+            "We prepare a custom dieline based on your product dimensions",
+            "You place your artwork into the template using our guidance",
+            "We review the layout and build a physical sample to confirm fit",
+            "You approve the final file before production begins",
         ],
     },
     {

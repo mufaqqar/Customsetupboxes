@@ -45,13 +45,13 @@ export default function RefundPolicyPage() {
                         heading: "Cancellations",
                         paragraphs: [
                             "Orders can be cancelled before production starts. Once die-lines are cut, plates are made, or production has begun, cancellation fees may apply to cover setup costs.",
-                            "Contact sales@erixumpackaging.com as soon as possible if you need to cancel or change an order.",
+                            "Contact sales@raycustomboxes.com as soon as possible if you need to cancel or change an order.",
                         ],
                     },
                     {
                         heading: "Claims process",
                         paragraphs: [
-                            "To file a claim, email sales@erixumpackaging.com with your order number, delivery date, photos and a description of the issue. We aim to review and respond within one business day.",
+                            "To file a claim, email sales@raycustomboxes.com with your order number, delivery date, photos and a description of the issue. We aim to review and respond within one business day.",
                         ],
                     },
                 ]}

@@ -4,15 +4,8 @@ import { getProducts } from '@/lib/wordpress'
 import type { Product } from '@/data/Products'
 import ProductBox from '../Product/ProductBox'
 
-type Props = {
-    products?: Product[];
-    limit?: number;
-};
-
-const FeaturedProducts = async ({ products, limit = 8 }: Props = {}) => {
-    const source =
-        products && products.length > 0 ? products : await getProducts()
-    const items = source.slice(0, limit)
+const FeaturedProducts = () => {
+    const items = Products.slice(0, 8)
     return (
         <section className='py-10'>
             <div className='max-w-[1400px] mx-auto px-5 sm:px-10 mb-8 flex md:flex-row flex-col md:gap-10 gap-8 items-center justify-between'>
@@ -21,8 +14,7 @@ const FeaturedProducts = async ({ products, limit = 8 }: Props = {}) => {
                         Trending And Popular Products
                     </h2>
                     <p className='mt-2 max-w-4/5 text-lg text-desc sm:text-lg md:text-left text-center'>
-                        Explore our diverse range of customizable packaging solutions designed to suit any business. With endless shape, size,
-                        and color options, create packaging that enhances your brand identity, improves product presentation, and delivers a lasting impression.
+                        Browse a selection of our most requested packaging styles. Every box can be produced in your own dimensions, board and printed artwork, so you can start from a proven format and adapt it to your product.
                     </p>
                 </div>
                 <div className='md:w-fit w-full md:text-left text-center'>
