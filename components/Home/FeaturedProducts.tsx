@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import React from 'react'
-import { Products } from '@/data/Products'
+import { getProducts } from '@/lib/wordpress'
+import type { Product } from '@/data/Products'
 import ProductBox from '../Product/ProductBox'
 
 const FeaturedProducts = () => {
@@ -32,5 +33,3 @@ const FeaturedProducts = () => {
 }
 
 export default FeaturedProducts
-
-

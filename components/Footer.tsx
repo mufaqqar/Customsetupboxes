@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -6,33 +5,31 @@ import {
   FaInstagram,
   FaPinterestP,
   FaYoutube,
+  FaLinkedinIn,
+  FaTiktok,
   FaPhoneAlt,
   FaEnvelope,
   FaMapMarkerAlt,
-  FaCcVisa,
-  FaCcAmex,
-  FaCcDiscover,
-  FaCcPaypal,
 } from "react-icons/fa";
-import { SiMastercard } from "react-icons/si";
+import { FaXTwitter } from "react-icons/fa6";
 
-const mainMenu = [
-  { label: "All Products", href: "/products" },
-  { label: "All Industries", href: "/industries" },
-  { label: "Blog", href: "/blog" },
-];
-
-const usefulLinks = [
-  { label: "Contact Us", href: "/contact-us" },
+const informationLinks = [
+  { label: "Privacy and Security", href: "/privacy-policy" },
+  { label: "Terms and Conditions", href: "/terms-and-conditions" },
   { label: "About Us", href: "/about-us" },
-  { label: "Reviews", href: "/reviews" },
+  { label: "Return Policy", href: "/refund-policy" },
+  { label: "Contact Us", href: "/contact-us" },
+  { label: "Sitemap", href: "/sitemap" },
+  { label: "Case Studies", href: "/case-studies" },
 ];
 
-const quickLinks = [
-  { label: "Privacy Policy", href: "/privacy-policy" },
-  { label: "Terms & Conditions", href: "/terms-and-conditions" },
-  { label: "Refund Policy", href: "/refund-policy" },
-  { label: "Shipping Policy", href: "/shipping-policy" },
+const packagingProductsLinks = [
+  { label: "Soap Boxes", href: "/products/soap-boxes" },
+  { label: "Pillow Boxes", href: "/products/pillow-boxes" },
+  { label: "Rigid Boxes", href: "/products/rigid-boxes" },
+  { label: "Kraft Boxes", href: "/products/kraft-boxes" },
+  { label: "Mylar Bags", href: "/products/mylar-bags" },
+  { label: "Tuck Boxes", href: "/products/tuck-boxes" },
 ];
 
 const socialLinks = [
@@ -63,43 +60,17 @@ const socialLinks = [
   },
 ];
 
-function FooterLinks({
-  title,
-  links,
-}: {
-  title: string;
-  links: { label: string; href: string }[];
-}) {
-  return (
-    <div className="relative min-w-0">
-      <h3 className="mb-4 text-[23px] font-bold leading-tight text-white sm:text-2xl">
-        {title}
-      </h3>
-
-      <ul className="space-y-[7px] text-[13px] leading-[18px] text-white">
-        {links.map((link) => (
-          <li key={link.label}>
-            <Link
-              href={link.href}
-              className="transition-colors duration-200 hover:text-white/75"
-            >
-              {link.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 export default function Footer() {
   return (
-    <footer className="bg-primary text-white">
+    <footer className="bg-primary text-white font-sans">
+      {/* Main Container */}
       <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
-        {/* Top section */}
-        <div className="grid grid-cols-1 items-center gap-7 py-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:py-[37px]">
-          {/* Logo */}
-          <div className="flex items-center">
+        
+        {/* Main Content Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 py-12">
+          
+          {/* Column 1: Logo, Description, Socials */}
+          <div className="flex flex-col gap-5">
             <Link href="/" aria-label="Home">
               <Image
                 src="/images/whitelogo.png"
@@ -107,83 +78,57 @@ export default function Footer() {
                 width={250}
                 height={90}
                 priority
-                className="h-auto w-[250px] object-contain"
+                className="h-auto w-[220px] object-contain"
               />
             </Link>
-          </div>
-
-          {/* Social media */}
-          <div className="flex items-center gap-[15px] lg:pl-6">
-            {socialLinks.map((social) => {
-              const Icon = social.icon;
-
-              return (
-                <Link
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className={`flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full text-[14px] text-white transition-transform duration-200 hover:-translate-y-1 ${social.className}`}
-                >
-                  <Icon />
-                </Link>
-              );
-            })}
-          </div>
-
-          {/* Newsletter */}
-          <div className="w-full lg:pl-1 lg:col-span-2 ">
-            <p className="mb-[9px] text-[13px] font-normal leading-5 text-white">
-              Sign up for Exclusive Offers and Updates!
+            <p className="text-sm leading-relaxed text-white/90">
+              Custom Boxes Lane is a competent packaging and printing supplier. We are master in crafting customized packaging in any material, size, shape, style, printing, and finishes tailored to fit your brand.
             </p>
-
-            <form
-              action="#"
-              method="get"
-              className="w-full grid grid-cols-3 gap-1.5 lg:grid-cols-3 items-end lg:gap-3"
-            >
-              <input
-                type="text"
-                name="name"
-                placeholder="Name"
-                aria-label="Name"
-                autoComplete="name"
-                className="h-[32px] min-w-0 rounded-[2px] border border-RC_border bg-background px-3 text-[12px] text-desc outline-none placeholder:text-desc focus:border-white"
-              />
-
-              <input
-                type="email"
-                name="email"
-                placeholder="Email"
-                aria-label="Email"
-                autoComplete="email"
-                required
-                className="h-[32px] min-w-0 rounded-[2px] border border-RC_border bg-background px-3 text-[12px] text-desc outline-none placeholder:text-desc focus:border-white"
-              />
-
-              <button
-                type="submit"
-                className="md:col-span-2 h-[32px] rounded-[3px] bg-white px-4 text-[12px] font-medium text-primary transition-colors duration-200 hover:bg-white/75 lg:col-span-1"
-              >
-                Subscribe
-              </button>
-            </form>
-          </div>
-        </div>
-
-        {/* Footer navigation */}
-        <div className="grid grid-cols-1 gap-8 pb-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:pb-[31px]">
-          <div className="relative lg:pr-7 lg:after:absolute lg:after:right-0 lg:after:top-0 lg:after:h-[62px] lg:after:w-px lg:after:bg-RC_border">
-            <FooterLinks title="Main Menu" links={mainMenu} />
+            <div className="flex flex-wrap gap-2 mt-2">
+              {socialLinks.map((social) => {
+                const Icon = social.icon;
+                return (
+                  <Link
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    className={`flex h-8 w-8 items-center justify-center rounded-full text-sm text-white transition-transform duration-200 hover:-translate-y-1 ${social.bgColor}`}
+                  >
+                    <Icon />
+                  </Link>
+                );
+              })}
+            </div>
           </div>
 
-          <div className="relative lg:px-[41px] lg:after:absolute lg:after:right-0 lg:after:top-0 lg:after:h-[62px] lg:after:w-px lg:after:bg-RC_border">
-            <FooterLinks title="Useful Links" links={usefulLinks} />
+          {/* Column 2: Packaging Products */}
+          <div>
+            <h3 className="text-xl font-semibold mb-4 text-white">Packaging Products</h3>
+            <ul className="space-y-3 text-sm">
+              {packagingProductsLinks.map((link) => (
+                <li key={link.label}>
+                  <Link href={link.href} className="transition-colors hover:text-RC_Green_hovr">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="relative lg:px-[41px] lg:after:absolute lg:after:right-0 lg:after:top-0 lg:after:h-[62px] lg:after:w-px lg:after:bg-RC_border">
-            <FooterLinks title="Quick Links" links={quickLinks} />
+          {/* Column 3: Information */}
+          <div>
+            <h3 className="text-xl font-semibold mb-4 text-white">Information</h3>
+            <ul className="space-y-3 text-sm">
+              {informationLinks.map((link) => (
+                <li key={link.label}>
+                  <Link href={link.href} className="transition-colors hover:text-RC_Green_hovr">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Contact details */}
@@ -238,14 +183,16 @@ export default function Footer() {
             All rights reserved Ray Custom Boxes © 2026
           </p>
 
-          {/* Payment methods */}
-          <div className="flex h-[46px] w-[230px] shrink-0 items-center justify-around rounded-[8px] border border-RC_border bg-background px-2 text-primary">
-            <SiMastercard className="text-[28px] text-[#eb001b]" />
-            <FaCcVisa className="text-[28px] text-[#0754a4]" />
-            <FaCcAmex className="text-[28px] text-[#2474b8]" />
-            <FaCcDiscover className="text-[27px] text-[#263b4b]" />
-            <FaCcPaypal className="text-[27px] text-[#0965a8]" />
-          </div>
+      {/* Bottom Bar */}
+      <div className="bg-black/20 py-4 text-center">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-10 flex flex-col md:flex-row justify-center items-center gap-2 md:gap-4">
+            <p className="text-[13px] text-white/80">
+              Copyright © 2026 raycustomboxes.com All rights reserved.
+            </p>
+            {/* Optional DMCA Badge */}
+            <div className="flex items-center gap-1 bg-white text-black px-2 py-0.5 rounded text-[10px] font-bold uppercase">
+              <span className="text-[#008000]">DMCA</span> PROTECTED
+            </div>
         </div>
       </div>
     </footer>
