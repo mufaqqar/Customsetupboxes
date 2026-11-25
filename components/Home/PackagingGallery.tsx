@@ -42,17 +42,13 @@ const finishCards = [
 
 export default function PackagingGallery() {
     return (
-        <section className="relative w-full bg-RC_Green">
+        <section className="relative w-full bg-RC_Green mt-16">
             <div className="mx-auto max-w-[1400px] px-0 sm:px-10">
-
-
                 <div className="grid lg:grid-cols-12 gap-0 md:bg-gradient-to-r bg-gradient-to-b from-primary from-40% to-RC_Green to-40%">
-
-
                     <div className="lg:col-span-4 p-8 md:p-12 flex flex-col justify-center relative z-10">
                         <h2 className="text-[40px] md:text-[56px] font-extrabold leading-tight text-[#f4c123] mb-4">
-                            Custom <br />
-                            <span className="text-white">Boxes Lane</span>
+                            Ray <br />
+                            <span className="text-white">Custom Boxes</span>
                         </h2>
                         <h3 className="text-2xl md:text-3xl font-bold text-white mb-6">
                             Finishing Assortments
