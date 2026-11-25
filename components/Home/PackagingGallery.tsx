@@ -1,118 +1,111 @@
-
 import Image from "next/image";
 import Link from "next/link";
 
-const galleryColumns = [
+const finishCards = [
     {
-        images: [
-            {
-                src: "/images/gallery/1.jpg",
-                alt: "Luxury navy blue printed packaging boxes",
-                aspect: "aspect-[245/306]",
-            },
-            {
-                src: "/images/gallery/2.jpg",
-                alt: "Premium blue product packaging",
-                aspect: "aspect-[245/147]",
-            },
-        ],
+        src: "/images/gallery/1.jpg",
+        alt: "Luxury navy blue printed packaging boxes",
+        title: "Foil Stamping",
+        desc: "Versatile printing technique to provide a metallic finish.",
     },
     {
-        images: [
-            {
-                src: "/images/gallery/3.jpg",
-                alt: "Skincare bottles and custom packaging",
-                aspect: "aspect-[245/201]",
-            },
-            {
-                src: "/images/gallery/4.jpg",
-                alt: "Colorful custom printed food packaging",
-                aspect: "aspect-[245/236]",
-            },
-        ],
+        src: "/images/gallery/2.jpg",
+        alt: "Premium blue product packaging",
+        title: "Spot UV",
+        desc: "A coating technique enhances the design and printing.",
     },
     {
-        images: [
-            {
-                src: "/images/gallery/5.jpg",
-                alt: "Creative branded retail packaging boxes",
-                aspect: "aspect-[245/187]",
-            },
-            {
-                src: "/images/gallery/6.jpg",
-                alt: "Minimal cosmetic packaging design",
-                aspect: "aspect-[245/236]",
-            },
-        ],
+        src: "/images/gallery/3.jpg",
+        alt: "Skincare bottles and custom packaging",
+        title: "Debossing",
+        desc: "It offers a pressed and bored-down design impression.",
     },
     {
-        images: [
-            {
-                src: "/images/gallery/7.jpg",
-                alt: "Elegant peach colored product packaging",
-                aspect: "aspect-square",
-            },
-            {
-                src: "/images/gallery/8.jpg",
-                alt: "Black and gold luxury packaging",
-                aspect: "aspect-[245/147]",
-            },
-        ],
+        src: "/images/gallery/4.jpg",
+        alt: "Colorful custom printed food packaging",
+        title: "Embossing",
+        desc: "A lifted or raised design pattern is engraved on the surface.",
+    },
+    {
+        src: "/images/gallery/5.jpg",
+        alt: "Creative branded retail packaging boxes",
+        title: "Holographic Foiling",
+        desc: "An embossed pattern that refracts light form different angles.",
+    },
+    {
+        src: "/images/gallery/6.jpg",
+        alt: "Minimal cosmetic packaging design",
+        title: "Soft Touch Lamination",
+        desc: "It give your packaging a velvety like texture and increase the tactile appeal.",
     },
 ];
 
 export default function PackagingGallery() {
     return (
-        <section className="relative isolate overflow-hidden bg-white py-16">
-            {/* Mint background with curved bottom-right edge */}
-            <div
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 -z-10 h-[450px] rounded-br-[100px] bg-[#e9f8f6]"
-            />
+        <section className="relative w-full bg-RC_Green">
+            <div className="mx-auto max-w-[1400px] px-0 sm:px-10">
 
-            {/* Gallery */}
-            <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
-                <div>
-                    <h2 className='md:text-[32px] text-2xl font-extrabold leading-tight text-primary text-center mb-4'>
-                        Get Creative Packaging Design Inspiration
 
-                    </h2>
-                    <p className='mx-auto mt-2 max-w-4/5 text-lg text-desc sm:text-lg text-center'>
-                        Explore a selection of recent packaging projects, from compact cosmetic cartons to bold retail mailers. Each design shows how structure, print and finishing can work together to give a product a distinctive look.
-                    </p>
-                    <Link href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" className="text-base font-medium text-primary text-center max-w-fit mx-auto mt-2 flex">
-                        Follow Us On Instagram: @RayCustomBoxes
-                    </Link>
-                </div>
-                <div className="grid grid-cols-2 items-start gap-3 sm:gap-5 md:grid-cols-4 mt-10">
-                    {galleryColumns.map((column, columnIndex) => (
-                        <div
-                            key={columnIndex}
-                            className={`flex min-w-0 flex-col gap-3 sm:gap-4 ${columnIndex === 0
-                                ? "pt-8 sm:pt-16"
-                                : columnIndex === 1
-                                    ? "pt-0"
-                                    : columnIndex === 2
-                                        ? "pt-5 sm:pt-10"
-                                        : "pt-8 sm:pt-16"
-                                }`}
+                <div className="grid lg:grid-cols-12 gap-0 md:bg-gradient-to-r bg-gradient-to-b from-primary from-40% to-RC_Green to-40%">
+
+
+                    <div className="lg:col-span-4 p-8 md:p-12 flex flex-col justify-center relative z-10">
+                        <h2 className="text-[40px] md:text-[56px] font-extrabold leading-tight text-[#f4c123] mb-4">
+                            Custom <br />
+                            <span className="text-white">Boxes Lane</span>
+                        </h2>
+                        <h3 className="text-2xl md:text-3xl font-bold text-white mb-6">
+                            Finishing Assortments
+                        </h3>
+                        <p className="text-lg md:text-xl text-white/90 leading-relaxed mb-8">
+                            We offer a variety of preference to make your packing look extraordinary
+                        </p>
+
+                        <Link
+                            href="https://www.instagram.com/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[#f4c123] font-semibold hover:text-white transition-colors duration-300"
                         >
-                            {column.images.map((image) => (
-                                <div
-                                    key={image.src}
-                                    className={`relative w-full overflow-hidden rounded-lg ${image.aspect}`}
-                                >
-                                    <Image
-                                        src={image.src}
-                                        alt={image.alt}
-                                        fill
-                                        sizes="(max-width: 639px) 45vw, (max-width: 767px) 45vw, (max-width: 1070px) 22vw, 245px"
-                                        className="object-cover transition-transform duration-500 hover:scale-105"
-                                    />
+                            Follow Us On Instagram: @RayCustomBoxes
+                        </Link>
+                    </div>
+
+
+
+                    <div className="lg:col-span-8 p-6 md:p-10 flex items-center">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 md:gap-6 w-full">
+
+                            {finishCards.map((item, index) => (
+                                <div key={index} className="nth-[2]:md:-mt-16 nth-[2]:md:mb-16 nth-[5]:md:-mt-16 nth-[5]:md:mb-16 bg-white flex flex-col shadow-sm border border-gray-200">
+
+
+                                    <div className="relative w-full aspect-[4/3]">
+                                        <Image
+                                            src={item.src}
+                                            alt={item.alt}
+                                            fill
+                                            sizes="(max-width: 768px) 100vw, 30vw"
+                                            className="object-cover"
+                                        />
+                                    </div>
+
+
+                                    <div className="p-4 md:p-5 text-center flex-1 flex flex-col justify-start">
+                                        <h4 className="text-base font-bold text-primary mb-2">
+                                            {item.title}
+                                        </h4>
+                                        <p className="text-sm text-desc leading-snug">
+                                            {item.desc}
+                                        </p>
+                                    </div>
+
                                 </div>
                             ))}
+
                         </div>
-                    ))}
+                    </div>
+
                 </div>
             </div>
         </section>

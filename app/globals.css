@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --primary: #383882;
+  --primary: #012144;
   --prim_hovr: #2c2c6e;
-  --RC_Green: #fe971f;
+  --RC_Green: #f8ad1b;
   --RC_Green_hovr: #ffa500;
   --title: #0a1a2bd6;
   --desc: #585858;
