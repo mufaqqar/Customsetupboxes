@@ -1,6 +1,8 @@
 
 "use client";
 
+import Image from "next/image";
+
 import {
     useMemo,
     useRef,
@@ -429,15 +431,17 @@ export default function PackagingCustomizer() {
                                             : "border-slate-200 hover:border-violet-300"
                                             }`}
                                     >
-                                        <div className="flex h-12 items-center justify-center overflow-hidden rounded-sm bg-white sm:h-16">
-                                            <img
+                                        <div className="relative flex h-12 items-center justify-center overflow-hidden rounded-sm bg-white sm:h-16">
+                                            <Image
                                                 src={item.image}
                                                 alt={item.label}
-                                                className="h-full w-full object-contain p-0.5"
+                                                className="object-contain p-0.5"
                                                 loading="lazy"
+                                                fill
+                                                sizes="(max-width: 640px) 48px, 48px"
                                                 onError={(e) => {
                                                     // Keep the layout usable if an image hasn't been added yet.
-                                                    e.currentTarget.style.opacity = "0.25";
+                                                    (e.currentTarget as HTMLImageElement).style.opacity = "0.25";
                                                 }}
                                             />
                                         </div>

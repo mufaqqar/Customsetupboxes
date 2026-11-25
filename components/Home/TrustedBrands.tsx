@@ -142,7 +142,7 @@ export default function TrustedBrands() {
         arrows: false,
         infinite: true,
         speed: 450,
-        slidesToShow: 6,
+        slidesToShow: 7,
         slidesToScroll: 1,
         autoplay: false,
         swipeToSlide: true,
@@ -167,49 +167,16 @@ export default function TrustedBrands() {
     };
 
     return (
-        <section className="w-full bg-gradient-to-b from-[#f7f7fc] via-white to-[#f7f7fc] px-4 py-10 sm:px-0 sm:py-14 lg:py-16">
-            <div className="mx-auto max-w-[1400px] rounded-xl bg-white/75 py-7 px-5 sm:px-10 sm:py-10">
-
-                {/* Section heading */}
-                <div className="mx-auto max-w-4/5 text-center">
-                    <div className="mb-3 flex items-center justify-center gap-2">
-                        <span className="h-px w-4 bg-primary" />
-                        <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-primary">
-                            Brands we work with
-                        </span>
-                        <span className="h-px w-4 bg-primary" />
-                    </div>
-
-                    <h2 className="md:text-[32px] text-2xl font-extrabold leading-tight text-primary text-center mb-4">
-                        Trusted by Leading Brands Across Industries
-                    </h2>
-
-                    <p className="mx-auto mt-2 max-w-4/5 text-lg text-desc sm:text-lg text-center">
-                        We’re proud to partner with amazing brands that trust us for their
-                        custom packaging needs. Quality, consistency, results that speak
-                        for themselves.
-                    </p>
-                </div>
-
+        <section className="py-8 sm:px-0 border-b border-slate-200">
+            <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
                 {/* Slick carousel */}
-                <div className="relative mt-7 sm:mt-9">
-
-                    {/* Previous arrow */}
-                    <button
-                        type="button"
-                        aria-label="Previous brands"
-                        onClick={() => sliderRef.current?.slickPrev()}
-                        className="absolute -left-2 top-1/2 z-10 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-slate-100 bg-white text-violet-700 shadow-md transition hover:border-violet-200 hover:bg-violet-50 sm:-left-3"
-                    >
-                        <FiChevronLeft size={18} />
-                    </button>
-
+                <div className="relative">
                     {/* Slider */}
-                    <div className="overflow-hidden rounded-lg border border-slate-100 bg-white/80 px-2 py-6 sm:px-3">
+                    <div className="overflow-hidden ">
                         <Slider ref={sliderRef} {...settings}>
                             {brands.map((brand) => (
                                 <div key={brand.name} className="px-1">
-                                    <div className="flex h-[100px] flex-col items-center justify-center rounded-lg border border-slate-100 bg-white px-1.5 transition duration-300 hover:border-violet-200 hover:shadow-sm sm:h-[110px]">
+                                    <div className="flex h-[100px] flex-col items-center justify-center bg-white px-1.5 transition duration-300 sm:h-[110px]">
                                         <BrandMark
                                             type={brand.logo}
                                             color={brand.color}
@@ -232,16 +199,6 @@ export default function TrustedBrands() {
                             ))}
                         </Slider>
                     </div>
-
-                    {/* Next arrow */}
-                    <button
-                        type="button"
-                        aria-label="Next brands"
-                        onClick={() => sliderRef.current?.slickNext()}
-                        className="absolute -right-2 top-1/2 z-10 flex h-8 w-8 translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-slate-100 bg-white text-violet-700 shadow-md transition hover:border-violet-200 hover:bg-violet-50 sm:-right-3"
-                    >
-                        <FiChevronRight size={18} />
-                    </button>
                 </div>
             </div>
         </section>

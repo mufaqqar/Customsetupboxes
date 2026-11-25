@@ -31,6 +31,13 @@ function wordpressImagePatterns(): RemotePattern[] {
     }
   }
 
+  // Allow sample imagery from Unsplash used in customer review cards.
+  patterns.set("https://images.unsplash.com", {
+    protocol: "https",
+    hostname: "images.unsplash.com",
+    pathname: "/**",
+  });
+
   for (const host of (process.env.WORDPRESS_IMAGE_HOSTS ?? "").split(",")) {
     const hostname = host.trim();
     if (!hostname) continue;

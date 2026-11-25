@@ -42,13 +42,13 @@ export default async function CategoryPage({ params }: Props) {
 
     if (!result) return notFound();
 
-    const { category, products } = result;
+    const { category } = result;
 
     return (
         <main>
             <CategoryHero category={category} />
             <ProductSearch />
-            <FeaturedProducts products={products} />
+            <FeaturedProducts />
             <CateInfo />
             <PackagingSteps />
             <TrustedBrands />

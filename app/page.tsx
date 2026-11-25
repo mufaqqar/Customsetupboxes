@@ -27,6 +27,7 @@ export default async function Home() {
   return (
     <main>
       <Banner />
+      <TrustedBrands />
       <CustomIndustry />
       <IndustrySlider />
       <WhoWeAre />
@@ -39,7 +40,7 @@ export default async function Home() {
       <PackagingGallery />
       <ScrollContent />
       <Faqs />
-      <TrustedBrands />
+      
       <CustomerReviews />
       <BlogSection posts={posts} />
       <CTA />

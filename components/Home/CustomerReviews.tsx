@@ -1,6 +1,7 @@
 
 "use client";
 
+import Image from "next/image";
 import Slider from "react-slick";
 import {
     FiArrowRight,
@@ -185,12 +186,14 @@ export default function CustomerReviews() {
                             <div key={review.company} className="h-full px-1.5 pb-2">
                                 <article className="flex md:h-[220px] h-[250px] gap-3 overflow-hidden rounded-xl border border-slate-200/80 bg-white p-2.5 shadow-[0_3px_12px_rgba(28,32,70,0.035)] transition hover:border-violet-200 hover:shadow-md sm:h-[230px]">
                                     {/* PRODUCT IMAGE */}
-                                    <div className="h-full w-[40%] shrink-0 overflow-hidden rounded-md bg-[#f1f0f5]">
-                                        <img
+                                    <div className="relative h-full w-[40%] shrink-0 overflow-hidden rounded-md bg-[#f1f0f5]">
+                                        <Image
                                             src={review.image}
                                             alt={`${review.company} product packaging`}
-                                            className="h-full w-full object-cover transition duration-500 hover:scale-105"
+                                            className="object-cover transition duration-500 hover:scale-105"
                                             loading="lazy"
+                                            fill
+                                            sizes="(max-width: 640px) 100vw, 40vw"
                                         />
                                     </div>
 

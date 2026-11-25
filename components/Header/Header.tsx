@@ -9,7 +9,6 @@ import { MdClose } from "react-icons/md";
 import { MblMenu } from "./MblMenu";
 import { FaPhoneVolume } from "react-icons/fa6";
 // import { IoLogoWhatsapp } from "react-icons/io";
-import { BsCart } from "react-icons/bs";
 import { IoMdMail } from "react-icons/io";
 
 const links: NavigationItem[] = Navlinks;
@@ -18,8 +17,6 @@ const Header = () => {
     const [mblMenu, setMblMenu] = useState(false);
     const [activeMenu, setActiveMenu] = useState<string | null>(null);
     const navRef = useRef<HTMLUListElement>(null);
-    const [isSticky, setIsSticky] = useState(false);
-    const stickyNavRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         const handler = (e: MouseEvent) => {
@@ -32,25 +29,11 @@ const Header = () => {
         return () => document.removeEventListener("mousedown", handler);
     }, []);
 
-    useEffect(() => {
-        const handleScroll = () => {
-            setIsSticky(window.scrollY > 150);
-        };
-
-        window.addEventListener("scroll", handleScroll, { passive: true });
-
-        handleScroll();
-
-        return () => {
-            window.removeEventListener("scroll", handleScroll);
-        };
-    }, []);
-
     return (
         <header className="bg-white shadow sticky top-0 z-50">
             {/* Top Bar - Matches Image */}
             <div className="bg-primary text-white py-2 hidden md:block">
-                <div className="container mx-auto px-5 sm:px-10 flex items-center justify-between">
+                <div className="max-w-[1400px] mx-auto px-5 sm:px-10 flex items-center justify-between">
                     {/* Social Icons */}
                     <div className="flex items-center gap-4">
                         <Link href="#" className="hover:text-gray-200 transition-colors"><FaFacebookF size={14} /></Link>
@@ -79,16 +62,16 @@ const Header = () => {
 
             {/* Mobile Top Bar */}
             <div className="md:hidden flex gap-2 items-center justify-center bg-primary">
-                <Link href="tel:+15555550100" className="text-xs font-medium text-white px-3 py-2 rounded-lg flex justify-center items-center gap-1 transition-all duration-300 ease-in-out">
-                    <FaPhoneVolume size={20} /> (555) 555-0100
+                <Link href="tel:8005588047" className="text-xs font-medium text-white px-3 py-2 rounded-lg flex justify-center items-center gap-1 transition-all duration-300 ease-in-out">
+                    <FaPhoneVolume size={20} />  800 558 8047
                 </Link>
-                <Link href="https://wa.me/15555550100" target="_blank" rel="noopener noreferrer" className="text-xs font-medium text-white px-3 py-2 rounded-lg flex justify-center items-center gap-1 transition-all duration-300 ease-in-out">
-                    <IoLogoWhatsapp size={18} />  WhatsApp Us
+                <Link href="https://wa.me/18005588047" target="_blank" rel="noopener noreferrer" className="text-xs font-medium text-white px-3 py-2 rounded-lg flex justify-center items-center gap-1 transition-all duration-300 ease-in-out">
+                    <FaWhatsapp size={18} />  WhatsApp Us
                 </Link>
             </div>
 
             {/* Middle Bar: Logo, Nav, Search */}
-            <div className='container mx-auto px-5 sm:px-10 py-1 flex items-center justify-between border-b border-RC_border md:border-none'>
+            <div className='max-w-[1400px] mx-auto px-5 sm:px-10 py-1 flex items-center justify-between border-b border-RC_border md:border-none'>
                 {/* Logo */}
                 <div className="flex-shrink-0">
                     <Link href="/" className="inline-flex">
@@ -96,46 +79,10 @@ const Header = () => {
                         <Image src="/images/logoblack.png" alt="logo" width={200} height={61} className="md:w-[200px] w-[150px] md:h-auto object-contain" />
                     </Link>
                 </div>
-                {mblMenu && <MblMenu setMblMenu={setMblMenu} />}
-                <div className="md:block hidden w-80 xl:w-125">
-                    <form className="rounded-lg border border-RC_border bg-transparent flex items-center py-2.5 px-4 h-10">
-                        <input
-                            id="search"
-                            name="search"
-                            placeholder="Search Products..."
-                            className="w-full outline-none traking-wider text-xs sm:text-sm h-full text-desc placeholder:text-desc" />
-                        <button className="text-title/50">
-                            <FaSearch />
-                        </button>
-                    </form>
-                </div>
-                <div className="flex items-center gap-3">
-                    <Link href="tel:+15555550100" className="text-base font-medium text-primary hover:text-white px-3 py-2 rounded-lg hidden md:flex items-center gap-2 bg-transparent hover:bg-primary border-2 border-primary transition-all duration-300 ease-in-out">
-                        <FaPhoneVolume size={22} /> (555) 555-0100
-                    </Link>
-                    <Link href="https://wa.me/15555550100" target="_blank" rel="noopener noreferrer" className="text-base font-medium text-white hover:text-RC_Green px-3 py-2 rounded-lg hidden md:flex items-center gap-2 bg-RC_Green hover:bg-transparent border-2 border-RC_Green transition-all duration-300 ease-in-out">
-                        <IoLogoWhatsapp size={22} />  WhatsApp Us
-                    </Link>
-                    <button onClick={() => setMblMenu(!mblMenu)} className="text-primary text-2xl md:hidden flex items-center gap-5">
-                        {!mblMenu ? <FaBars /> : <MdClose />}
-                    </button>
-                    <button className="text-2xl text-primary hover:text-prim_hovr relative cursor-pointer">
-                        <Link href="/cart" aria-label="Cart" className="relative inline-flex">
-                            <span className="text-xs inline-flex w-4.5 h-4.5 rounded-full bg-primary text-white text-center justify-center items-center absolute -right-2 -top-2">0</span>
-                            <BsCart />
-                        </Link>
-                    </button>
-                </div>
-            </div>
-            <div
-                ref={stickyNavRef}
-                className={`max-w-[1400px] mx-auto px-5 sm:px-10 md:flex hidden items-center justify-between bg-white py-2 border border-RC_border/50 rounded transition-all ease-in-out duration-300 ${isSticky
-                    ? "fixed top-0 left-0 right-0 z-[1000] w-full shadow-md"
-                    : "relative"
-                    }`}
-            >
-                <nav>
-                    <ul ref={navRef} className="flex md:flex-row gap-x-6 lg:gap-x-10 items-center justify-start">
+
+                {/* Desktop Navigation Links (Moved to middle) */}
+                <nav className="hidden md:block flex-1 px-8">
+                    <ul ref={navRef} className="flex items-center justify-center gap-x-8 lg:gap-x-10">
                         {links.map((item) => (
                             <li key={item.label} className="relative">
                                 {/* LINK */}

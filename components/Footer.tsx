@@ -33,31 +33,13 @@ const packagingProductsLinks = [
 ];
 
 const socialLinks = [
-  {
-    label: "Facebook",
-    href: "https://www.facebook.com/",
-    icon: FaFacebookF,
-    className: "bg-[#1877F2]",
-  },
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/",
-    icon: FaInstagram,
-    className:
-      "bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600",
-  },
-  {
-    label: "Pinterest",
-    href: "https://www.pinterest.com/",
-    icon: FaPinterestP,
-    className: "bg-[#BD081C]",
-  },
-  {
-    label: "YouTube",
-    href: "https://www.youtube.com/",
-    icon: FaYoutube,
-    className: "bg-[#FF0000]",
-  },
+  { label: "Facebook", href: "#", icon: FaFacebookF, bgColor: "bg-[#3b5998]" },
+  { label: "X", href: "#", icon: FaXTwitter, bgColor: "bg-black" },
+  { label: "Instagram", href: "#", icon: FaInstagram, bgColor: "bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600" },
+  { label: "LinkedIn", href: "#", icon: FaLinkedinIn, bgColor: "bg-[#0077b5]" },
+  { label: "YouTube", href: "#", icon: FaYoutube, bgColor: "bg-[#ff0000]" },
+  { label: "Pinterest", href: "#", icon: FaPinterestP, bgColor: "bg-[#bd081c]" },
+  { label: "TikTok", href: "#", icon: FaTiktok, bgColor: "bg-black" },
 ];
 
 export default function Footer() {
@@ -74,9 +56,9 @@ export default function Footer() {
             <Link href="/" aria-label="Home">
               <Image
                 src="/images/whitelogo.png"
-                alt="Ray Custom Boxes"
-                width={250}
-                height={90}
+                alt="Custom Boxes Lane"
+                width={220}
+                height={80}
                 priority
                 className="h-auto w-[220px] object-contain"
               />
@@ -131,57 +113,61 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact details */}
-          <div className="min-w-0 lg:pl-[30px]">
-            <h3 className="mb-4 whitespace-nowrap text-[22px] font-bold leading-tight text-white sm:text-[23px]">
-              Contact Details
-            </h3>
-
-            <ul className="space-y-[11px] text-[12px] leading-[18px] text-white">
-              <li className="flex items-start gap-[9px]">
-                <FaPhoneAlt className="mt-[2px] shrink-0 text-[14px] text-white" />
-                <a
-                  href="tel:+15555550100"
-                  className="transition-colors hover:text-white/75"
-                >
-                  (555) 555-0100
+          {/* Column 4: Contact Us */}
+          <div>
+            <h3 className="text-xl font-semibold mb-4 text-white">Contact Us</h3>
+            <ul className="space-y-4 text-sm text-white">
+              <li className="flex items-start gap-3">
+                <FaMapMarkerAlt className="mt-1 shrink-0 text-RC_Green_hovr text-base" />
+                <span>
+                  Head Office : 16520 Westgrove Drive,<br />
+                  Addison, TX 75001
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <FaMapMarkerAlt className="mt-1 shrink-0 text-RC_Green_hovr text-base" />
+                <span>
+                  4720 Salis Road, Jacksonville FL<br />
+                  32256
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <FaPhoneAlt className="mt-1 shrink-0 text-RC_Green_hovr" />
+                <a href="tel:9048999020" className="transition-colors hover:text-RC_Green_hovr">
+                  (904) 899-9020
                 </a>
               </li>
-
-              <li className="flex items-start gap-[9px]">
-                <FaEnvelope className="mt-[2px] shrink-0 text-[14px] text-white" />
-                <a
-                  href="mailto:sales@raycustomboxes.com"
-                  className="break-all transition-colors hover:text-white/75"
-                >
-                  sales@raycustomboxes.com
-                </a>
-              </li>
-
-              <li className="flex items-start gap-[10px]">
-                <FaMapMarkerAlt className="mt-[2px] shrink-0 text-base text-white" />
-                <a
-                  href="https://maps.google.com/?q=500+W+2nd+Street+Austin+TX+78701"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition-colors hover:text-white/75"
-                >
-                  500 W 2nd Street
-                  <br />
-                  Austin, TX 78701 United
-                  <br />
-                  States
+              <li className="flex items-start gap-3">
+                <FaEnvelope className="mt-1 shrink-0 text-RC_Green_hovr" />
+                <a href="mailto:sales@customboxeslane.com" className="break-all transition-colors hover:text-RC_Green_hovr">
+                  sales@customboxeslane.com
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="flex flex-col items-center justify-between gap-5 border-t border-RC_border py-[15px] sm:flex-row sm:gap-4">
-          <p className="text-center text-[12px] leading-5 text-white sm:text-left">
-            All rights reserved Ray Custom Boxes © 2026
-          </p>
+        {/* Payment & Trust Badges Strip */}
+        <div className="border-t border-white/20 py-6 flex flex-wrap justify-center items-center gap-8 md:gap-12">
+          {/* Replace with your actual payment image */}
+          <Image 
+            src="/images/payment-img.webp" 
+            alt="Payment Methods" 
+            width={280} 
+            height={60} 
+            className="object-contain"
+          />
+          {/* Replace with your actual trust badge image */}
+          <Image 
+            src="/images/f-img-1.webp" 
+            alt="Trust Badges" 
+            width={350} 
+            height={80} 
+            className="object-contain"
+          />
+        </div>
+
+      </div>
 
       {/* Bottom Bar */}
       <div className="bg-black/20 py-4 text-center">

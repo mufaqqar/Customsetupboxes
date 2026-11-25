@@ -9,6 +9,7 @@ import { useState } from "react";
 type BlogCard = {
     slug: string;
     title: string;
+    href?: string;
     image: string;
 };
 
