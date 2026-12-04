@@ -38,6 +38,13 @@ function wordpressImagePatterns(): RemotePattern[] {
     pathname: "/**",
   });
 
+  // Allow flag images from FlagCDN (used in the header region switcher).
+  patterns.set("https://flagcdn.com", {
+    protocol: "https",
+    hostname: "flagcdn.com",
+    pathname: "/**",
+  });
+
   for (const host of (process.env.WORDPRESS_IMAGE_HOSTS ?? "").split(",")) {
     const hostname = host.trim();
     if (!hostname) continue;

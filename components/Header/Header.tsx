@@ -1,14 +1,11 @@
 "use client"
 import { NavigationItem, Navlinks } from "@/data/NavLinks";
-import Image from "next/image"
-import Link from "next/link"
+import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { FaBars, FaSearch, FaFacebookF, FaYoutube, FaPinterestP, FaInstagram, FaPhoneAlt, FaWhatsapp } from "react-icons/fa"
-import { HiChevronDown } from "react-icons/hi"
+import { FaSearch, FaBars, FaChevronDown, FaShoppingCart, FaUser } from "react-icons/fa";
 import { MdClose } from "react-icons/md";
 import { MblMenu } from "./MblMenu";
-import { FaPhoneVolume } from "react-icons/fa6";
-import { IoMdMail } from "react-icons/io";
 
 const links: NavigationItem[] = Navlinks;
 
@@ -23,173 +20,197 @@ const Header = () => {
                 setActiveMenu(null);
             }
         };
-
         document.addEventListener("mousedown", handler);
         return () => document.removeEventListener("mousedown", handler);
     }, []);
 
     return (
-        <header className="bg-white shadow sticky top-0 z-50">
-            {/* Top Bar - Matches Image */}
-            <div className="bg-primary text-white py-2 hidden md:block">
-                <div className="max-w-[1400px] mx-auto px-5 sm:px-10 flex items-center justify-between">
-                    {/* Social Icons */}
-                    <div className="flex items-center gap-4">
-                        <Link href="#" className="hover:text-gray-200 transition-colors"><FaFacebookF size={14} /></Link>
-                        <Link href="#" className="hover:text-gray-200 transition-colors"><svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg></Link>
-                        <Link href="#" className="hover:text-gray-200 transition-colors"><FaYoutube size={16} /></Link>
-                        <Link href="#" className="hover:text-gray-200 transition-colors"><FaPinterestP size={14} /></Link>
-                        <Link href="#" className="hover:text-gray-200 transition-colors"><FaInstagram size={16} /></Link>
-                    </div>
-
-                    {/* Contact Info */}
-                    <div className="flex items-center gap-4 text-sm font-medium">
-                        <Link href="tel:9048999020" className="flex items-center gap-2 hover:text-gray-200 transition-colors">
-                            <FaPhoneAlt size={12} /> Call Us : (904) 899-9020
-                        </Link>
-                        <span className="text-white/40">|</span>
-                        <Link href="mailto:sales@customboxeslane.com" className="flex items-center gap-2 hover:text-gray-200 transition-colors">
-                            <IoMdMail size={16} /> sales@customboxeslane.com
-                        </Link>
-                        <span className="text-white/40">|</span>
-                        <Link href="https://wa.me/18005588047" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-gray-200 transition-colors">
-                            <FaWhatsapp size={16} />
-                        </Link>
-                    </div>
-                </div>
+        <header className="bg-white shadow-sm sticky top-0 z-50 font-sans">
+            {/* 1. Top Banner (Using primary color) */}
+            <div className="bg-primary text-white text-center py-2 text-xs sm:text-sm font-medium">
+                Save 50% on export or <span className="underline cursor-pointer hover:text-secondary transition-colors">super-express production</span> until 12/31.
             </div>
 
-            {/* Mobile Top Bar */}
-            <div className="md:hidden flex gap-2 items-center justify-center bg-primary">
-                <Link href="tel:8005588047" className="text-xs font-medium text-white px-3 py-2 rounded-lg flex justify-center items-center gap-1 transition-all duration-300 ease-in-out">
-                    <FaPhoneVolume size={20} />  800 558 8047
-                </Link>
-                <Link href="https://wa.me/18005588047" target="_blank" rel="noopener noreferrer" className="text-xs font-medium text-white px-3 py-2 rounded-lg flex justify-center items-center gap-1 transition-all duration-300 ease-in-out">
-                    <FaWhatsapp size={18} />  WhatsApp Us
-                </Link>
-            </div>
-
-            {/* Middle Bar: Logo, Nav, Search */}
-            <div className='max-w-[1400px] mx-auto px-5 sm:px-10 py-1 flex items-center justify-between border-b border-RC_border md:border-none'>
+            {/* 2. Main Header Area (Logo, Search, Right Actions) */}
+            <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-6">
+                
                 {/* Logo */}
                 <div className="flex-shrink-0">
-                    <Link href="/" className="inline-flex">
-                        {/* Adjusted width to match image proportions better */}
-                        <Image src="/images/logonew.png" alt="logo" width={200} height={61} className="md:w-[200px] w-[150px] md:h-auto object-contain" />
+                    <Link href="/" className="inline-flex items-center gap-2">
+                        <Image src="/images/logonew.png" alt="Packbox" width={160} height={40} className="object-contain" />
                     </Link>
                 </div>
 
-                {/* Desktop Navigation Links (Moved to middle) */}
-                <nav className="hidden md:block flex-1 px-8">
-                    <ul ref={navRef} className="flex items-center justify-center gap-x-8 lg:gap-x-10">
-                        {links.map((item) => (
-                            <li key={item.label} className="relative">
-                                {/* LINK */}
-                                {item.type === "link" && (
-                                    <Link
-                                        onMouseEnter={() => setActiveMenu(null)}
-                                        href={item.slug || "#"}
-                                        className="text-[15px] font-bold text-title flex items-center gap-3 hover:text-primary duration-300"
-                                    >
-                                        {item.label}
-                                    </Link>
-                                )}
-
-                                {/* DROPDOWN */}
-                                {item.type === "dropdown" && (
-                                    <>
-                                        <Link
-                                            href={item.slug || "#"}
-                                            onMouseEnter={() => setActiveMenu(item.label)}
-                                            className="text-[15px] font-bold text-title flex items-center gap-2 hover:text-primary duration-300"
-                                        >
-                                            {item.label} <HiChevronDown />
-                                        </Link>
-
-                                        {activeMenu === item.label && (
-                                            <div onMouseLeave={() => setActiveMenu(null)} className="absolute w-60 top-full bg-white shadow-[0_10px_30px_0_rgba(0,0,0,0.15)] border border-RC_border/50 border-t-2 border-t-primary p-2.5 flex flex-col gap-1 divide-y divide-[#eee] z-[999] mt-4">
-                                                {item.children?.map((child) => (
-                                                    <Link
-                                                        key={child.label}
-                                                        href={child.slug}
-                                                        className="flex items-center gap-x-2.5 hover:text-primary text-desc px-3.5 py-2.5 rounded-sm group"
-                                                        onClick={() => setActiveMenu(null)}
-                                                    >
-                                                        <span className="text-[13px] font-bold text-desc capitalize group-hover:bg-primary group-hover:text-white w-7 h-7 rounded-md flex items-center justify-center bg-primary/10">
-                                                            {child.label[0]}
-                                                        </span>
-                                                        <span className="text-xs sm:text-sm font-medium">{child.label}</span>
-                                                    </Link>
-                                                ))}
-                                            </div>
-                                        )}
-                                    </>
-                                )}
-
-                                {/* MEGA MENU */}
-                                {item.type === "mega" && (
-                                    <>
-                                        <Link
-                                            href={item.slug || "#"}
-                                            onMouseEnter={() => setActiveMenu(item.label)}
-                                            className="text-[15px] font-bold text-title flex items-center gap-2 hover:text-primary duration-300"
-                                        >
-                                            {item.label} <HiChevronDown />
-                                        </Link>
-
-                                        {activeMenu === item.label && (
-                                            <div onMouseLeave={() => setActiveMenu(null)} className="absolute w-full top-full pt-4 left-0 right-0 z-[999]">
-                                                <div className="w-[720px] bg-white shadow-[0_10px_30px_0_rgba(0,0,0,0.15)] p-5 border border-RC_border/50 border-t-2 border-t-primary bg-[radial-gradient(circle_at_top_left,rgba(55,56,130,0.05),transparent_50%),radial-gradient(circle_at_bottom_right,rgba(55,56,130,0.05),transparent_50%)]">
-                                                    <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                                                        {item.children?.flatMap(group => group.items).map((i) => (
-                                                            <Link
-                                                                key={i.label}
-                                                                href={i.slug}
-                                                                className="flex items-center gap-x-2.5 hover:text-primary text-desc bg-transparent hover:bg-primary/5 py-2 px-3 rounded-sm border-b border-[#eee] group"
-                                                                onClick={() => setActiveMenu(null)}
-                                                            >
-                                                                <span className="text-[13px] font-bold text-desc capitalize group-hover:bg-primary group-hover:text-white w-7 h-7 rounded-md flex items-center justify-center bg-primary/10">
-                                                                    {i.label[0]}
-                                                                </span>
-                                                                <span className="text-xs sm:text-sm font-medium">{i.label}</span>
-                                                            </Link>
-                                                        ))}
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        )}
-                                    </>
-                                )}
-                            </li>
-                        ))}
-                    </ul>
-                </nav>
-
-                {/* Search Bar - Right Aligned */}
-                <div className="hidden md:block w-72 lg:w-72 relative">
-                    <form className="rounded-full border border-gray-300 bg-transparent flex items-center h-10 overflow-hidden">
+                {/* Centered Search Bar */}
+                <div className="hidden md:block flex-1 max-w-2xl relative">
+                    <form className="relative flex items-center w-full h-11 border border-RC_border rounded-full overflow-hidden bg-white focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
                         <input
                             id="search"
                             name="search"
-                            placeholder="Search"
-                            className="w-full outline-none tracking-wider text-sm h-full text-desc placeholder:text-gray-400 px-4" />
-                        <button className="bg-transparent text-gray-500 px-4 border-l border-gray-300 h-full flex items-center hover:text-primary transition-colors">
-                            <FaSearch />
+                            placeholder="Search by product, categories..."
+                            className="w-full outline-none text-sm text-desc placeholder:text-gray-400 px-5 bg-transparent h-full"
+                        />
+                        <button className="text-gray-500 px-5 h-full flex items-center hover:text-primary transition-colors">
+                            <FaSearch size={18} />
                         </button>
                     </form>
                 </div>
 
-                {/* Mobile Icons */}
-                <div className="flex items-center gap-3 md:hidden">
-                    <button onClick={() => setMblMenu(!mblMenu)} className="text-primary text-2xl flex items-center gap-5">
+                             {/* Right Actions (Region, Login, Cart) */}
+                <div className="hidden md:flex items-center gap-6 text-sm text-title font-medium">
+                    {/* Region Switcher */}
+                    <button className="flex items-center gap-2 hover:text-primary transition-colors group">
+                        {/* Using FlagCDN for the UK flag. Replace src with your local file if preferred */}
+                        <div className="relative w-5 h-4 overflow-hidden rounded-sm border border-RC_border flex-shrink-0">
+                            <Image 
+                                src="https://flagcdn.com/w40/gb.png" 
+                                alt="UK Flag" 
+                                fill 
+                                className="object-cover"
+                                sizes="20px"
+                            />
+                        </div>
+                        <span className="hidden lg:inline">Region switcher flag</span>
+                        <FaChevronDown size={10} className="group-hover:text-primary transition-colors" />
+                    </button>
+
+                    {/* Login */}
+                    <Link href="/login" className="flex items-center gap-2 hover:text-primary transition-colors">
+                        <FaUser size={16} />
+                        <span>Log in</span>
+                    </Link>
+
+                    {/* Cart Icon */}
+                    <Link href="/cart" className="flex items-center justify-center w-10 h-10 border border-RC_border rounded-md hover:border-primary hover:text-primary transition-colors">
+                        <FaShoppingCart size={18} />
+                    </Link>
+                </div>
+
+                {/* Mobile Menu Toggle */}
+                <div className="flex items-center md:hidden">
+                    <button onClick={() => setMblMenu(!mblMenu)} className="text-title text-2xl p-2 hover:text-primary transition-colors">
                         {!mblMenu ? <FaBars /> : <MdClose />}
                     </button>
                 </div>
             </div>
 
+            {/* 3. Secondary Navigation Row (Category Links) */}
+            <div className="hidden md:block border-t border-RC_border">
+                <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+                    <nav className="flex items-center h-12">
+                        <ul ref={navRef} className="flex items-center gap-x-8 text-[13px] font-semibold text-title w-full">
+                            
+                            {/* "All the products" with divider line */}
+                            <li className="pr-6 border-r border-RC_border">
+                                <Link href="/products" className="hover:text-primary transition-colors">
+                                    All the products
+                                </Link>
+                            </li>
+
+                            {/* Render your Navlinks here */}
+                            {links.map((item) => (
+                                <li key={item.label} className="relative h-full flex items-center">
+                                    {item.type === "link" && (
+                                        <Link
+                                            onMouseEnter={() => setActiveMenu(null)}
+                                            href={item.slug || "#"}
+                                            className="hover:text-primary transition-colors"
+                                        >
+                                            {item.label}
+                                        </Link>
+                                    )}
+
+                                    {item.type === "dropdown" && (
+                                        <>
+                                            <Link
+                                                href={item.slug || "#"}
+                                                onMouseEnter={() => setActiveMenu(item.label)}
+                                                className="flex items-center gap-1 hover:text-primary transition-colors"
+                                            >
+                                                {item.label} <FaChevronDown size={10} />
+                                            </Link>
+
+                                            {activeMenu === item.label && (
+                                                <div onMouseLeave={() => setActiveMenu(null)} className="absolute w-60 top-full bg-white shadow-xl border border-RC_border p-2 flex flex-col z-[999]">
+                                                    {item.children?.map((child) => (
+                                                        <Link
+                                                            key={child.label}
+                                                            href={child.slug}
+                                                            className="flex items-center gap-2 hover:text-primary px-3 py-2 text-desc hover:bg-background rounded transition-colors"
+                                                            onClick={() => setActiveMenu(null)}
+                                                        >
+                                                            {child.label}
+                                                        </Link>
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </>
+                                    )}
+
+                                    {item.type === "mega" && (
+                                        <>
+                                            <Link
+                                                href={item.slug || "#"}
+                                                onMouseEnter={() => setActiveMenu(item.label)}
+                                                className="flex items-center gap-1 hover:text-primary transition-colors"
+                                            >
+                                                {item.label} <FaChevronDown size={10} />
+                                            </Link>
+
+                                            {activeMenu === item.label && (
+                                                <div onMouseLeave={() => setActiveMenu(null)} className="absolute w-full top-full left-0 right-0 z-[999]">
+                                                    <div className="w-[720px] bg-white shadow-xl p-5 border border-RC_border">
+                                                        <div className="grid grid-cols-3 gap-3">
+                                                            {item.children?.flatMap(group => group.items).map((i) => (
+                                                                <Link
+                                                                    key={i.label}
+                                                                    href={i.slug}
+                                                                    className="flex items-center gap-2 hover:text-primary hover:bg-background py-2 px-3 rounded group transition-colors"
+                                                                    onClick={() => setActiveMenu(null)}
+                                                                >
+                                                                    <span className="w-6 h-6 flex items-center justify-center bg-background text-desc rounded text-xs font-bold group-hover:bg-primary group-hover:text-white transition-colors">
+                                                                        {i.label[0]}
+                                                                    </span>
+                                                                    <span className="text-sm">{i.label}</span>
+                                                                </Link>
+                                                            ))}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </>
+                                    )}
+                                </li>
+                            ))}
+
+                            {/* Example of static links on the right */}
+                            <li className="ml-auto">
+                                <Link href="/sustainability" className="hover:text-primary transition-colors">Sustainability</Link>
+                            </li>
+                            <li>
+                                <Link href="/company" className="hover:text-primary transition-colors">Company</Link>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+
+            {/* Mobile Search Bar */}
+            <div className="md:hidden px-4 pb-4 bg-white">
+                <form className="relative flex items-center w-full h-10 border border-RC_border rounded-full overflow-hidden bg-white focus-within:border-primary transition-all">
+                    <input
+                        placeholder="Search..."
+                        className="w-full outline-none text-sm px-4 bg-transparent h-full text-desc"
+                    />
+                    <button className="text-gray-500 px-4 h-full hover:text-primary transition-colors">
+                        <FaSearch size={16} />
+                    </button>
+                </form>
+            </div>
+
             {mblMenu && <MblMenu setMblMenu={setMblMenu} />}
         </header>
-    )
-}
+    );
+};
 
-export default Header
+export default Header;
