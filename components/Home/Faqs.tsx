@@ -63,7 +63,7 @@ const Faqs = () => {
         </h2>
 
         <p className="mx-auto mb-8 max-w-3xl text-center text-base leading-7 text-desc md:mb-10 md:text-lg">
-          Trusted by 1,000+ USA brands, Ray Custom Boxes provides clear answers
+          Trusted by 1,000+ USA brands, Custom Setup Boxes provides clear answers
           to your most common questions about custom packaging, printing,
           pricing, and fast delivery.
         </p>

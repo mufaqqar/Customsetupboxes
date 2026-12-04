@@ -11,7 +11,7 @@ const ScrollContent = () => {
                                 Wholesale Custom Boxes for USA Brands
                             </h2>
                             <p className=''>
-                                Packaging is often the first physical touchpoint a customer has with a product, so it needs to do more than keep items safe. Ray Custom Boxes helps brands across the USA turn plain cartons into memorable packaging with custom sizes, printed artwork and finishes that match their budget. Whether you need a few hundred mailers for a product launch or ongoing wholesale supply, our team builds each order around your product, timeline and brand guidelines.
+                                Packaging is often the first physical touchpoint a customer has with a product, so it needs to do more than keep items safe. Custom Setup Boxes helps brands across the USA turn plain cartons into memorable packaging with custom sizes, printed artwork and finishes that match their budget. Whether you need a few hundred mailers for a product launch or ongoing wholesale supply, our team builds each order around your product, timeline and brand guidelines.
                             </p>
                             <p>
                                 From first-time sellers and home-based makers to established retailers, we supply packaging in quantities that make sense. Choose retail-ready display boxes, sturdy shipping cartons or premium rigid boxes, then select the board, print method and finish that fit your goals. Our range of styles, dimensions and coatings gives you room to create packaging that looks considered and protects your product in transit.
@@ -29,7 +29,7 @@ const ScrollContent = () => {
                                 Good packaging does two jobs at once: it safeguards the product and communicates what a brand stands for. Clear branding, thoughtful structure and a clean finish can build trust before a customer opens the box. When packaging looks and feels intentional, it supports repeat purchases and word-of-mouth recommendations.
                             </p>
                             <h2>
-                                Get More From Your Packaging with Ray Custom Boxes
+                                Get More From Your Packaging with Custom Setup Boxes
                             </h2>
                             <p>
                                 Custom packaging supports recognition, product safety and perceived value. Every project we quote can be tailored around the way your product is stored, shipped, displayed and sold. Our team can help you compare materials, plan dielines and choose finishes that balance presentation with practical production.

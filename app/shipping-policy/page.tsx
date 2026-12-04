@@ -3,9 +3,9 @@ import PageHero from "@/components/Common/PageHero";
 import PolicyContent from "@/components/Common/PolicyContent";
 
 export const metadata: Metadata = {
-    title: "Shipping Policy | Ray Custom Boxes",
+    title: "Shipping Policy | Custom Setup Boxes",
     description:
-        "Production timelines, shipping methods, delivery estimates and tracking information for Ray Custom Boxes.",
+        "Production timelines, shipping methods, delivery estimates and tracking information for Custom Setup Boxes.",
 };
 
 export default function ShippingPolicyPage() {
@@ -51,7 +51,7 @@ export default function ShippingPolicyPage() {
                     {
                         heading: "International shipping",
                         paragraphs: [
-                            "At this time, we primarily ship within the United States. If you need delivery outside the US, contact sales@raycustomboxes.com to discuss options.",
+                            "At this time, we primarily ship within the United States. If you need delivery outside the US, contact sales@customsetupboxes.com to discuss options.",
                         ],
                     },
                 ]}

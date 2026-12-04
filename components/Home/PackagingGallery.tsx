@@ -63,7 +63,7 @@ export default function PackagingGallery() {
                             rel="noopener noreferrer"
                             className="text-secondary font-semibold hover:text-white transition-colors duration-300"
                         >
-                            Follow Us On Instagram: @RayCustomBoxes
+                            Follow Us On Instagram: @CustomSetupBoxes
                         </Link>
                     </div>
 

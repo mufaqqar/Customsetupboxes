@@ -412,10 +412,10 @@ export default function QuoteForm() {
                                 <FiPhone size={13} /> (555) 555-0100
                             </a>
                             <a
-                                href="mailto:sales@raycustomboxes.com"
+                                href="mailto:sales@customsetupboxes.com"
                                 className="flex items-center gap-2 hover:text-white"
                             >
-                                <FiMessageCircle size={13} /> sales@raycustomboxes.com
+                                <FiMessageCircle size={13} /> sales@customsetupboxes.com
                             </a>
                             <p className="flex items-center gap-2">
                                 <FiClock size={13} /> Mon – Fri: 9 AM – 5 PM

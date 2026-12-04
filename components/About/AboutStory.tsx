@@ -38,7 +38,7 @@ export default function AboutStory() {
                     <h2 className="mb-4 text-2xl font-extrabold leading-tight text-primary md:text-[32px]">Our Story</h2>
 
                     <p className="text-base leading-7 text-desc">
-                        Ray Custom Boxes started with a simple idea: small and mid-sized brands deserve the same
+                        Custom Setup Boxes started with a simple idea: small and mid-sized brands deserve the same
                         packaging quality as the biggest retailers. Today we produce mailer boxes, corrugated
                         shipping boxes, rigid boxes, folding cartons and paper bags for more than a thousand
                         brands, while keeping the same hands-on service we started with.

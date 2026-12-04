@@ -7,9 +7,9 @@ import CTA from "@/components/Home/CTA";
 import { getBlogPosts } from "@/lib/wordpress";
 
 export const metadata: Metadata = {
-    title: "Packaging Blog | Ray Custom Boxes",
+    title: "Packaging Blog | Custom Setup Boxes",
     description:
-        "Packaging guides, sizing charts, material comparisons and design ideas from the Ray Custom Boxes team.",
+        "Packaging guides, sizing charts, material comparisons and design ideas from the Custom Setup Boxes team.",
 };
 
 export default async function BlogPage() {

@@ -3,9 +3,9 @@ import PageHero from "@/components/Common/PageHero";
 import PolicyContent from "@/components/Common/PolicyContent";
 
 export const metadata: Metadata = {
-    title: "Privacy Policy | Ray Custom Boxes",
+    title: "Privacy Policy | Custom Setup Boxes",
     description:
-        "How Ray Custom Boxes collects, uses and protects your personal information when you use our website.",
+        "How Custom Setup Boxes collects, uses and protects your personal information when you use our website.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
 
             <PolicyContent
                 updated="October 22, 2026"
-                intro="Ray Custom Boxes respects your privacy. This Privacy Policy describes how we collect, use, disclose and safeguard information when you visit raycustomboxes.com or submit an enquiry through our site."
+                intro="Custom Setup Boxes respects your privacy. This Privacy Policy describes how we collect, use, disclose and safeguard information when you visit customsetupboxes.com or submit an enquiry through our site."
                 sections={[
                     {
                         heading: "Information we collect",
@@ -41,7 +41,7 @@ export default function PrivacyPolicyPage() {
                         heading: "Sharing and disclosure",
                         paragraphs: [
                             "We share information only with service providers that help us run the business (for example hosting, email delivery and payment processing) and only to the extent needed to perform those services.",
-                            "We may disclose information if required by law, to enforce our policies, or to protect the rights, safety or property of Ray Custom Boxes or others.",
+                            "We may disclose information if required by law, to enforce our policies, or to protect the rights, safety or property of Custom Setup Boxes or others.",
                             "We do not sell your personal information.",
                         ],
                     },
@@ -61,7 +61,7 @@ export default function PrivacyPolicyPage() {
                     {
                         heading: "Your rights",
                         paragraphs: [
-                            "Depending on your location, you may have rights to access, correct, delete or restrict use of your personal information. To make a request, email sales@raycustomboxes.com.",
+                            "Depending on your location, you may have rights to access, correct, delete or restrict use of your personal information. To make a request, email sales@customsetupboxes.com.",
                         ],
                     },
                 ]}

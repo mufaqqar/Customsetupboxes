@@ -48,10 +48,10 @@ export default function PolicyContent({ updated, intro, sections }: Props) {
                         <p className="text-sm leading-6 text-desc">
                             Email{" "}
                             <a
-                                href="mailto:sales@raycustomboxes.com"
+                                href="mailto:sales@customsetupboxes.com"
                                 className="font-semibold text-primary underline decoration-RC_Green underline-offset-2"
                             >
-                                sales@raycustomboxes.com
+                                sales@customsetupboxes.com
                             </a>{" "}
                             or call{" "}
                             <a

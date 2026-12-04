@@ -58,7 +58,7 @@ const Tab1 = () => {
                     Custom Boxes Wholesale Suppliers in the USA
                 </h2>
                 <p className=''>
-                    Product packaging has to work in several settings at once: on a shelf, in a warehouse and in a customer hands. Ray Custom Boxes manufactures custom-printed boxes at wholesale rates for businesses across the USA, from small independent sellers to larger retail operations. We focus on durable construction, clean print and finishes that give packaging a premium feel without unnecessary complexity.
+                    Product packaging has to work in several settings at once: on a shelf, in a warehouse and in a customer hands. Custom Setup Boxes manufactures custom-printed boxes at wholesale rates for businesses across the USA, from small independent sellers to larger retail operations. We focus on durable construction, clean print and finishes that give packaging a premium feel without unnecessary complexity.
                 </p>
                 <p>
                     Starting a new product line or scaling an existing one? We supply custom boxes in bulk at competitive wholesale prices. Choose retail display boxes, protective shipping cartons or luxury presentation packaging in the style, size and finish that suit your product. Our range gives you room to create packaging that is both practical and memorable.
@@ -76,7 +76,7 @@ const Tab1 = () => {
                     Packaging has a dual role: it protects what is inside and communicates what the brand stands for. Well-designed boxes can make a product easier to merchandise, reduce handling damage and create a better unboxing moment. When customers can see and feel the care that went into the packaging, it can strengthen trust and encourage repeat orders.
                 </p>
                 <h2>
-                    Increase Brand Value with Ray Custom Boxes
+                    Increase Brand Value with Custom Setup Boxes
                 </h2>
                 <p>
                     Every custom box we produce can be tailored to your product and sales channel. Our team can help you choose the right structure, material and finish to support recognition, protection and perceived value. We work with brands of different sizes to create packaging that fits both their product and their budget.

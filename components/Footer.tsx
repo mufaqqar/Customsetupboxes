@@ -173,7 +173,7 @@ export default function Footer() {
       <div className="bg-black/20 py-4 text-center">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-10 flex flex-col md:flex-row justify-center items-center gap-2 md:gap-4">
             <p className="text-[13px] text-white/80">
-              Copyright © 2026 raycustomboxes.com All rights reserved.
+              Copyright © 2026 customsetupboxes.com All rights reserved.
             </p>
             {/* Optional DMCA Badge */}
             <div className="flex items-center gap-1 bg-white text-black px-2 py-0.5 rounded text-[10px] font-bold uppercase">

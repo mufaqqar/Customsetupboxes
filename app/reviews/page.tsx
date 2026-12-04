@@ -7,9 +7,9 @@ import TrustedBrands from "@/components/Home/TrustedBrands";
 import { FiAward, FiPackage, FiStar, FiUsers } from "react-icons/fi";
 
 export const metadata: Metadata = {
-    title: "Customer Reviews | Ray Custom Boxes",
+    title: "Customer Reviews | Custom Setup Boxes",
     description:
-        "Read reviews from brands that order custom printed boxes, mailers and rigid packaging from Ray Custom Boxes.",
+        "Read reviews from brands that order custom printed boxes, mailers and rigid packaging from Custom Setup Boxes.",
 };
 
 const stats = [
@@ -24,7 +24,7 @@ export default function ReviewsPage() {
         <main className="bg-background">
             <PageHero
                 title="Customer Reviews"
-                subtitle="Thousands of brands trust Ray Custom Boxes for printed mailers, rigid boxes and retail packaging. Here is what they say about our print quality, timelines and support."
+                subtitle="Thousands of brands trust Custom Setup Boxes for printed mailers, rigid boxes and retail packaging. Here is what they say about our print quality, timelines and support."
                 crumbs={[{ label: "Reviews" }]}
             />
 

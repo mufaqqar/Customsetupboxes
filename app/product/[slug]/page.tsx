@@ -24,11 +24,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const product = await getProduct(slug);
 
     if (!product) {
-        return { title: "Product Not Found | Ray Custom Boxes" };
+        return { title: "Product Not Found | Custom Setup Boxes" };
     }
 
     return {
-        title: `${product.name} | Ray Custom Boxes`,
+        title: `${product.name} | Custom Setup Boxes`,
         description: product.description,
     };
 }

@@ -17,8 +17,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ray Custom Boxes ",
-  description: "Ray Custom Boxes delivers premium custom printed boxes and packaging solutions across the USA.",
+  title: "Custom Setup Boxes",
+  description: "Custom Setup Boxes delivers premium custom printed boxes and packaging solutions across the USA.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

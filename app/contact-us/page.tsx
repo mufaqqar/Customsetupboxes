@@ -6,9 +6,9 @@ import CTA from "@/components/Home/CTA";
 import Faqs from "@/components/Home/Faqs";
 
 export const metadata: Metadata = {
-    title: "Contact Us | Ray Custom Boxes",
+    title: "Contact Us | Custom Setup Boxes",
     description:
-        "Talk to our packaging experts for custom boxes, printed packaging and design support. Call (555) 555-0100, email sales@raycustomboxes.com or visit us in Austin, TX.",
+        "Talk to our packaging experts for custom boxes, printed packaging and design support. Call (555) 555-0100, email sales@customsetupboxes.com or visit us in Austin, TX.",
 };
 
 export default function ContactUsPage() {

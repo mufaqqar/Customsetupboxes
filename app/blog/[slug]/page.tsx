@@ -21,11 +21,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const post = await getBlogPost(slug);
 
     if (!post) {
-        return { title: "Article Not Found | Ray Custom Boxes" };
+        return { title: "Article Not Found | Custom Setup Boxes" };
     }
 
     return {
-        title: `${post.title} | Ray Custom Boxes`,
+        title: `${post.title} | Custom Setup Boxes`,
         description: post.excerpt,
     };
 }

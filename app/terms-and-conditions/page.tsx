@@ -3,9 +3,9 @@ import PageHero from "@/components/Common/PageHero";
 import PolicyContent from "@/components/Common/PolicyContent";
 
 export const metadata: Metadata = {
-    title: "Terms & Conditions | Ray Custom Boxes",
+    title: "Terms & Conditions | Custom Setup Boxes",
     description:
-        "Terms and conditions governing the use of raycustomboxes.com and orders placed with Ray Custom Boxes.",
+        "Terms and conditions governing the use of customsetupboxes.com and orders placed with Custom Setup Boxes.",
 };
 
 export default function TermsAndConditionsPage() {
@@ -13,13 +13,13 @@ export default function TermsAndConditionsPage() {
         <main className="bg-background">
             <PageHero
                 title="Terms & Conditions"
-                subtitle="These terms apply to your use of this website and to any quote, order or purchase with Ray Custom Boxes."
+                subtitle="These terms apply to your use of this website and to any quote, order or purchase with Custom Setup Boxes."
                 crumbs={[{ label: "Terms & Conditions" }]}
             />
 
             <PolicyContent
                 updated="October 22, 2026"
-                intro="By accessing or using raycustomboxes.com, you agree to be bound by these Terms and Conditions. If you do not agree, please do not use the site."
+                intro="By accessing or using customsetupboxes.com, you agree to be bound by these Terms and Conditions. If you do not agree, please do not use the site."
                 sections={[
                     {
                         heading: "Use of the website",
@@ -54,14 +54,14 @@ export default function TermsAndConditionsPage() {
                     {
                         heading: "Intellectual property",
                         paragraphs: [
-                            "All website content, logos, images and text are owned by Ray Custom Boxes or used with permission. You may not reproduce or use them without written consent.",
+                            "All website content, logos, images and text are owned by Custom Setup Boxes or used with permission. You may not reproduce or use them without written consent.",
                             "Artwork you submit remains your property; we only use it to produce your order.",
                         ],
                     },
                     {
                         heading: "Limitation of liability",
                         paragraphs: [
-                            "To the maximum extent permitted by law, Ray Custom Boxes is not liable for indirect, incidental, special or consequential damages arising from use of the site or any order.",
+                            "To the maximum extent permitted by law, Custom Setup Boxes is not liable for indirect, incidental, special or consequential damages arising from use of the site or any order.",
                             "Our total liability for any claim related to an order is limited to the amount paid for that order.",
                         ],
                     },

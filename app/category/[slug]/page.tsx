@@ -25,13 +25,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const result = await getCategoryPage(slug);
 
     if (!result) {
-        return { title: "Category Not Found | Ray Custom Boxes" };
+        return { title: "Category Not Found | Custom Setup Boxes" };
     }
 
     const { category } = result;
 
     return {
-        title: `${category.name} | Ray Custom Boxes`,
+        title: `${category.name} | Custom Setup Boxes`,
         description: category.description,
     };
 }

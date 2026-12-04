@@ -18,7 +18,7 @@ const Banner = () => {
                     </h1>
 
                     <p className='text-lg font-normal text-desc max-w-[90%] mb-8 mt-4'>
-                        Ray Custom Boxes supplies custom-printed boxes and packaging for brands across the USA. From retail cartons to shipping mailers, we combine durable materials, considered finishing and reliable turnaround so your product looks right and travels safely.
+                        Custom Setup Boxes supplies custom-printed boxes and packaging for brands across the USA. From retail cartons to shipping mailers, we combine durable materials, considered finishing and reliable turnaround so your product looks right and travels safely.
                     </p>
 
                     {/* Buttons */}

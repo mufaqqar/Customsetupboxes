@@ -21,7 +21,7 @@ export default function CateInfo() {
                                 Wholesale Custom Boxes for Every Industry
                             </h2>
                             <p className='mb-3 text-sm leading-6 text-desc'>
-                                The right box can influence how a shopper perceives a product long before it is opened. In crowded retail and e-commerce markets, custom packaging gives growing businesses a way to look established and keep products safe. Ray Custom Boxes supplies custom-printed boxes at wholesale prices to companies of all sizes across the USA, combining durable construction with finishes that reflect each brand identity.
+                                The right box can influence how a shopper perceives a product long before it is opened. In crowded retail and e-commerce markets, custom packaging gives growing businesses a way to look established and keep products safe. Custom Setup Boxes supplies custom-printed boxes at wholesale prices to companies of all sizes across the USA, combining durable construction with finishes that reflect each brand identity.
                             </p>
                             <p className='mb-4 text-sm leading-6 text-desc'>
                                 Whether you are launching a new line, selling handmade goods or sourcing packaging for a larger operation, we can supply volumes that suit your plan. Choose from retail display boxes, shipping cartons and luxury presentation packaging in a wide range of styles, sizes and finishes. Each option is designed to protect the product while creating a polished first impression.
@@ -39,7 +39,7 @@ export default function CateInfo() {
                                 Packaging is more than a protective layer; it shapes how customers experience a product. Strong, well-finished boxes can improve shelf appeal, make unboxing feel considered and encourage customers to return. Reliable construction also helps reduce damage and returns, which matters as a business grows.
                             </p>
                             <h2 className='mb-3 text-xl font-extrabold leading-tight text-primary md:text-2xl'>
-                                Build More Value with Ray Custom Boxes
+                                Build More Value with Custom Setup Boxes
                             </h2>
                             <p className='mb-3 text-sm leading-6 text-desc'>
                                 Our team helps you balance appearance, protection and cost so your packaging works hard for your brand. We can advise on box style, material, print and finishing based on how your product will be handled and sold. The result is packaging that looks professional and performs reliably in real-world use.

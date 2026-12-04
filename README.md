@@ -1,6 +1,6 @@
-# Ray Custom Boxes
+# Custom Setup Boxes
 
-Next.js storefront for Ray Custom Boxes. Content (products, product categories
+Next.js storefront for Custom Setup Boxes. Content (products, product categories
 and blog posts) is served by **WordPress as a headless CMS** through GraphQL.
 
 ## Stack

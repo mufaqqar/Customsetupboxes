@@ -27,7 +27,7 @@ export default function AboutHero() {
                     </nav>
 
                     <h1 className="mb-5 text-[30px] leading-[1.15] font-extrabold tracking-tight text-primary sm:text-[38px]">
-                        About Ray Custom Boxes
+                        About Custom Setup Boxes
                     </h1>
 
                     <p className="mb-4 max-w-[620px] text-base leading-[26px] text-desc sm:text-base">
@@ -56,7 +56,7 @@ export default function AboutHero() {
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[14px] bg-[#f3e8d5]">
                     <Image
                         src="/images/workbanner.png"
-                        alt="Custom printed packaging boxes produced by Ray Custom Boxes"
+                        alt="Custom printed packaging boxes produced by Custom Setup Boxes"
                         fill
                         priority
                         sizes="(max-width: 1024px) 100vw, 50vw"

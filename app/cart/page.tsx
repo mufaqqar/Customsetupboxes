@@ -5,7 +5,7 @@ import CTA from "@/components/Home/CTA";
 import { FiArrowRight, FiShoppingBag } from "react-icons/fi";
 
 export const metadata: Metadata = {
-    title: "Your Cart | Ray Custom Boxes",
+    title: "Your Cart | Custom Setup Boxes",
     description:
         "Review the custom packaging items in your cart, or request a quote for a tailored packaging run.",
 };

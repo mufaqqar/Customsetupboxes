@@ -8,9 +8,9 @@ import PackagingSteps from "@/components/Home/PackagingSteps";
 import TrustedBrands from "@/components/Home/TrustedBrands";
 
 export const metadata: Metadata = {
-    title: "About Us | Ray Custom Boxes",
+    title: "About Us | Custom Setup Boxes",
     description:
-        "Learn how Ray Custom Boxes helps USA brands launch with custom printed mailer boxes, corrugated boxes, rigid boxes and folding cartons, backed by free design support and quick turnarounds.",
+        "Learn how Custom Setup Boxes helps USA brands launch with custom printed mailer boxes, corrugated boxes, rigid boxes and folding cartons, backed by free design support and quick turnarounds.",
 };
 
 export default function AboutUsPage() {

@@ -15,7 +15,7 @@ const WhoWeAre = () => {
                         Who We Are
                     </h2>
                     <p className='text-lg text-desc sm:text-lg'>
-                        Ray Custom Boxes is built around a simple belief: thoughtful packaging helps a product look as good as it deserves to. We combine practical design advice, reliable production and a wide choice of materials so brands can create packaging that feels consistent with who they are.
+                        Custom Setup Boxes is built around a simple belief: thoughtful packaging helps a product look as good as it deserves to. We combine practical design advice, reliable production and a wide choice of materials so brands can create packaging that feels consistent with who they are.
                     </p>
                     <p className='text-lg text-desc sm:text-lg'>
                         As a USA-based company, we provide high-quality custom packaging solutions to businesses across the country and worldwide.

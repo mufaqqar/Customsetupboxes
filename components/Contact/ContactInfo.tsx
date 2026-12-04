@@ -13,8 +13,8 @@ const contactCards = [
     {
         icon: FaEnvelope,
         title: "Email Us",
-        lines: ["sales@raycustomboxes.com"],
-        href: "mailto:sales@raycustomboxes.com",
+        lines: ["sales@customsetupboxes.com"],
+        href: "mailto:sales@customsetupboxes.com",
         action: "Send an Email",
     },
     {
@@ -73,7 +73,7 @@ export default function ContactInfo() {
             {/* Map */}
             <div className="flex-1 overflow-hidden rounded-[12px] border border-RC_border bg-white shadow-[0_6px_20px_rgb(0,0,0,0.04)]">
                 <iframe
-                    title="Ray Custom Boxes location on Google Maps"
+                    title="Custom Setup Boxes location on Google Maps"
                     src="https://www.google.com/maps?q=500+W+2nd+Street+Austin+TX+78701&output=embed"
                     width="100%"
                     height="320"

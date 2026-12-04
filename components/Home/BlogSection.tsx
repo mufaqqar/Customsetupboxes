@@ -80,7 +80,7 @@ export default function BlogSection({ posts }: { posts?: BlogCard[] }) {
                         </h2>
 
                         <p className="mt-2 max-w-4/5 text-lg text-desc sm:text-lg md:text-left text-center">
-                            Follow the Ray Custom Boxes blog for practical packaging
+                            Follow the Custom Setup Boxes blog for practical packaging
                             guidance, material comparisons and design ideas from our team.
                         </p>
                     </div>

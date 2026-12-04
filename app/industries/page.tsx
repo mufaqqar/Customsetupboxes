@@ -8,7 +8,7 @@ import TrustedBrands from "@/components/Home/TrustedBrands";
 import { Industries } from "@/data/Industries";
 
 export const metadata: Metadata = {
-    title: "Industries We Serve | Ray Custom Boxes",
+    title: "Industries We Serve | Custom Setup Boxes",
     description:
         "Custom packaging for ecommerce, beauty, food, bakery, apparel, CBD, pets and subscription brands. See packaging formats suited to your industry.",
 };

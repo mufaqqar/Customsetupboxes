@@ -7,7 +7,7 @@ import PackagingSteps from "@/components/Home/PackagingSteps";
 import { getCategories, getProducts } from "@/lib/wordpress";
 
 export const metadata: Metadata = {
-    title: "All Products | Ray Custom Boxes",
+    title: "All Products | Custom Setup Boxes",
     description:
         "Browse every custom packaging product we manufacture: mailer boxes, corrugated boxes, rigid boxes, folding cartons, mylar pouches and more. Free design support and fast US shipping.",
 };

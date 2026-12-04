@@ -12,7 +12,7 @@ function CTA() {
                     </h2>
 
                     <p className="mt-2 max-w-4/5 text-lg text-white sm:text-lg">
-                        Follow the Ray Custom Boxes blog for practical packaging
+                        Follow the Custom Setup Boxes blog for practical packaging
                         guidance, material comparisons and design ideas from our team.
                     </p>
                 </div>
