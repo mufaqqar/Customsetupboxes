@@ -1,11 +1,8 @@
-import Link from 'next/link'
-import React from 'react'
 import { Products } from '@/data/Products'
 import ProductBox from '../Product/ProductBox'
-import Image from 'next/image' // Assuming you need Image for the custom layout
 
 const FeaturedProducts = () => {
-    const items = Products.slice(0, 8) // Changed to 4 to match the image grid perfectly
+    const items = Products.slice(0, 8) 
 
     return (
         <section className='py-16'>

@@ -26,11 +26,11 @@ const CategoryBox = ({ slug, customTitle, customDesc }: CategoryBoxProps) => {
       </Link>
 
       {/* White Overlay Label - Positioned exactly like the image */}
-      <div className='absolute bottom-6 left-6 right-6 bg-white/95 py-3 px-4 text-center'>
-        <Link href={`/category/${category.slug}`} className='text-base font-bold text-black leading-tight mb-1'>
+      <div className='absolute bottom-6 left-6 right-6 bg-background/95 py-3 px-4 text-center'>
+        <Link href={`/category/${category.slug}`} className='text-base font-bold text-title leading-tight mb-1'>
           {customTitle || category.name}
         </Link>
-        <p className='text-sm text-black/70'>
+        <p className='text-sm text-title/70'>
           {customDesc || category.description}
         </p>
       </div>

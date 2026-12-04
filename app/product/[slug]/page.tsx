@@ -40,7 +40,7 @@ export default async function ProductPage({ params }: Props) {
     if (!product) return notFound();
 
     return (
-        <main className="bg-background">
+        <main className="">
             <ProBanner data={product} />
             <Feature />
             <ProTabs />

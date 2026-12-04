@@ -27,7 +27,7 @@ const ProductBox = ({ product, view }: Props) => {
   }
 
   return (
-    <Link href={`/product/${product.slug}`} className='overflow-hidden bg-[#f5f5f5] hover:drop-shadow-md duration-300'>
+    <Link href={`/product/${product.slug}`} className='overflow-hidden bg-background hover:drop-shadow-md duration-300'>
       <div className='flex items-center justify-center h-92 lg:h-96'>
         <Image src={product.image} alt="feature" width={310} height={384} className='w-full h-full object-cover object-center' />
       </div>

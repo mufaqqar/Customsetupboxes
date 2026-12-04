@@ -40,7 +40,6 @@ export default async function Home() {
       <PackagingGallery />
       <ScrollContent />
       <Faqs />
-      
       <CustomerReviews />
       <BlogSection posts={posts} />
       <CTA />

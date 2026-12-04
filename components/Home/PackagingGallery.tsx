@@ -42,11 +42,11 @@ const finishCards = [
 
 export default function PackagingGallery() {
     return (
-        <section className="relative w-full bg-RC_Green mt-16">
+        <section className="relative w-full bg-background mt-16">
             <div className="mx-auto max-w-[1400px] px-0 sm:px-10">
-                <div className="grid lg:grid-cols-12 gap-0 md:bg-gradient-to-r bg-gradient-to-b from-primary from-40% to-RC_Green to-40%">
+                <div className="grid lg:grid-cols-12 gap-0 md:bg-gradient-to-r bg-gradient-to-b from-charcoal from-40% to-background to-40%">
                     <div className="lg:col-span-4 p-8 md:p-12 flex flex-col justify-center relative z-10">
-                        <h2 className="text-[40px] md:text-[56px] font-extrabold leading-tight text-[#f4c123] mb-4">
+                        <h2 className="text-[40px] md:text-[56px] font-extrabold leading-tight text-secondary mb-4">
                             Ray <br />
                             <span className="text-white">Custom Boxes</span>
                         </h2>
@@ -61,7 +61,7 @@ export default function PackagingGallery() {
                             href="https://www.instagram.com/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[#f4c123] font-semibold hover:text-white transition-colors duration-300"
+                            className="text-secondary font-semibold hover:text-white transition-colors duration-300"
                         >
                             Follow Us On Instagram: @RayCustomBoxes
                         </Link>

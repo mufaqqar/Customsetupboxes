@@ -44,7 +44,7 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-primary text-white font-sans">
+    <footer className="bg-charcoal text-white font-sans">
       {/* Main Container */}
       <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
         
@@ -55,7 +55,7 @@ export default function Footer() {
           <div className="flex flex-col gap-5">
             <Link href="/" aria-label="Home">
               <Image
-                src="/images/whitelogo.png"
+                src="/images/footerlogo.png"
                 alt="Custom Boxes Lane"
                 width={220}
                 height={80}

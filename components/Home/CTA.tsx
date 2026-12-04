@@ -1,10 +1,9 @@
 import Link from 'next/link'
-import React from 'react'
 import { FiArrowRight } from 'react-icons/fi'
 
 function CTA() {
     return (
-        <section className='bg-prim_hovr py-16'>
+        <section className='bg-primary py-16'>
             {/* HEADER */}
             <div className="max-w-[1400px] mx-auto px-5 sm:px-10 flex md:flex-row flex-col items-center justify-between gap-3">
                 <div className="min-w-0 md:text-left text-center">
@@ -20,7 +19,7 @@ function CTA() {
 
                 <Link
                     href="/request-quote"
-                    className="text-base font-semibold text-primary hover:text-white border border-white hover:border-white bg-white hover:bg-transparent rounded-md px-10 whitespace-nowrap h-12 duration-300 inline-flex items-center justify-center gap-2.5"
+                    className="text-base font-semibold text-primary hover:text-white border border-white hover:border-white bg-white hover:bg-secondary rounded-md px-10 whitespace-nowrap h-12 duration-300 inline-flex items-center justify-center gap-2.5"
                 >
                     Request a Quote <FiArrowRight size={11} />
                 </Link>

@@ -57,9 +57,9 @@ const styles = [
 ];
 
 const materials = [
-    { name: "Premium Rigid", color: "#24144f", text: "#ffffff" },
+    { name: "Premium Rigid", color: "#e8a23a", text: "#ffffff" },
     { name: "Kraft Paper", color: "#b18b5c", text: "#ffffff" },
-    { name: "White Cardboard", color: "#e9e6e0", text: "#40384d" },
+    { name: "White Cardboard", color: "#145a32", text: "#ffffff" },
     { name: "Recycled Board", color: "#78866b", text: "#ffffff" },
 ];
 
@@ -102,7 +102,7 @@ function StepTitle({
 }) {
     return (
         <div className="flex items-center gap-2">
-            <span className="flex h-[21px] w-[21px] shrink-0 items-center justify-center rounded-full bg-[#2815a0] text-sm font-bold text-white">
+            <span className="flex h-[21px] w-[21px] shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-bold text-white">
                 {number}
             </span>
             <h3 className="text-sm font-semibold text-[#24233b]">
@@ -185,7 +185,7 @@ function NumberInput({
     return (
         <label className="block min-w-0">
             <span className="mb-1 block text-xs text-desc">{label}</span>
-            <div className="flex h-9 items-center rounded-md border border-slate-200 bg-white focus-within:border-violet-400">
+            <div className="flex h-9 items-center rounded-md border border-slate-200 bg-white focus-within:border-orange-200">
                 <input
                     type="number"
                     min={1}
@@ -379,14 +379,14 @@ export default function PackagingCustomizer() {
                 <header className="mb-7 text-center sm:mb-9">
                     <div className="mb-1.5 flex items-center justify-center gap-2">
                         <span className="h-px w-5 bg-violet-300" />
-                        <span className="text-sm font-semibold uppercase tracking-[.16em] text-[#3424ad]">
+                        <span className="text-sm font-semibold uppercase tracking-[.16em] text-secondary">
                             Interactive Customization
                         </span>
                         <span className="h-px w-5 bg-violet-300" />
                     </div>
 
                     <h2 className="md:text-[32px] text-2xl font-extrabold leading-tight text-primary text-center mb-4">
-                        Create Packaging <span className="text-[#3825b8]">Your Way</span>
+                        Create Packaging <span className="text-secondary">Your Way</span>
                     </h2>
 
                     <p className="mx-auto mt-2 max-w-4/5 text-lg text-desc sm:text-lg text-center">
@@ -427,8 +427,8 @@ export default function PackagingCustomizer() {
                                         onClick={() => setStyle(item.id)}
                                         aria-pressed={style === item.id}
                                         className={`relative min-w-0 rounded-md border p-1.5 transition ${style === item.id
-                                            ? "border-violet-400 bg-violet-50"
-                                            : "border-slate-200 hover:border-violet-300"
+                                            ? "border-orange-200 bg-violet-50"
+                                            : "border-slate-200 hover:border-orange-200"
                                             }`}
                                     >
                                         <div className="relative flex h-12 items-center justify-center overflow-hidden rounded-sm bg-white sm:h-16">
@@ -451,7 +451,7 @@ export default function PackagingCustomizer() {
                                         </p>
 
                                         {style === item.id && (
-                                            <span className="absolute right-1 top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-violet-700 text-white">
+                                            <span className="absolute right-1 top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-secondary text-white">
                                                 <FiCheck size={9} />
                                             </span>
                                         )}
@@ -502,7 +502,7 @@ export default function PackagingCustomizer() {
                                         onClick={() => setMaterial(item.name)}
                                         aria-pressed={material === item.name}
                                         className={`flex min-w-0 items-center gap-2 rounded-md border px-2 py-2 text-left transition ${material === item.name
-                                            ? "border-violet-400 bg-violet-50/70"
+                                            ? "border-orange-200 bg-violet-50/70"
                                             : "border-slate-200 hover:border-violet-300"
                                             }`}
                                     >
@@ -514,7 +514,7 @@ export default function PackagingCustomizer() {
                                             {item.name}
                                         </span>
                                         {material === item.name && (
-                                            <FiCheck className="shrink-0 text-violet-700" size={12} />
+                                            <FiCheck className="shrink-0 text-secondary" size={12} />
                                         )}
                                     </button>
                                 ))}
@@ -532,7 +532,7 @@ export default function PackagingCustomizer() {
                                     <select
                                         value={printing}
                                         onChange={(e) => setPrinting(e.target.value)}
-                                        className="h-9 w-full appearance-none rounded-md border border-slate-200 bg-white px-3 pr-8 text-sm text-desc outline-none focus:border-violet-400"
+                                        className="h-9 w-full appearance-none rounded-md border border-slate-200 bg-white px-3 pr-8 text-sm text-desc outline-none focus:border-orange-200"
                                     >
                                         {printingOptions.map((option) => (
                                             <option key={option}>{option}</option>
@@ -557,7 +557,7 @@ export default function PackagingCustomizer() {
                                     <select
                                         value={finish}
                                         onChange={(e) => setFinish(e.target.value)}
-                                        className="h-9 w-full appearance-none rounded-md border border-slate-200 bg-white px-3 pr-8 text-sm text-desc outline-none focus:border-violet-400"
+                                        className="h-9 w-full appearance-none rounded-md border border-slate-200 bg-white px-3 pr-8 text-sm text-desc outline-none focus:border-orange-200"
                                     >
                                         {finishes.map((option) => (
                                             <option key={option}>{option}</option>
@@ -582,7 +582,7 @@ export default function PackagingCustomizer() {
                                 <select
                                     value={pattern}
                                     onChange={(e) => setPattern(e.target.value)}
-                                    className="h-9 w-full rounded-md border border-slate-200 bg-white px-2 text-sm outline-none focus:border-violet-400"
+                                    className="h-9 w-full rounded-md border border-slate-200 bg-white px-2 text-sm outline-none focus:border-orange-200"
                                 >
                                     {patterns.map((item) => (
                                         <option key={item.value} value={item.value}>
@@ -663,7 +663,7 @@ export default function PackagingCustomizer() {
                                 type="button"
                                 onClick={() => setShowDimensions((v) => !v)}
                                 className={`flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs ${showDimensions
-                                    ? "bg-violet-100 text-violet-800"
+                                    ? "bg-violet-100 text-primary"
                                     : "text-desc hover:bg-slate-50"
                                     }`}
                             >
@@ -902,7 +902,7 @@ export default function PackagingCustomizer() {
                                     )}
 
                                     {showDimensions && (
-                                        <div className="absolute -bottom-5 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-full border border-violet-100 bg-white/95 px-3 py-1.5 text-xs font-semibold text-violet-800 shadow-sm">
+                                        <div className="absolute -bottom-5 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-full border border-violet-100 bg-white/95 px-3 py-1.5 text-xs font-semibold text-primary shadow-sm">
                                             {size.length} × {size.width} × {size.height} cm
                                         </div>
                                     )}
@@ -928,7 +928,7 @@ export default function PackagingCustomizer() {
                         <div className="bg-white px-3 py-3.5 sm:px-4">
                             <div className="flex flex-wrap items-start justify-between gap-3">
                                 <div className="min-w-0">
-                                    <h3 className="text-[12px] font-bold text-slate-900">
+                                    <h3 className="text-[12px] font-bold text-title">
                                         {currentStyle.label}
                                     </h3>
                                     <p className="mt-1 text-xs leading-relaxed text-desc">
@@ -945,7 +945,7 @@ export default function PackagingCustomizer() {
                                     <p className="text-xs text-desc">
                                         Estimated unit price
                                     </p>
-                                    <p className="mt-0.5 text-lg font-bold text-[#28158f]">
+                                    <p className="mt-0.5 text-lg font-bold text-primary">
                                         {currency(price.unit)}
                                     </p>
                                 </div>
@@ -958,7 +958,7 @@ export default function PackagingCustomizer() {
                                         key={label}
                                         onClick={() => scrollToTab({ label, icon: Icon, target })}
                                         className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-md py-2 text-xs transition ${activeTab === label
-                                            ? "bg-white font-semibold text-violet-800 shadow-sm"
+                                            ? "bg-white font-semibold text-primary shadow-sm"
                                             : "text-desc hover:bg-white hover:text-primary"
                                             }`}
                                     >
@@ -985,7 +985,7 @@ export default function PackagingCustomizer() {
                     <div className="flex items-center justify-between gap-4 sm:justify-end">
                         <div className="text-right">
                             <p className="text-xs text-desc">Estimated total</p>
-                            <p className="text-lg font-bold text-violet-800">
+                            <p className="text-lg font-bold text-primary">
                                 {currency(price.total)}
                             </p>
                         </div>
@@ -996,7 +996,7 @@ export default function PackagingCustomizer() {
                                 setQuoteSubmitted(false);
                                 setShowQuote(true);
                             }}
-                            className="flex h-10 items-center gap-2 rounded-lg bg-[#28158f] px-4 text-sm font-semibold text-white transition hover:bg-violet-800"
+                            className="flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-white transition hover:bg-secondary"
                         >
                             Get Instant Quote <FiArrowRight size={13} />
                         </button>
@@ -1034,7 +1034,7 @@ export default function PackagingCustomizer() {
                                 <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
                                     <FiCheck size={24} />
                                 </span>
-                                <h3 className="mt-4 text-lg font-bold text-slate-900">
+                                <h3 className="mt-4 text-lg font-bold text-title">
                                     Quote request prepared
                                 </h3>
                                 <p className="mt-2 text-xs leading-5 text-desc">
@@ -1044,20 +1044,20 @@ export default function PackagingCustomizer() {
                                 <button
                                     type="button"
                                     onClick={() => setShowQuote(false)}
-                                    className="mt-5 rounded-lg bg-violet-700 px-5 py-2.5 text-xs font-semibold text-white"
+                                    className="mt-5 rounded-lg bg-secondary px-5 py-2.5 text-xs font-semibold text-white"
                                 >
                                     Back to designer
                                 </button>
                             </div>
                         ) : (
                             <>
-                                <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-violet-800">
+                                <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-primary">
                                     <FaWandMagicSparkles size={12} /> Custom Packaging
                                 </span>
 
                                 <h3
                                     id="quote-heading"
-                                    className="mt-3 text-xl font-bold text-slate-900"
+                                    className="mt-3 text-xl font-bold text-title"
                                 >
                                     Get your instant quote
                                 </h3>
@@ -1082,7 +1082,7 @@ export default function PackagingCustomizer() {
                                             <p className="text-xs text-desc">
                                                 Estimated total
                                             </p>
-                                            <p className="text-base font-bold text-violet-800">
+                                            <p className="text-base font-bold text-primary">
                                                 {currency(price.total)}
                                             </p>
                                         </div>
@@ -1115,7 +1115,7 @@ export default function PackagingCustomizer() {
 
                                     <button
                                         type="submit"
-                                        className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#28158f] text-xs font-semibold text-white transition hover:bg-violet-800"
+                                        className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary text-xs font-semibold text-white transition hover:bg-secondary"
                                     >
                                         Submit Quote Request <FiArrowRight size={14} />
                                     </button>

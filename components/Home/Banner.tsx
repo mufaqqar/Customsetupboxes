@@ -9,15 +9,15 @@ const Banner = () => {
 
                 {/* Left Content Section */}
                 <div className='md:w-1/2 w-full'>
-                    <p className='text-primary font-semibold text-sm tracking-wide mb-2 uppercase'>
+                    <p className='text-secondary font-semibold text-sm tracking-wide mb-2 uppercase'>
                         NEXT GENERATION PACKAGING
                     </p>
 
                     <h1 className='text-4xl md:text-5xl lg:text-[54px] font-bold text-primary leading-[1.1] mb-2'>
-                        Custom Printed Boxes & <span className='text-RC_Green'>Packaging Solutions in USA</span>
+                        Custom Printed Boxes & <span className='text-secondary'>Packaging Solutions in USA</span>
                     </h1>
 
-                    <p className='text-lg font-normal text-primary max-w-[90%] mb-8 mt-4'>
+                    <p className='text-lg font-normal text-desc max-w-[90%] mb-8 mt-4'>
                         Ray Custom Boxes supplies custom-printed boxes and packaging for brands across the USA. From retail cartons to shipping mailers, we combine durable materials, considered finishing and reliable turnaround so your product looks right and travels safely.
                     </p>
 
@@ -25,7 +25,7 @@ const Banner = () => {
                     <div className='flex flex-wrap gap-4 mb-10'>
                         <Link
                             href="/request-quote"
-                            className='flex items-center gap-2 text-sm font-semibold uppercase text-white bg-primary hover:bg-prim_hovr rounded-lg py-3 px-6 transform translate-y-0 hover:-translate-y-0.5 transition-all ease-in-out duration-300'
+                            className='flex items-center gap-2 text-sm font-semibold uppercase text-white bg-primary hover:bg-secondary rounded-lg py-3 px-6 transform translate-y-0 hover:-translate-y-0.5 transition-all ease-in-out duration-300'
                         >
                             REQUEST A QUOTE <FaArrowRight />
                         </Link>

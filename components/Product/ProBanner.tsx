@@ -92,7 +92,7 @@ const ProBanner = ({ data }: { data: Product }) => {
                                 </button>
                             </div>
                             <div className='md:col-span-3 flex md:flex-row flex-col gap-3'>
-                                <button type='button' className='bg-RC_Green hover:bg-RC_Green_hovr h-11 flex-1 rounded-lg text-white text-sm font-semibold flex items-center justify-center gap-2'>
+                                <button type='button' className='bg-secondary hover:bg-white h-11 flex-1 rounded-lg text-white hover:text-primary text-sm font-semibold flex items-center justify-center gap-2'>
                                     <FaShoppingCart size={14} /> Add to Cart
                                 </button>
                                 <button type='button' className='bg-white hover:bg-white/90 h-11 flex-1 rounded-lg text-primary text-sm font-semibold flex items-center justify-center gap-2'>

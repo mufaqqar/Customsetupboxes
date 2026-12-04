@@ -9,7 +9,7 @@ const CustomIndustry = () => {
     // while keeping your exact text and icons.
     const features = [
         {
-            icon: <FaHeadphones className='text-4xl leading-none text-[#f4a261]' />, // Adjusted icon color slightly to match the orange/red tones of the image, but kept your specific icon
+            icon: <FaHeadphones className='text-4xl leading-none text-secondary' />, // Adjusted icon color slightly to match the orange/red tones of the image, but kept your specific icon
             bgColor: 'bg-[#fdf1e4]', // Soft orange background for icon wrapper
             title: 'Design Support',
             desc: 'Dielines and artwork checks from our team.',
@@ -21,7 +21,7 @@ const CustomIndustry = () => {
             desc: 'Start small and reorder as you grow.',
         },
         {
-            icon: <LuTag className='text-4xl leading-none text-[#f4a261]' />,
+            icon: <LuTag className='text-4xl leading-none text-secondary' />,
             bgColor: 'bg-[#fdf1e4]',
             title: 'Competitive Pricing',
             desc: 'Wholesale rates that scale with your order.',
@@ -33,7 +33,7 @@ const CustomIndustry = () => {
             desc: 'Production planned around your launch date.',
         },
         {
-            icon: <TbTruckDelivery className='text-4xl leading-none text-[#f4a261]' />,
+            icon: <TbTruckDelivery className='text-4xl leading-none text-secondary' />,
             bgColor: 'bg-[#fdf1e4]',
             title: 'Nationwide Shipping',
             desc: 'Delivered across the USA by trusted carriers.',
@@ -46,10 +46,10 @@ const CustomIndustry = () => {
                 
                 {/* Heading Section */}
                 <div className='text-center mb-12'>
-                    <h2 className='text-3xl md:text-4xl font-extrabold text-black mb-4'>
+                    <h2 className='text-3xl md:text-4xl font-extrabold text-title mb-4'>
                         Why 100+ Brands Choose Expert Custom Boxes
                     </h2>
-                    <p className='text-base text-black/80 max-w-4xl mx-auto'>
+                    <p className='text-base text-title/80 max-w-4xl mx-auto'>
                         Brands come back to us not just because the boxes look great, but because the whole process feels easy. From the first sample to bulk custom boxes wholesale, we make sure every step runs smooth. Here is what sets us apart.
                     </p>
                 </div>
@@ -69,10 +69,10 @@ const CustomIndustry = () => {
                             </div>
                             
                             {/* Text Content */}
-                            <h4 className='text-xl font-bold text-black mb-3'>
+                            <h4 className='text-xl font-bold text-title mb-3'>
                                 {feature.title}
                             </h4>
-                            <p className='text-sm text-black/70 leading-relaxed max-w-[250px]'>
+                            <p className='text-sm text-title/70 leading-relaxed max-w-[250px]'>
                                 {feature.desc}
                             </p>
                         </div>

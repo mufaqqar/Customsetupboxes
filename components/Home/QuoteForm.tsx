@@ -70,7 +70,7 @@ const initialData: FormData = {
 };
 
 const inputClass =
-    "mt-1 block h-9 w-full min-w-0 rounded-md border border-slate-200 bg-white px-2.5 text-xs text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100";
+    "mt-1 block h-9 w-full min-w-0 rounded-md border border-slate-200 bg-white px-2.5 text-xs text-slate-700 outline-none transition placeholder:text-desc focus:border-primary";
 
 const labelClass = "block text-[11px] font-medium text-slate-700";
 
@@ -193,7 +193,7 @@ function SelectField({
                         </option>
                     ))}
                 </select>
-                <FiChevronDown className="pointer-events-none absolute right-2.5 top-3 text-slate-400" />
+                <FiChevronDown className="pointer-events-none absolute right-2.5 top-3 text-desc" />
             </span>
         </label>
     );
@@ -208,10 +208,10 @@ function SectionHeading({
 }) {
     return (
         <div className="flex items-start gap-2.5 pt-1">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-primary">
                 <Icon size={16} />
             </span>
-            <span className="max-w-[100px] pt-1.5 text-[11px] font-semibold leading-snug text-slate-800">
+            <span className="max-w-[100px] pt-1.5 text-[11px] font-semibold leading-snug text-title">
                 {title}
             </span>
         </div>
@@ -361,35 +361,35 @@ export default function QuoteForm() {
         <section className="min-h-screen bg-[#f2f3f8] py-5 px-5 sm:px-10 sm:py-8 lg:px-10">
             <div className="mx-auto flex w-full max-w-[1400px] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_12px_40px_rgba(15,23,42,0.12)] lg:min-h-[680px] lg:flex-row">
                 {/* SIDEBAR */}
-                <aside className="flex flex-col bg-[#0b0d25] px-5 py-7 text-white sm:px-8 lg:w-[32%] lg:shrink-0 lg:px-7 lg:py-8">
+                <aside className="flex flex-col bg-primary px-5 py-7 text-white sm:px-8 lg:w-[32%] lg:shrink-0 lg:px-7 lg:py-8">
                     <div className="mb-5 flex items-center gap-2">
-                        <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-violet-200">
+                        <span className="text-sm font-semibold uppercase tracking-[0.14em] text-white">
                             Get a custom quote
                         </span>
-                        <span className="h-px w-8 bg-violet-400" />
+                        <span className="h-px w-8 bg-white/40" />
                     </div>
 
                     <h1 className="max-w-[350px] text-[30px] font-bold leading-[1.12] tracking-tight sm:text-4xl lg:text-[clamp(27px,2.7vw,39px)]">
                         Let’s build the perfect{" "}
-                        <span className="text-[#a78bfa]">packaging</span> for your brand
+                        <span className="text-secondary">packaging</span> for your brand
                     </h1>
 
-                    <p className="mt-4 max-w-[330px] text-xs leading-[1.8] text-slate-300">
+                    <p className="mt-4 max-w-[330px] text-base leading-[1.8] text-white">
                         Fill out the details and our packaging experts will send you a
                         custom quote tailored to your requirements.
                     </p>
 
-                    <div className="mt-5 h-px w-10 bg-violet-400" />
+                    <div className="mt-5 h-px w-10 bg-white/40" />
 
                     <div className="mt-5 space-y-4 rounded-xl border border-white/5 bg-white/[0.035] p-4">
                         {benefits.map(({ icon: Icon, title, description }) => (
                             <div key={title} className="flex items-center gap-3">
-                                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-violet-400/20 bg-violet-500/15 text-violet-300">
+                                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/15 text-white">
                                     <Icon size={17} />
                                 </span>
                                 <div>
-                                    <h3 className="text-xs font-semibold">{title}</h3>
-                                    <p className="mt-1 text-[10px] leading-relaxed text-slate-400">
+                                    <h3 className="text-lg font-semibold">{title}</h3>
+                                    <p className="mt-1 text-sm leading-relaxed text-white">
                                         {description}
                                     </p>
                                 </div>
@@ -398,13 +398,13 @@ export default function QuoteForm() {
                     </div>
 
                     <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.04] p-4">
-                        <h3 className="text-xs font-semibold text-violet-200">
+                        <h3 className="text-lg font-semibold text-white">
                             Need help right now?
                         </h3>
-                        <p className="mt-1 text-[10px] leading-relaxed text-slate-400">
+                        <p className="mt-1 text-base leading-relaxed text-white">
                             Our packaging specialists are here to assist you.
                         </p>
-                        <div className="mt-3 space-y-3 text-[10px] text-slate-300">
+                        <div className="mt-3 space-y-3 text-sm text-white/80">
                             <a
                                 href="tel:+15555550100"
                                 className="flex items-center gap-2 hover:text-white"
@@ -423,7 +423,7 @@ export default function QuoteForm() {
                         </div>
                     </div>
 
-                    <div className="mt-auto hidden items-center gap-2 pt-8 text-[10px] text-slate-500 lg:flex">
+                    <div className="mt-auto hidden items-center gap-2 pt-8 text-sm text-white lg:flex">
                         <FiLock size={13} />
                         Your information is safe and secure.
                     </div>
@@ -454,10 +454,10 @@ export default function QuoteForm() {
                                 >
                                     <span
                                         className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold ${step === item.number
-                                            ? "bg-violet-700 text-white"
+                                            ? "bg-primary text-white"
                                             : step > item.number
-                                                ? "bg-violet-100 text-violet-700"
-                                                : "bg-slate-200 text-slate-500"
+                                                ? "bg-violet-100 text-primary"
+                                                : "bg-slate-200 text-desc/70"
                                             }`}
                                     >
                                         {step > item.number ? (
@@ -468,8 +468,8 @@ export default function QuoteForm() {
                                     </span>
                                     <span
                                         className={`hidden truncate text-[10px] sm:block ${step === item.number
-                                            ? "font-semibold text-violet-700"
-                                            : "text-slate-500"
+                                            ? "font-semibold text-primary"
+                                            : "text-desc/70"
                                             }`}
                                     >
                                         {item.label}
@@ -484,7 +484,7 @@ export default function QuoteForm() {
 
                     {submitted ? (
                         <div className="flex flex-1 flex-col items-center justify-center py-12 text-center">
-                            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-violet-100 text-violet-700">
+                            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-violet-100 text-primary">
                                 <FiCheck size={30} />
                             </span>
                             <h2 className="md:text-[32px] text-2xl font-extrabold leading-tight text-primary mb-4">
@@ -497,7 +497,7 @@ export default function QuoteForm() {
                             <button
                                 type="button"
                                 onClick={resetForm}
-                                className="mt-6 rounded-md bg-violet-700 px-5 py-3 text-xs font-semibold text-white hover:bg-violet-800"
+                                className="mt-6 rounded-md bg-primary px-5 py-3 text-xs font-semibold text-white hover:bg-primary"
                             >
                                 Create another quote
                             </button>
@@ -669,7 +669,7 @@ export default function QuoteForm() {
                                                     onChange={(e) => update("notes", e.target.value)}
                                                     rows={3}
                                                     placeholder="Tell us more about your requirements..."
-                                                    className="mt-1 block min-h-[65px] w-full resize-y rounded-md border border-slate-200 px-3 py-2 text-xs outline-none placeholder:text-slate-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                                                    className="mt-1 block min-h-[65px] w-full resize-y rounded-md border border-slate-200 px-3 py-2 text-xs outline-none placeholder:text-desc focus:border-primary"
                                                 />
                                             </label>
 
@@ -703,11 +703,11 @@ export default function QuoteForm() {
                                                     onDrop={handleDrop}
                                                     className="flex min-h-[100px] cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-violet-200 bg-violet-50/40 px-3 py-4 text-center transition hover:border-violet-400 hover:bg-violet-50"
                                                 >
-                                                    <FiCloud size={23} className="text-violet-600" />
-                                                    <span className="mt-2 text-[11px] font-semibold text-slate-700">
+                                                    <FiCloud size={23} className="text-primary" />
+                                                    <span className="mt-2 text-[11px] font-semibold text-desc">
                                                         Drag & drop files here or browse
                                                     </span>
-                                                    <span className="mt-1 text-[10px] text-slate-400">
+                                                    <span className="mt-1 text-[10px] text-desc">
                                                         PDF, JPG, PNG, AI, EPS, SVG, ZIP
                                                     </span>
                                                 </div>
@@ -724,7 +724,7 @@ export default function QuoteForm() {
                                                                     type="button"
                                                                     aria-label={`Remove ${file.name}`}
                                                                     onClick={() => removeFile(index)}
-                                                                    className="shrink-0 text-slate-400 hover:text-rose-500"
+                                                                    className="shrink-0 text-desc hover:text-rose-500"
                                                                 >
                                                                     <FiTrash2 size={14} />
                                                                 </button>
@@ -787,7 +787,7 @@ export default function QuoteForm() {
                                                 }
                                                 rows={5}
                                                 placeholder="Tell us about your product, packaging purpose and special requirements..."
-                                                className="mt-1 block w-full rounded-md border border-slate-200 p-3 text-xs outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                                                className="mt-1 block w-full rounded-md border border-slate-200 p-3 text-xs outline-none focus:border-primary"
                                             />
                                         </label>
 
@@ -817,7 +817,7 @@ export default function QuoteForm() {
                                         </div>
 
                                         <div className="rounded-lg border border-slate-200 p-4">
-                                            <h3 className="text-xs font-semibold text-violet-700">
+                                            <h3 className="text-xs font-semibold text-primary">
                                                 Contact information
                                             </h3>
                                             <dl className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -830,7 +830,7 @@ export default function QuoteForm() {
                                                     ] as const
                                                 ).map(([label, value]) => (
                                                     <div key={label} className="min-w-0">
-                                                        <dt className="text-[10px] text-slate-400">
+                                                        <dt className="text-[10px] text-desc">
                                                             {label}
                                                         </dt>
                                                         <dd className="mt-1 break-words text-xs text-slate-700">
@@ -842,7 +842,7 @@ export default function QuoteForm() {
                                         </div>
 
                                         <div className="rounded-lg border border-slate-200 p-4">
-                                            <h3 className="text-xs font-semibold text-violet-700">
+                                            <h3 className="text-xs font-semibold text-primary">
                                                 Packaging requirements
                                             </h3>
                                             <dl className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -859,7 +859,7 @@ export default function QuoteForm() {
                                                     ] as const
                                                 ).map(([label, value]) => (
                                                     <div key={label} className="min-w-0">
-                                                        <dt className="text-[10px] text-slate-400">
+                                                        <dt className="text-[10px] text-desc">
                                                             {label}
                                                         </dt>
                                                         <dd className="mt-1 break-words text-xs text-slate-700">
@@ -903,12 +903,12 @@ export default function QuoteForm() {
                                     <button
                                         type="button"
                                         onClick={resetForm}
-                                        className="inline-flex min-h-9 items-center justify-center rounded-md border border-violet-200 px-4 text-[11px] font-medium text-violet-700 transition hover:bg-violet-50"
+                                        className="inline-flex min-h-9 items-center justify-center rounded-md border border-violet-200 px-4 text-[11px] font-medium text-primary transition hover:bg-violet-50"
                                     >
                                         Start Over
                                     </button>
 
-                                    <div className="flex items-center justify-center gap-1.5 text-[10px] text-slate-400">
+                                    <div className="flex items-center justify-center gap-1.5 text-[10px] text-desc">
                                         <FiShield size={13} />
                                         Your information is safe and secure.
                                     </div>
@@ -930,7 +930,7 @@ export default function QuoteForm() {
 
                                         <button
                                             type="submit"
-                                            className="inline-flex min-h-9 flex-1 items-center justify-center gap-2 rounded-md bg-violet-700 px-5 text-[11px] font-semibold text-white shadow-sm transition hover:bg-violet-800 focus:outline-none focus:ring-2 focus:ring-violet-400 focus:ring-offset-2 sm:flex-none"
+                                            className="inline-flex min-h-9 flex-1 items-center justify-center gap-2 rounded-md bg-primary px-5 text-[11px] font-semibold text-white shadow-sm transition hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-violet-400 focus:ring-offset-2 sm:flex-none"
                                         >
                                             {step === 3 ? "Submit Request" : "Next Step"}
                                             {step === 3 ? (

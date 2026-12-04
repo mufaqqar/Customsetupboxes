@@ -88,8 +88,8 @@ const Faqs = () => {
                   aria-label={`${isOpen ? 'Close' : 'Open'}: ${faq.question}`}
                   className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
                     isOpen
-                      ? 'bg-Wp_Green'
-                      : 'bg-primary hover:bg-Wp_Green'
+                      ? 'bg-secondary'
+                      : 'bg-primary hover:bg-secondary'
                   }`}
                 >
                   {isOpen ? (

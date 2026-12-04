@@ -1,21 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --primary: #012144;
-  --prim_hovr: #2c2c6e;
-  --RC_Green: #f8ad1b;
-  --RC_Green_hovr: #ffa500;
-  --title: #0a1a2bd6;
-  --desc: #585858;
-  --background: #f7f8fc;
+  --primary: #145A32;
+  --secondary: #E8A23A;
+  --charcoal: #252525;
+  --title: #252525;
+  --desc: #252525;
+  --background: #DCEFE3;
   --RC_border: #dddddd;
 }
 
 @theme inline {
   --color-primary: var(--primary);
-  --color-prim_hovr: var(--prim_hovr);
-  --color-RC_Green: var(--RC_Green);
-  --color-RC_Green_hovr: var(--RC_Green_hovr);
+  --color-secondary: var(--secondary);
+  --color-charcoal: var(--charcoal);
   --color-title: var(--title);
   --color-desc: var(--desc);
   --color-background: var(--background);
@@ -42,12 +40,12 @@ body {
 
 .scrollDiv::-webkit-scrollbar-thumb,
 .quote-wrapper::-webkit-scrollbar-thumb {
-  background: var(--RC_Green);
+  background: var(--secondary);
 }
 
 .scrollDiv::-webkit-scrollbar-thumb:hover,
 .quote-wrapper::-webkit-scrollbar-thumb:hover {
-  background: var(--RC_Green);
+  background: var(--secondary);
   /* darker on hover */
 }
 
@@ -75,7 +73,7 @@ body {
   /* position: absolute; */
   left: 0;
   top: 0;
-  color: var(--RC_Green);
+  color: var(--secondary);
   font-size: 16px;
   line-height: 1.2;
 }
@@ -99,27 +97,30 @@ body {
 
 .CatSlider .slick-dots li.slick-active button:before {
   opacity: 1;
-  border: 1px solid var(--color-primary)
+  border: 1px solid var(--primary)
 }
 
 .spec-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: #fff
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff
 }
+
 .spec-table tr:nth-child(even) {
-    background: #f1f3f6
+  background: #f1f3f6
 }
+
 .spec-table td {
-    padding: 14px 18px;
-    border: 1px solid #e2e6ea;
-    font-size: 14px;
-    color: #333;
+  padding: 14px 18px;
+  border: 1px solid #e2e6ea;
+  font-size: 14px;
+  color: var(--desc);
 }
+
 .spec-table td:first-child {
-    width: 260px;
-    font-weight: 600;
-    
+  width: 260px;
+  font-weight: 600;
+
 }
 
 .call_box {
@@ -134,7 +135,8 @@ body {
   transform: translateY(-50%);
   width: 80px;
   height: 80px;
-  background-image: url("/images/call.svg"); /* 👈 add this */
+  background-image: url("/images/call.svg");
+  /* 👈 add this */
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
@@ -160,7 +162,7 @@ body {
   line-height: 27px;
 }
 
-.wp-content > * + * {
+.wp-content>*+* {
   margin-top: 18px;
 }
 
@@ -194,7 +196,7 @@ body {
 }
 
 .wp-content a:hover {
-  color: var(--prim_hovr);
+  color: var(--secondary);
 }
 
 .wp-content ul,
@@ -214,7 +216,7 @@ body {
 }
 
 .wp-content li::marker {
-  color: var(--RC_Green);
+  color: var(--secondary);
 }
 
 .wp-content strong {
@@ -223,7 +225,7 @@ body {
 }
 
 .wp-content blockquote {
-  border-left: 4px solid var(--RC_Green);
+  border-left: 4px solid var(--secondary);
   background: var(--background);
   border-radius: 0 12px 12px 0;
   padding: 14px 20px;

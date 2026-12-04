@@ -42,7 +42,7 @@ export default function CategoryHero({ category }: { category: Category }) {
                     </p>
 
                     {/* Pricing and Availability */}
-                    <div className="mt-0 flex min-h-[70px] flex-col overflow-hidden rounded-[10px] border border-RC_Green bg-white sm:flex-row sm:items-center">
+                    <div className="mt-0 flex min-h-[70px] flex-col overflow-hidden rounded-[10px] border border-RC_border bg-white sm:flex-row sm:items-center">
                         {/* Price */}
                         <div className="flex flex-1 items-center justify-center gap-2 px-4 py-3 sm:py-2">
                             <div className="text-center leading-tight">
@@ -74,7 +74,7 @@ export default function CategoryHero({ category }: { category: Category }) {
                         <div className="p-2 sm:pl-1">
                             <Link
                                 href="/cart"
-                                className="flex min-h-[52px] items-center justify-center gap-2 rounded-[8px] bg-[#252963] px-6 text-base font-semibold text-white transition hover:bg-[#1c204f] sm:min-w-[168px]"
+                                className="flex min-h-[52px] items-center justify-center gap-2 rounded-[8px] bg-primary px-6 text-base font-semibold text-white transition hover:bg-secondary sm:min-w-[168px]"
                             >
                                 Add to Cart
                                 <FiChevronRight size={18} />
@@ -86,7 +86,7 @@ export default function CategoryHero({ category }: { category: Category }) {
                     <div className="mt-4">
                         <Link
                             href="/request-quote"
-                            className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-[8px] bg-RC_Green px-7 text-base font-semibold text-white transition hover:bg-RC_Green_hovr"
+                            className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-[8px] bg-primary px-7 text-base font-semibold text-white transition hover:bg-secondary"
                         >
                             Request a Quote
                             <FiChevronRight size={18} />

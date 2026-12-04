@@ -8,7 +8,6 @@ import { HiChevronDown } from "react-icons/hi"
 import { MdClose } from "react-icons/md";
 import { MblMenu } from "./MblMenu";
 import { FaPhoneVolume } from "react-icons/fa6";
-// import { IoLogoWhatsapp } from "react-icons/io";
 import { IoMdMail } from "react-icons/io";
 
 const links: NavigationItem[] = Navlinks;
@@ -76,7 +75,7 @@ const Header = () => {
                 <div className="flex-shrink-0">
                     <Link href="/" className="inline-flex">
                         {/* Adjusted width to match image proportions better */}
-                        <Image src="/images/logoblack.png" alt="logo" width={200} height={61} className="md:w-[200px] w-[150px] md:h-auto object-contain" />
+                        <Image src="/images/logonew.png" alt="logo" width={200} height={61} className="md:w-[200px] w-[150px] md:h-auto object-contain" />
                     </Link>
                 </div>
 
