@@ -765,7 +765,7 @@ export default function PackagingCustomizer() {
                                                 style={{ color: textColor }}
                                             >
                                                 <span className="text-[8px] font-semibold tracking-[.16em] sm:text-sm">
-                                                    Ray Custom
+                                                    Custom Setup
                                                 </span>
                                                 <span className="text-sm font-black tracking-[.12em] sm:text-xl">
                                                     BOXES
@@ -843,7 +843,7 @@ export default function PackagingCustomizer() {
                                                 style={{ color: textColor }}
                                             >
                                                 <span className="text-[7px] font-semibold tracking-[.16em] sm:text-sm">
-                                                    Ray Custom
+                                                    Custom Setup 
                                                 </span>
                                                 <span className="text-lg font-black tracking-[.13em] sm:text-2xl">
                                                     BOXES
