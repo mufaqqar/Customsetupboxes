@@ -47,8 +47,8 @@ export default function PackagingGallery() {
                 <div className="grid lg:grid-cols-12 gap-0 md:bg-gradient-to-r bg-gradient-to-b from-charcoal from-40% to-background to-40%">
                     <div className="lg:col-span-4 p-8 md:p-12 flex flex-col justify-center relative z-10">
                         <h2 className="text-[40px] md:text-[56px] font-extrabold leading-tight text-secondary mb-4">
-                            Ray <br />
-                            <span className="text-white">Custom Boxes</span>
+                            Custom  <br />
+                            <span className="text-white">Setup Boxes</span>
                         </h2>
                         <h3 className="text-2xl md:text-3xl font-bold text-white mb-6">
                             Finishing Assortments

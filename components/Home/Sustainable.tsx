@@ -5,10 +5,10 @@ import { FiBox, FiFeather, } from "react-icons/fi";
 
 const Sustainable = () => {
     return (
-        <section className='py-16 bg-background'>
-            <div className='max-w-[1400px] mx-auto md:px-0 px-5 sm:px-10 flex md:flex-row flex-col gap-8 items-center mt-10'>
+        <section className='py-10 bg-background'>
+            <div className='mx-auto max-w-[1400px] px-0 sm:px-10 flex md:flex-row flex-col gap-8 items-center'>
                 <div className='md:w-1/2 w-full'>
-                    <Image src="/images/instant.png" alt='instant' width={600} height={598} className='w-full h-full' />
+                    <Image src="/images/better-choice.png" alt='better-choice' width={600} height={598} className='w-full h-full' />
                 </div>
                 <div className='md:w-1/2 w-full'>
                     <h2 className='md:text-[32px] text-2xl font-extrabold leading-tight text-primary mb-4 md:text-left text-center'>

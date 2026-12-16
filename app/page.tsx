@@ -7,6 +7,7 @@ import Faqs from "@/components/Home/Faqs";
 import FeaturedProducts from "@/components/Home/FeaturedProducts";
 import FinishingOptions from "@/components/Home/FinishingOptions";
 import IndustrySlider from "@/components/Home/IndustrySlider";
+import OurProcess from "@/components/Home/OurProcess";
 import PackagingCustomizer from "@/components/Home/PackagingCustomizer";
 import PackagingGallery from "@/components/Home/PackagingGallery";
 import PackagingSteps from "@/components/Home/PackagingSteps";
@@ -33,13 +34,14 @@ export default async function Home() {
       <WhoWeAre />
       <FeaturedProducts />
       <Sustainable />
+      <OurProcess />
       <FinishingOptions />
       <PackagingSteps />
-      <PackagingCustomizer />
+      {/* <PackagingCustomizer /> */}
       <QuoteForm />
       <PackagingGallery />
       <ScrollContent />
-      <Faqs />
+      {/* <Faqs /> */}
       <CustomerReviews />
       <BlogSection posts={posts} />
       <CTA />

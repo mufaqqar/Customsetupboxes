@@ -5,7 +5,7 @@ import { FaArrowRight, FaRegCheckCircle, FaRegGem, FaTruck } from 'react-icons/f
 const Banner = () => {
     return (
         <section className='pb-8 pt-5 md:py-10 lg:py-16 bg-[linear-gradient(to_bottom,#f7f8fc_0%,#f7f8fc_60%,#e9ecf5_100%)]'>
-            <div className='container mx-auto px-4 flex md:flex-row flex-col gap-10 justify-between items-center'>
+            <div className='max-w-[1400px] mx-auto px-5 sm:px-10 flex md:flex-row flex-col gap-10 justify-between items-center'>
 
                 {/* Left Content Section */}
                 <div className='md:w-1/2 w-full'>
@@ -30,10 +30,10 @@ const Banner = () => {
                             REQUEST A QUOTE <FaArrowRight />
                         </Link>
                         <Link
-                            href="/reviews"
+                            href="/products"
                             className='flex items-center justify-center text-sm font-semibold uppercase text-primary bg-white border-2 border-primary hover:bg-primary hover:text-white rounded-lg py-3 px-6 transform translate-y-0 hover:-translate-y-0.5 transition-all ease-in-out duration-300'
                         >
-                            See Reviews
+                           Explore Our Products
                         </Link>
                     </div>
 
