@@ -36,8 +36,8 @@ const Header = () => {
                 
                 {/* Logo */}
                 <div className="flex-shrink-0">
-                    <Link href="/" className="inline-flex items-center gap-2">
-                        <Image src="/images/logonew.png" alt="Packbox" width={160} height={40} className="object-contain" />
+                    <Link href="/" className="inline-flex items-center gap-2" aria-label="Custom Setup Boxes home">
+                        <Image src="/images/logonew.png" alt="Custom Setup Boxes" width={160} height={40} className="object-contain" priority />
                     </Link>
                 </div>
 
@@ -47,6 +47,8 @@ const Header = () => {
                         <input
                             id="search"
                             name="search"
+                            type="search"
+                            aria-label="Search products and categories"
                             placeholder="Search by product, categories..."
                             className="w-full outline-none text-sm text-desc placeholder:text-gray-400 px-5 bg-transparent h-full"
                         />
@@ -75,9 +77,9 @@ const Header = () => {
                     </button>
 
                     {/* Login */}
-                    <Link href="/login" className="flex items-center gap-2 hover:text-primary transition-colors">
+                    <Link href="/request-quote" className="flex items-center gap-2 hover:text-primary transition-colors">
                         <FaUser size={16} />
-                        <span>Log in</span>
+                        <span>Get a Quote</span>
                     </Link>
 
                     {/* Cart Icon */}
@@ -185,10 +187,10 @@ const Header = () => {
 
                             {/* Example of static links on the right */}
                             <li className="ml-auto">
-                                <Link href="/sustainability" className="hover:text-primary transition-colors">Sustainability</Link>
+                                <Link href="/industries" className="hover:text-primary transition-colors">Industries</Link>
                             </li>
                             <li>
-                                <Link href="/company" className="hover:text-primary transition-colors">Company</Link>
+                                <Link href="/about-us" className="hover:text-primary transition-colors">About Us</Link>
                             </li>
                         </ul>
                     </nav>

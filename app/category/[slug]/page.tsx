@@ -9,51 +9,81 @@ import PackagingSteps from "@/components/Home/PackagingSteps";
 import TrustedBrands from "@/components/Home/TrustedBrands";
 import { notFound } from "next/navigation";
 import { getCategoryPage, getCategories } from "@/lib/wordpress";
+import { absoluteUrl, siteConfig } from "@/lib/site";
 
 type Props = {
-    params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string }>;
 };
 
 export async function generateStaticParams() {
-    const categories = await getCategories();
-
-    return categories.map((category) => ({ slug: category.slug }));
+  const categories = await getCategories();
+  return categories.map((category) => ({ slug: category.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-    const { slug } = await params;
-    const result = await getCategoryPage(slug);
+  const { slug } = await params;
+  const result = await getCategoryPage(slug);
 
-    if (!result) {
-        return { title: "Category Not Found | Custom Setup Boxes" };
-    }
+  if (!result) {
+    return { title: "Category Not Found" };
+  }
 
-    const { category } = result;
+  const { category } = result;
+  const title = category.name;
+  const description = category.description;
+  const url = absoluteUrl(`/category/${category.slug}`);
 
-    return {
-        title: `${category.name} | Custom Setup Boxes`,
-        description: category.description,
-    };
+  return {
+    title,
+    description,
+    alternates: { canonical: `/category/${category.slug}` },
+    openGraph: {
+      title: `${title} | ${siteConfig.name}`,
+      description,
+      url,
+      type: "website",
+      images: category.image ? [{ url: category.image, alt: category.name }] : [{ url: siteConfig.ogImage }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | ${siteConfig.name}`,
+      description,
+      images: [category.image || siteConfig.ogImage],
+    },
+  };
 }
 
 export default async function CategoryPage({ params }: Props) {
-    const { slug } = await params;
-    const result = await getCategoryPage(slug);
+  const { slug } = await params;
+  const result = await getCategoryPage(slug);
 
-    if (!result) return notFound();
+  if (!result) return notFound();
 
-    const { category } = result;
+  const { category } = result;
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
+      { "@type": "ListItem", position: 2, name: "Products", item: absoluteUrl("/products") },
+      { "@type": "ListItem", position: 3, name: category.name, item: absoluteUrl(`/category/${category.slug}`) },
+    ],
+  };
 
-    return (
-        <main>
-            <CategoryHero category={category} />
-            <ProductSearch />
-            <FeaturedProducts />
-            <CateInfo />
-            <PackagingSteps />
-            <TrustedBrands />
-            <Faqs />
-            <CTA />
-        </main>
-    );
+  return (
+    <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <CategoryHero category={category} />
+      <ProductSearch />
+      <FeaturedProducts />
+      <CateInfo />
+      <PackagingSteps />
+      <TrustedBrands />
+      <Faqs />
+      <CTA />
+    </main>
+  );
 }
