@@ -1,33 +1,70 @@
-import { Products } from '@/data/Products'
-import ProductBox from '../Product/ProductBox'
+import Image from "next/image";
+import Link from "next/link";
+import { Products } from "@/data/Products";
 
 const FeaturedProducts = () => {
-    const items = Products.slice(0, 8) 
+    // 5-column grid as shown in the image (displaying 10 items for 2 rows)
+    const items = Products.slice(0, 10);
 
     return (
-        <section className='py-16'>
-            <div className='max-w-[1400px] mx-auto px-5 sm:px-10'>
-
-                {/* Centered Header Section matching the image */}
-                <div className='text-center mb-12 max-w-4xl mx-auto'>
-                    <h2 className='text-3xl md:text-[40px] font-extrabold leading-tight text-primary mb-4'>
-                        Shop Custom Boxes by Type
+        <section className="py-12 md:py-16">
+            <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
+                {/* Top Left-Aligned Header Section */}
+                <div className="mb-10">
+                    <h2 className="mb-3 text-[26px] leading-tight font-extrabold tracking-tight text-primary sm:text-[32px]">
+                        We Are Your Best Solution for{" "}
+                        <span className="text-RC_Green">
+                            Custom Candle Boxes
+                        </span>
                     </h2>
-                    <p className='text-base sm:text-lg text-desc leading-relaxed'>
-                        Box style affects how your product is protected, how it looks on a shelf, and what it costs to ship. Mailers and corrugated suit shipping, tuck and pillow boxes suit lightweight retail, and rigid works when presentation matters most.
+
+                    <p className="max-w-[1280px] text-[14.5px] leading-[1.7] text-desc sm:text-[16px]">
+                        From candle dust covers to candle jars, we create a wide range of
+                        candle packaging options. Our expert team will help you select the
+                        right style that suits your brand&apos;s needs. And we&apos;re
+                        committed to turning your candle packaging ideas into reality.
                     </p>
                 </div>
 
-                {/* 4-Column Grid */}
-                <div className='grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-6'>
-                    {items.map((product) => (
-                        <ProductBox key={product.slug} product={product} view={`grid`} />
-                    ))}
+                {/* Right-Aligned "Browse more styles +" Link */}
+                <div className="mb-6 flex justify-end">
+                    <Link
+                        href="/products"
+                        className="text-sm font-semibold text-RC_Green transition hover:text-prim_hovr sm:text-[15px]"
+                    >
+                        Browse more styles +
+                    </Link>
                 </div>
 
+                {/* 5-Column Product Grid */}
+                <div className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+                    {items.map((product) => (
+                        <Link
+                            key={product.slug}
+                            href={`/products/${product.slug}`}
+                            className="group flex flex-col items-center"
+                        >
+                            {/* Rounded Square Image Container */}
+                            <div className="relative aspect-square w-full overflow-hidden rounded-[18px] bg-[#f5f5f5] shadow-sm transition group-hover:shadow-md">
+                                <Image
+                                    src={product.image}
+                                    alt={product.name}
+                                    fill
+                                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                                    className="object-cover transition duration-500 group-hover:scale-105"
+                                />
+                            </div>
+
+                            {/* Centered Bold Product Label */}
+                            <h3 className="mt-3 text-center text-[14.5px] font-bold text-primary transition group-hover:text-RC_Green sm:text-[15.5px]">
+                                {product.name}
+                            </h3>
+                        </Link>
+                    ))}
+                </div>
             </div>
         </section>
-    )
-}
+    );
+};
 
-export default FeaturedProducts
+export default FeaturedProducts;
