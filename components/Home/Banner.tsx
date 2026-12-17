@@ -60,7 +60,7 @@ const Banner = () => {
                 {/* Right Image Section */}
                 <div className='md:w-1/2 w-full flex md:justify-end'>
                     <Image
-                        src="/images/banner.png"
+                        src="/images/main-banner.png"
                         alt='Custom printed boxes and packaging by Custom Setup Boxes'
                         width={559}
                         height={333}
