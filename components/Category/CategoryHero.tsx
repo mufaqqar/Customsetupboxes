@@ -109,7 +109,7 @@ export default function CategoryHero({ category }: { category: Category }) {
                             /> */}
                     </div>
                 </div>
-                <div className="relative z-20 mx-auto flex h-full max-w-[1400px] items-end px-4 pb-3 sm:px-6 lg:px-10 mt-16 pb-10">
+                <div className="relative z-20 mx-auto flex h-full max-w-[1400px] items-end px-4 pb-3 sm:px-6 lg:px-10 2xl:mt-32 mt-16 pb-10">
                     <div className="grid w-full max-w-[700px] grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-0">
                         {/* Item 1 */}
                         <div className="flex items-center gap-2.5 border-r border-secondary/60 pr-3">
