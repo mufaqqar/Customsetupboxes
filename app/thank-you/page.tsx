@@ -26,7 +26,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ThankYouPage() {
+type ThankYouPageProps = {
+  searchParams: Promise<{
+    name?: string | string[];
+    reference?: string | string[];
+  }>;
+};
+
+export default function ThankYouPage({ searchParams }: ThankYouPageProps) {
   return (
     <main className="bg-background">
       <PageHero
@@ -38,7 +45,7 @@ export default function ThankYouPage() {
       <section className="bg-white py-12 md:py-16">
         <div className="max-w-[1400px] mx-auto px-5 sm:px-10">
           <Suspense fallback={null}>
-            <ThankYouDetails />
+            <ThankYouDetails searchParams={searchParams} />
           </Suspense>
         </div>
       </section>

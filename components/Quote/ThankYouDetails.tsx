@@ -1,15 +1,21 @@
-"use client";
+type ThankYouSearchParams = Promise<{
+    name?: string | string[];
+    reference?: string | string[];
+}>;
 
-import { useSearchParams } from "next/navigation";
-
-function single(value: string | null): string {
-    return (value ?? "").trim().slice(0, 120);
+function single(value: string | string[] | undefined): string {
+    const text = Array.isArray(value) ? value[0] : value;
+    return (text ?? "").trim().slice(0, 120);
 }
 
-export default function ThankYouDetails() {
-    const searchParams = useSearchParams();
-    const name = single(searchParams.get("name"));
-    const reference = single(searchParams.get("reference"));
+export default async function ThankYouDetails({
+    searchParams,
+}: {
+    searchParams: ThankYouSearchParams;
+}) {
+    const params = await searchParams;
+    const name = single(params.name);
+    const reference = single(params.reference);
 
     return (
         <div className="mx-auto max-w-[720px] rounded-[18px] border border-RC_border bg-background px-6 py-10 text-center sm:px-10 sm:py-14">
