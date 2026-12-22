@@ -1,3 +1,8 @@
+export type GalleryImage = {
+    src: string;
+    alt: string;
+};
+
 export type Product = {
     slug: string;
     name: string;
@@ -8,6 +13,8 @@ export type Product = {
     description: string;
     /** Optional gallery image URLs (WordPress media). */
     gallery?: string[];
+    /** Gallery images with alt text, when provided by WordPress ACF. */
+    galleryItems?: GalleryImage[];
 };
 
 export const Products: Product[] = [

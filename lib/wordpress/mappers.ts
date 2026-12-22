@@ -1,6 +1,6 @@
 import type { BlogPost } from "@/data/Blogs";
 import type { Category } from "@/data/Categories";
-import type { Product } from "@/data/Products";
+import type { GalleryImage, Product } from "@/data/Products";
 import type { WpPost, WpProduct, WpProductCategory } from "./types";
 
 /** Used when a WordPress entity has no featured image. */
@@ -80,10 +80,29 @@ export function formatDate(value?: string | null): string {
 export function mapProduct(node: WpProduct): Product {
     const primaryCategory = node.productCategories?.nodes?.[0];
     const featuredImage = node.featuredImage?.node?.sourceUrl;
+    const name = decodeHtml(node.title);
+
+    // Featured image first, followed by the ACF productGallery (deduplicated).
+    const galleryItems: GalleryImage[] = [];
+    const seen = new Set<string>();
+
+    const candidates = [
+        node.featuredImage?.node ?? null,
+        ...(node.productDetails?.productGallery?.nodes ?? []),
+    ];
+
+    for (const image of candidates) {
+        const src = image?.sourceUrl?.trim();
+
+        if (!src || seen.has(src)) continue;
+
+        seen.add(src);
+        galleryItems.push({ src, alt: decodeHtml(image?.altText) || name });
+    }
 
     return {
         slug: node.slug,
-        name: decodeHtml(node.title),
+        name,
         category: decodeHtml(primaryCategory?.name) || "Custom Boxes",
         trace: primaryCategory?.slug
             ? `/category/${primaryCategory.slug}`
@@ -96,7 +115,10 @@ export function mapProduct(node: WpProduct): Product {
                     node.excerpt ||
                     node.content,
             ) || "Custom packaging manufactured to your exact dimensions.",
-        gallery: featuredImage ? [featuredImage] : undefined,
+        gallery: galleryItems.length
+            ? galleryItems.map((item) => item.src)
+            : undefined,
+        galleryItems: galleryItems.length ? galleryItems : undefined,
     };
 }
 

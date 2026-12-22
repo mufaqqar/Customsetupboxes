@@ -81,7 +81,9 @@ export default async function ProductPage({ params }: Props) {
     "@type": "Product",
     name: product.name,
     description: product.description,
-    image: [product.image, ...(product.gallery ?? [])].filter(Boolean).map((image) => absoluteUrl(image)),
+    image: Array.from(
+        new Set([product.image, ...(product.gallery ?? [])].filter(Boolean)),
+    ).map((image) => absoluteUrl(image)),
     sku: product.slug,
     brand: {
       "@type": "Brand",

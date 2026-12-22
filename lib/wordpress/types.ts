@@ -29,6 +29,9 @@ export type WpProduct = {
     productDetails?: {
         startingPrice?: string | null;
         shortDescription?: string | null;
+        productGallery?: {
+            nodes?: WpImage[] | null;
+        } | null;
     } | null;
 };
 

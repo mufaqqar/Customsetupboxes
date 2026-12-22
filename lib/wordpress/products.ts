@@ -1,4 +1,4 @@
-import type { Product } from "@/data/Products";
+import type { GalleryImage, Product } from "@/data/Products";
 import { Products as seedProducts } from "@/data/Products";
 import { wpQuery } from "./client";
 import { WP_TAGS } from "./config";
@@ -14,22 +14,38 @@ import type { ProductBySlugData, ProductsData, WpProduct } from "./types";
  * seed products keep the site working.
  */
 
-/** WordPress values win; missing featured images and prices borrow the seed. */
+/** WordPress values win; missing images and prices borrow the matching seed. */
 function mapWithSeedFallback(node: WpProduct): Product {
     const product = mapProduct(node);
     const seed = seedProducts.find((item) => item.slug === node.slug);
+    const hasFeaturedImage = Boolean(node.featuredImage?.node?.sourceUrl);
+    const image =
+        (hasFeaturedImage ? product.image : seed?.image) || product.image;
 
-    if (!seed) return product;
+    let items: GalleryImage[] = product.galleryItems ?? [];
+
+    if (!seed) {
+        if (items.length === 0) {
+            items = [{ src: image, alt: product.name }];
+        }
+    } else if (items.length === 0) {
+        // No featured image and no ACF gallery in WordPress: use seed gallery.
+        items = seed.gallery?.length
+            ? seed.gallery.map((src) => ({ src, alt: product.name }))
+            : [{ src: image, alt: product.name }];
+    } else if (!hasFeaturedImage && !items.some((item) => item.src === image)) {
+        // ACF gallery exists but the featured image is missing: show it first.
+        items = [{ src: image, alt: product.name }, ...items];
+    }
 
     return {
         ...product,
-        image: node.featuredImage?.node?.sourceUrl || seed.image,
+        image,
         startingPrice: node.productDetails?.startingPrice
             ? product.startingPrice
-            : seed.startingPrice,
-        gallery: node.featuredImage?.node?.sourceUrl
-            ? product.gallery
-            : seed.gallery,
+            : (seed?.startingPrice ?? product.startingPrice),
+        galleryItems: items,
+        gallery: items.map((item) => item.src),
     };
 }
 

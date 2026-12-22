@@ -24,6 +24,12 @@ const PRODUCT_FIELDS = /* GraphQL */ `
     productDetails {
         startingPrice
         shortDescription
+        productGallery {
+            nodes {
+                sourceUrl
+                altText
+            }
+        }
     }
 `;
 
