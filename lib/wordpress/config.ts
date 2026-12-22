@@ -1,5 +1,5 @@
 /**
- * WordPress / WooGraphQL connection settings.
+ * WordPress / WPGraphQL connection settings.
  *
  * Set these in `.env.local` (and in your host's environment variables):
  *

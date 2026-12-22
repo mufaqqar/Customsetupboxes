@@ -1,16 +1,14 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { Categories } from '@/data/Categories'
+import type { Category } from '@/data/Categories'
 
 interface CategoryBoxProps {
-  slug?: string;
+  category: Category;
   customTitle?: string;
   customDesc?: string;
 }
 
-const CategoryBox = ({ slug, customTitle, customDesc }: CategoryBoxProps) => {
-  const category = Categories.find((c) => c.slug === (slug || 'corrugated-boxes')) || Categories[0]
-
+const CategoryBox = ({ category, customTitle, customDesc }: CategoryBoxProps) => {
   return (
     // Removed the outer px-2 and complex hover shadows to match the clean image look
     <div className='relative group overflow-hidden w-full aspect-[4/3]'>

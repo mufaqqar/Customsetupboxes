@@ -1,5 +1,6 @@
 /**
- * Minimal response types for the WooGraphQL / WPGraphQL schema.
+ * Minimal response types for the WPGraphQL schema used by this site:
+ * "Product" CPT, "ProductCategory" taxonomy, WPGraphQL for ACF, and core posts.
  * Only the fields requested in `queries.ts` are modelled here.
  */
 
@@ -16,16 +17,18 @@ export type WpTerm = {
 export type WpProduct = {
     databaseId: number;
     slug: string;
-    name: string;
-    shortDescription?: string | null;
-    description?: string | null;
-    price?: string | null;
-    image?: WpImage;
-    galleryImages?: {
-        nodes: WpImage[];
+    title?: string | null;
+    excerpt?: string | null;
+    content?: string | null;
+    featuredImage?: {
+        node?: WpImage;
     } | null;
     productCategories?: {
         nodes: WpTerm[];
+    } | null;
+    productDetails?: {
+        startingPrice?: string | null;
+        shortDescription?: string | null;
     } | null;
 };
 
@@ -34,7 +37,14 @@ export type WpProductCategory = {
     slug: string;
     name: string;
     description?: string | null;
-    image?: WpImage;
+    categoryDetail?: {
+        categoryImage?: {
+            node?: WpImage;
+        } | null;
+    } | null;
+    products?: {
+        nodes: Array<{ databaseId?: number }>;
+    } | null;
 };
 
 export type WpPost = {

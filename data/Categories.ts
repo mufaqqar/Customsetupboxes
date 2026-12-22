@@ -5,6 +5,8 @@ export type Category = {
     description: string;
     image: string;
     startingPrice: string;
+    /** Number of products assigned to this term in WordPress. */
+    productCount?: number;
 };
 
 export const Categories: Category[] = [

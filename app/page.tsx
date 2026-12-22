@@ -17,7 +17,7 @@ import ScrollContent from "@/components/Home/ScrollContent";
 import Sustainable from "@/components/Home/Sustainable";
 import TrustedBrands from "@/components/Home/TrustedBrands";
 import WhoWeAre from "@/components/Home/WhoWeAre";
-import { getBlogPosts } from "@/lib/wordpress";
+import { getBlogPosts, getProducts } from "@/lib/wordpress";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -42,6 +42,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
+  const products = await getProducts();
   const posts = (await getBlogPosts()).slice(0, 3).map((post) => ({
     slug: post.slug,
     title: post.title,
@@ -55,7 +56,7 @@ export default async function Home() {
       <CustomIndustry />
       <IndustrySlider />
       <WhoWeAre />
-      <FeaturedProducts />
+      <FeaturedProducts items={products} />
       <Sustainable />
       <OurProcess />
       <FinishingOptions />

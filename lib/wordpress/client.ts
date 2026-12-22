@@ -26,7 +26,7 @@ export async function wpQuery<T>(
     tags: string[] = [],
 ): Promise<T | null> {
     "use cache";
-    cacheLife("hours");
+    cacheLife("minutes");
 
     if (tags.length > 0) {
         cacheTag(...tags);

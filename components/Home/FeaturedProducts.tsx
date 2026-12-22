@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Products } from "@/data/Products";
+import type { Product } from "@/data/Products";
 
-const FeaturedProducts = () => {
+const FeaturedProducts = ({ items = [] }: { items?: Product[] }) => {
     // 5-column grid as shown in the image (displaying 10 items for 2 rows)
-    const items = Products.slice(0, 10);
+    const visibleItems = items.slice(0, 10);
 
     return (
         <section className="py-12 md:py-16">
@@ -38,7 +38,7 @@ const FeaturedProducts = () => {
 
                 {/* 5-Column Product Grid */}
                 <div className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-                    {items.map((product) => (
+                    {visibleItems.map((product) => (
                         <Link
                             key={product.slug}
                             href={`/product/${product.slug}`}

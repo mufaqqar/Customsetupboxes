@@ -1,39 +1,35 @@
 /**
- * GraphQL documents for WooGraphQL (products/categories) and WPGraphQL (blog).
- * Field names follow the WooGraphQL schema:
- * https://woographql.com/schema
+ * GraphQL documents for WPGraphQL (custom post type "Product", taxonomy
+ * "ProductCategory" and WPGraphQL for ACF) plus core WordPress blog posts.
  */
 
 const PRODUCT_FIELDS = /* GraphQL */ `
     databaseId
     slug
-    name
-    shortDescription
-    description
-    image {
-        sourceUrl
-        altText
-    }
-    galleryImages {
-        nodes {
+    title
+    excerpt
+    content
+    featuredImage {
+        node {
             sourceUrl
             altText
         }
     }
-    productCategories(first: 1) {
+    productCategories(first: 10) {
         nodes {
             name
             slug
         }
     }
-    ... on ProductWithPricing {
-        price
+    productDetails {
+        startingPrice
+        shortDescription
     }
 `;
 
 export const PRODUCTS_QUERY = /* GraphQL */ `
     query Products($first: Int = 100) {
-        products(first: $first, where: { status: "publish" }) {
+        products(first: $first) {
             nodes {
                 ${PRODUCT_FIELDS}
             }
@@ -54,9 +50,18 @@ const CATEGORY_FIELDS = /* GraphQL */ `
     slug
     name
     description
-    image {
-        sourceUrl
-        altText
+    categoryDetail {
+        categoryImage {
+            node {
+                sourceUrl
+                altText
+            }
+        }
+    }
+    products(first: 100) {
+        nodes {
+            databaseId
+        }
     }
 `;
 
@@ -83,6 +88,7 @@ const POST_FIELDS = /* GraphQL */ `
     slug
     title
     excerpt
+    content
     date
     featuredImage {
         node {
@@ -112,7 +118,6 @@ export const POST_BY_SLUG_QUERY = /* GraphQL */ `
     query PostBySlug($slug: ID!) {
         post(id: $slug, idType: SLUG) {
             ${POST_FIELDS}
-            content
         }
     }
 `;

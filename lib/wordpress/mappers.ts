@@ -79,28 +79,24 @@ export function formatDate(value?: string | null): string {
 
 export function mapProduct(node: WpProduct): Product {
     const primaryCategory = node.productCategories?.nodes?.[0];
-    const gallery = (node.galleryImages?.nodes ?? [])
-        .map((image) => image?.sourceUrl)
-        .filter((url): url is string => Boolean(url));
-    const featuredImage = node.image?.sourceUrl;
-
-    if (featuredImage && !gallery.includes(featuredImage)) {
-        gallery.unshift(featuredImage);
-    }
+    const featuredImage = node.featuredImage?.node?.sourceUrl;
 
     return {
         slug: node.slug,
-        name: decodeHtml(node.name),
+        name: decodeHtml(node.title),
         category: decodeHtml(primaryCategory?.name) || "Custom Boxes",
         trace: primaryCategory?.slug
             ? `/category/${primaryCategory.slug}`
             : "/products",
         image: featuredImage || FALLBACK_IMAGE,
-        startingPrice: formatPrice(node.price),
+        startingPrice: formatPrice(node.productDetails?.startingPrice),
         description:
-            stripHtml(node.shortDescription || node.description) ||
-            "Custom packaging manufactured to your exact dimensions.",
-        gallery: gallery.length > 0 ? gallery : undefined,
+            stripHtml(
+                node.productDetails?.shortDescription ||
+                    node.excerpt ||
+                    node.content,
+            ) || "Custom packaging manufactured to your exact dimensions.",
+        gallery: featuredImage ? [featuredImage] : undefined,
     };
 }
 
@@ -118,8 +114,9 @@ export function mapCategory(
         description:
             stripHtml(node.description) ||
             `Custom ${shortName.toLowerCase()} manufactured to your exact dimensions.`,
-        image: node.image?.sourceUrl || FALLBACK_IMAGE,
+        image: node.categoryDetail?.categoryImage?.node?.sourceUrl || FALLBACK_IMAGE,
         startingPrice,
+        productCount: node.products?.nodes?.length ?? 0,
     };
 }
 

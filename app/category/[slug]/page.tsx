@@ -59,7 +59,7 @@ export default async function CategoryPage({ params }: Props) {
 
     if (!result) return notFound();
 
-    const { category } = result;
+    const { category, products } = result;
     const breadcrumbJsonLd = {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
@@ -78,7 +78,7 @@ export default async function CategoryPage({ params }: Props) {
             />
             <CategoryHero category={category} />
             <TrustedBrands />
-            <FeaturedProducts />
+            <FeaturedProducts items={products} />
             <EverythingAboutSection />
             <CapabilitiesAndFaqSection />
             <OurProcess />

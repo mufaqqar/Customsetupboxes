@@ -7,8 +7,8 @@ and blog posts) is served by **WordPress as a headless CMS** through GraphQL.
 
 - Next.js 16 (App Router, Cache Components, Partial Prefetching)
 - React 19 + Tailwind CSS 4
-- WordPress + WPGraphQL
-- WooCommerce + WPGraphQL for WooCommerce (WooGraphQL) for products/categories
+- WordPress + WPGraphQL (custom post type `Product`, taxonomy `ProductCategory`)
+- WPGraphQL for ACF for product/category fields
 
 ## Getting started
 
@@ -27,15 +27,27 @@ so local development never depends on a live WordPress instance.
 
 1. Install and activate:
    - [WPGraphQL](https://www.wpgraphql.com/) — exposes `/graphql`
-   - [WPGraphQL for WooCommerce](https://woographql.com/) — products & categories
-   - WooCommerce with your products, product categories and prices
-2. Make sure the GraphQL endpoint is reachable from the Next.js server
-   (`https://cms.example.com/graphql`).
-3. If the endpoint is protected, add the full auth header to
+   - [WPGraphQL for ACF](https://www.wpgraphql.com/docs/acf/) — exposes ACF field groups
+   - ACF (or Secure Custom Fields) with field groups on the `Product` CPT
+     (`productDetails`: `startingPrice`, `shortDescription`) and the
+     `ProductCategory` taxonomy (`categoryDetail`: `categoryImage`)
+2. Register the `product` CPT (`graphql_single_name: "Product"`,
+   `graphql_plural_name: "Products"`, `show_in_graphql: true`, supports
+   `title`, `editor`, `excerpt`, `thumbnail`) and the `product-category`
+   taxonomy (`graphql_single_name: "ProductCategory"`,
+   `graphql_plural_name: "ProductCategories"`, `show_in_graphql: true`).
+3. Enable **Show in GraphQL** on each ACF field group and field, and make sure
+   the product's featured image and assigned category are set in WP Admin.
+4. Make sure the GraphQL endpoint is reachable from the Next.js server
+   (`https://cms.example.com/graphql`), and set `WORDPRESS_API_URL` in
+   `.env.local`. If the endpoint is protected, add the full auth header to
    `WORDPRESS_AUTH_HEADER` (Application Password → `Basic ...`, or JWT →
    `Bearer ...`).
-4. Blog posts use core WordPress posts. Set a featured image and categories so
-   the cards have an image and label.
+5. Blog posts use core WordPress posts. Set a featured image and categories so
+   the cards have an image and label. If no published posts (or no post body)
+   exist in WordPress yet, `/blog` and `/blog/[slug]` fall back to the
+   hardcoded articles in `data/Blogs.ts` using the same layout; WordPress
+   content takes over automatically as soon as you publish posts.
 
 ### Environment variables
 
@@ -53,7 +65,7 @@ All WordPress access lives in `lib/wordpress/`:
 
 | File | Responsibility |
 | --- | --- |
-| `queries.ts` | GraphQL documents (products, categories, posts) |
+| `queries.ts` | GraphQL documents (WPGraphQL `Product` CPT, `ProductCategory` taxonomy, ACF, posts) |
 | `client.ts` | `wpQuery()` — fetch + cache + error handling |
 | `types.ts` | GraphQL response types |
 | `mappers.ts` | WordPress → app models (`Product`, `Category`, `BlogPost`) |
@@ -73,7 +85,7 @@ export default async function Page() {
 ```
 
 Cached results are tagged with `wp:products`, `wp:categories`, `wp:posts`
-plus per-entity tags (`wp:product:<slug>`, …). Data is cached for hours with
+plus per-entity tags (`wp:product:<slug>`, …). Data is cached for minutes with
 Cache Components and revalidated on demand.
 
 ### On-demand revalidation
