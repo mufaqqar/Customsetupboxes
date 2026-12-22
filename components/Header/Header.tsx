@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { FaSearch, FaBars, FaChevronDown, FaShoppingCart, FaUser } from "react-icons/fa";
 import { MdClose } from "react-icons/md";
 import { MblMenu } from "./MblMenu";
+import CartCount from "../Cart/CartCount";
 
 const links: NavigationItem[] = Navlinks;
 
@@ -83,8 +84,9 @@ const Header = () => {
                     </Link>
 
                     {/* Cart Icon */}
-                    <Link href="/cart" className="flex items-center justify-center w-10 h-10 border border-RC_border rounded-md hover:border-primary hover:text-primary transition-colors">
+                    <Link href="/cart" aria-label="View cart" className="relative flex items-center justify-center w-10 h-10 border border-RC_border rounded-md hover:border-primary hover:text-primary transition-colors">
                         <FaShoppingCart size={18} />
+                        <CartCount />
                     </Link>
                 </div>
 

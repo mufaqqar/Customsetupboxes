@@ -29,7 +29,7 @@ so local development never depends on a live WordPress instance.
    - [WPGraphQL](https://www.wpgraphql.com/) — exposes `/graphql`
    - [WPGraphQL for ACF](https://www.wpgraphql.com/docs/acf/) — exposes ACF field groups
    - ACF (or Secure Custom Fields) with field groups on the `Product` CPT
-     (`productDetails`: `startingPrice`, `shortDescription`) and the
+     (`productDetails`: `startingPrice`, `shortDescription`, `productGallery`) and the
      `ProductCategory` taxonomy (`categoryDetail`: `categoryImage`)
 2. Register the `product` CPT (`graphql_single_name: "Product"`,
    `graphql_plural_name: "Products"`, `show_in_graphql: true`, supports
@@ -58,6 +58,27 @@ so local development never depends on a live WordPress instance.
 | `WORDPRESS_SITE_URL` | no | Extra host to whitelist for `next/image` |
 | `WORDPRESS_IMAGE_HOSTS` | no | Comma-separated extra image hosts |
 | `WORDPRESS_REVALIDATE_SECRET` | no | Secret for the revalidation webhook |
+| `QUOTE_TO_EMAIL` | no | Quote recipient (defaults to `sales@customsetupboxes.com`) |
+| `QUOTE_FROM_EMAIL` | no | From address (verified Resend domain or SMTP sender) |
+| `RESEND_API_KEY` | no | Resend API key for quote emails (takes priority over SMTP) |
+| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` | no | SMTP credentials for quote emails |
+| `APP_EMAIL` / `APP_PASS` | no | Shortcut aliases for `SMTP_USER` / `SMTP_PASS`; defaults to Hostinger SMTP (`smtp.hostinger.com:465`) |
+
+## Cart, quote email & thank-you flow
+
+- **Add to Cart** on product pages stores items in `localStorage` via `CartProvider`;
+  the header shows a live item count and `/cart` lets visitors adjust quantities,
+  remove items, or continue to a quote.
+- **Request a Quote** on `/request-quote` includes any cart items and an optional
+  artwork attachment (up to 5 MB), then `POST`s to `/api/quote`.
+- `POST /api/quote` validates the form, generates a reference (`Q-YYYYMMDD-XXXX`),
+  emails the details (form fields, cart items, attachment) using **Resend** if
+  `RESEND_API_KEY` is set or **SMTP** if `SMTP_HOST` is set, and returns the
+  reference. When neither is configured, the full inquiry is logged on the server
+  so the flow still completes locally.
+- On success the cart is cleared and the visitor is redirected to
+  `/thank-you?name=...&reference=...`, which confirms the request and shows the
+  reference number.
 
 ## Data layer
 

@@ -1,11 +1,24 @@
+"use client";
+
+import { useState } from 'react'
 import { MdOutlineCloudUpload } from 'react-icons/md'
 import BreadCrumb from '../BreadCrumb'
-import { FaArrowRight, FaShoppingCart } from 'react-icons/fa'
+import { FaArrowRight, FaCheck, FaShoppingCart } from 'react-icons/fa'
 import ProductGallery from './ProductGallery'
 import Link from 'next/link'
+import { useCart } from '../Cart/CartProvider'
 import type { Product } from '@/data/Products'
 
 const ProBanner = ({ data }: { data: Product }) => {
+    const { addItem } = useCart()
+    const [added, setAdded] = useState(false)
+
+    function handleAddToCart() {
+        addItem(data)
+        setAdded(true)
+        window.setTimeout(() => setAdded(false), 2500)
+    }
+
     return (
         <section className='pt-8 bg-background'>
             <div className='max-w-[1400px] mx-auto px-5 sm:px-10 grid md:grid-cols-2 grid-cols-1 gap-8 lg:gap-10'>
@@ -92,12 +105,12 @@ const ProBanner = ({ data }: { data: Product }) => {
                                 </button>
                             </div>
                             <div className='md:col-span-3 flex md:flex-row flex-col gap-3'>
-                                <button type='button' className='bg-secondary hover:bg-white h-11 flex-1 rounded-lg text-white hover:text-primary text-sm font-semibold flex items-center justify-center gap-2'>
-                                    <FaShoppingCart size={14} /> Add to Cart
+                                <button type='button' onClick={handleAddToCart} className='bg-secondary hover:bg-white h-11 flex-1 rounded-lg text-white hover:text-primary text-sm font-semibold flex items-center justify-center gap-2 transition'>
+                                    {added ? <FaCheck size={14} /> : <FaShoppingCart size={14} />} {added ? 'Added to Cart' : 'Add to Cart'}
                                 </button>
-                                <button type='button' className='bg-white hover:bg-white/90 h-11 flex-1 rounded-lg text-primary text-sm font-semibold flex items-center justify-center gap-2'>
+                                <Link href='/request-quote' className='bg-white hover:bg-white/90 h-11 flex-1 rounded-lg text-primary text-sm font-semibold flex items-center justify-center gap-2'>
                                     Request a Quote <FaArrowRight size={12} />
-                                </button>
+                                </Link>
                             </div>
                         </form>
                     </div>
@@ -111,10 +124,10 @@ const ProBanner = ({ data }: { data: Product }) => {
                             </span>
                         </div>
                         <div className='w-[195px]'>
-                            <button className='text-[13px] font-semibold text-white uppercase bg-primary hover:bg-prim_hovr px-4 py-2 flex items-center justify-between gap-2 rounded-[14px] group w-full'>
+                            <button type='button' onClick={handleAddToCart} className='text-[13px] font-semibold text-white uppercase bg-primary hover:bg-prim_hovr px-4 py-2 flex items-center justify-between gap-2 rounded-[14px] group w-full'>
                                 <span className='min-w-[26px] min-h-[26px] bg-white/30 group-hover:scale-105 rounded-full flex items-center justify-center'>
-                                    <FaShoppingCart size={14} />
-                                </span>  Add to Cart
+                                    {added ? <FaCheck size={14} /> : <FaShoppingCart size={14} />}
+                                </span>  {added ? 'Added' : 'Add to Cart'}
                                 <span className='min-w-[26px] min-h-[26px] bg-white/30 group-hover:scale-105 rounded-full flex items-center justify-center'>
                                     <FaArrowRight />
                                 </span>

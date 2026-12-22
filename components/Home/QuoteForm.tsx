@@ -2,6 +2,9 @@
 
 import { useRef, useState } from "react";
 import type { FormEvent, ChangeEvent } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useCart } from "@/components/Cart/CartProvider";
 
 type FormData = {
     name: string;
@@ -40,11 +43,28 @@ const initialData: FormData = {
 const inputClass =
     "h-[46px] w-full rounded-md border border-slate-200 bg-white px-4 text-[14px] text-title outline-none transition placeholder:text-desc focus:border-primary";
 
+const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB
+
+function readFileAsBase64(file: File): Promise<string> {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+            const result = String(reader.result ?? "");
+            const comma = result.indexOf(",");
+            resolve(comma >= 0 ? result.slice(comma + 1) : result);
+        };
+        reader.onerror = () => reject(new Error("Could not read the selected file."));
+        reader.readAsDataURL(file);
+    });
+}
+
 export default function QuoteForm() {
+    const router = useRouter();
+    const { items, clearCart } = useCart();
     const [data, setData] = useState<FormData>(initialData);
     const [file, setFile] = useState<File | null>(null);
     const [error, setError] = useState("");
-    const [submitted, setSubmitted] = useState(false);
+    const [submitting, setSubmitting] = useState(false);
     const fileRef = useRef<HTMLInputElement>(null);
 
     function update(name: keyof FormData, value: string) {
@@ -55,10 +75,11 @@ export default function QuoteForm() {
     function handleFileChange(e: ChangeEvent<HTMLInputElement>) {
         if (e.target.files && e.target.files[0]) {
             setFile(e.target.files[0]);
+            setError("");
         }
     }
 
-    function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
         if (
@@ -81,16 +102,59 @@ export default function QuoteForm() {
             return;
         }
 
-        const request = {
-            ...data,
-            attachment: file
-                ? { name: file.name, size: file.size, type: file.type }
-                : null,
-        };
+        if (file && file.size > MAX_FILE_BYTES) {
+            setError("Artwork attachment must be 5 MB or smaller.");
+            return;
+        }
 
-        console.log("Quote inquiry:", request);
-        setSubmitted(true);
+        setSubmitting(true);
         setError("");
+
+        try {
+            const attachment = file
+                ? {
+                      name: file.name,
+                      contentType: file.type || "application/octet-stream",
+                      contentBase64: await readFileAsBase64(file),
+                  }
+                : null;
+
+            const response = await fetch("/api/quote", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    ...data,
+                    cartItems: items,
+                    attachment,
+                }),
+            });
+
+            const result = (await response.json()) as {
+                ok?: boolean;
+                reference?: string;
+                error?: string;
+            };
+
+            if (!response.ok || !result.ok) {
+                throw new Error(result.error || "Could not submit your quote request.");
+            }
+
+            clearCart();
+
+            const params = new URLSearchParams({
+                name: data.name.trim(),
+                reference: result.reference ?? "",
+            });
+
+            router.push(`/thank-you?${params.toString()}`);
+        } catch (err) {
+            setError(
+                err instanceof Error
+                    ? err.message
+                    : "Something went wrong. Please try again.",
+            );
+            setSubmitting(false);
+        }
     }
 
     return (
@@ -110,29 +174,36 @@ export default function QuoteForm() {
 
                 {/* Form Container */}
                 <div className="rounded-t-[28px] border border-slate-100 bg-[#f3f4f6] p-5 shadow-sm sm:p-8">
-                    {submitted ? (
-                        <div className="flex flex-col items-center justify-center py-16 text-center">
-                            <h3 className="text-2xl font-bold text-title">
-                                Thank you for your inquiry!
-                            </h3>
-                            <p className="mt-3 max-w-md text-sm text-desc">
-                                Our packaging team will review your details and get back to
-                                you with a custom quote shortly.
+                    {items.length > 0 && (
+                        <div className="mb-6 rounded-[14px] border border-slate-200 bg-white p-4 sm:p-5">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                <h3 className="text-sm font-bold text-title">
+                                    Products in Your Cart ({items.length})
+                                </h3>
+                                <Link
+                                    href="/cart"
+                                    className="text-xs font-semibold text-primary underline hover:opacity-80"
+                                >
+                                    Edit cart
+                                </Link>
+                            </div>
+                            <ul className="mt-3 flex flex-wrap gap-2">
+                                {items.map((item) => (
+                                    <li
+                                        key={item.slug}
+                                        className="rounded-full border border-slate-200 bg-[#f8f9fb] px-3 py-1.5 text-xs text-title"
+                                    >
+                                        {item.name} × {item.quantity}
+                                    </li>
+                                ))}
+                            </ul>
+                            <p className="mt-2.5 text-xs text-desc">
+                                These products will be included in your quote email.
                             </p>
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    setData(initialData);
-                                    setFile(null);
-                                    setSubmitted(false);
-                                }}
-                                className="mt-6 rounded-md bg-primary px-6 py-3 text-xs font-semibold text-white hover:opacity-90"
-                            >
-                                Submit Another Inquiry
-                            </button>
                         </div>
-                    ) : (
-                        <form onSubmit={handleSubmit} className="space-y-5">
+                    )}
+
+                    <form onSubmit={handleSubmit} className="space-y-5">
                             {/* Row 1: Name, Email, Phone */}
                             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                                 <input
@@ -330,15 +401,15 @@ export default function QuoteForm() {
                                     <div className="flex justify-start">
                                         <button
                                             type="submit"
-                                            className="h-[54px] w-full max-w-[390px] rounded-full bg-primary px-8 text-[15px] font-semibold uppercase tracking-wide text-white transition hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                                            disabled={submitting}
+                                            className="h-[54px] w-full max-w-[390px] rounded-full bg-primary px-8 text-[15px] font-semibold uppercase tracking-wide text-white transition hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                                         >
-                                            GET INQUIRY
+                                            {submitting ? "SENDING..." : "GET INQUIRY"}
                                         </button>
                                     </div>
                                 </div>
                             </div>
                         </form>
-                    )}
                 </div>
             </div>
         </section>
