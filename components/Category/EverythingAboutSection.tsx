@@ -47,13 +47,13 @@ const tocItems: TocItem[] = [
 ];
 
 const apparelBoxLinks = [
-    { label: "Personalized Tie Boxes", href: "/products/personalized-tie-boxes" },
-    { label: "Customized Lingerie Boxes", href: "/products/customized-lingerie-boxes" },
-    { label: "Custom T-shirt Packaging Boxes", href: "/products/custom-t-shirt-packaging-boxes" },
-    { label: "Premium Underwear Boxes", href: "/products/premium-underwear-boxes" },
-    { label: "Custom Clothing Boxes Wholesale", href: "/products/custom-clothing-boxes-wholesale" },
-    { label: "Custom Luxury Cufflink Boxes", href: "/products/custom-luxury-cufflink-boxes" },
-    { label: "Custom Clothing Subscription Boxes", href: "/products/custom-clothing-subscription-boxes" },
+    { label: "Personalized Tie Boxes", href: "/product/personalized-tie-boxes" },
+    { label: "Customized Lingerie Boxes", href: "/product/customized-lingerie-boxes" },
+    { label: "Custom T-shirt Packaging Boxes", href: "/product/custom-t-shirt-packaging-boxes" },
+    { label: "Premium Underwear Boxes", href: "/product/premium-underwear-boxes" },
+    { label: "Custom Clothing Boxes Wholesale", href: "/product/custom-clothing-boxes-wholesale" },
+    { label: "Custom Luxury Cufflink Boxes", href: "/product/custom-luxury-cufflink-boxes" },
+    { label: "Custom Clothing Subscription Boxes", href: "/product/custom-clothing-subscription-boxes" },
 ];
 
 export default function EverythingAboutSection() {
@@ -138,7 +138,7 @@ export default function EverythingAboutSection() {
                                 with these ambitious brands was never this easy. Because, BoxesGen
                                 is offering custom apparel boxes with logo. These{" "}
                                 <Link
-                                    href="/products/custom-packaging-boxes"
+                                    href="/product/custom-packaging-boxes"
                                     className="font-semibold text-RC_Green underline decoration-RC_Green/60 underline-offset-4 transition hover:text-prim_hovr"
                                 >
                                     industry-specific packaging boxes

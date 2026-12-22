@@ -41,7 +41,7 @@ const FeaturedProducts = () => {
                     {items.map((product) => (
                         <Link
                             key={product.slug}
-                            href={`/products/${product.slug}`}
+                            href={`/product/${product.slug}`}
                             className="group flex flex-col items-center"
                         >
                             {/* Rounded Square Image Container */}
