@@ -1,8 +1,7 @@
-
 "use client";
 
+import useEmblaCarousel from "embla-carousel-react";
 import { useRef } from "react";
-import Slider from "react-slick";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
 const brands = [
@@ -135,36 +134,9 @@ function BrandMark({
 }
 
 export default function TrustedBrands() {
-    const sliderRef = useRef<Slider | null>(null);
-
-    const settings = {
-        dots: true,
-        arrows: false,
-        infinite: true,
-        speed: 450,
-        slidesToShow: 7,
-        slidesToScroll: 1,
-        autoplay: false,
-        swipeToSlide: true,
-        draggable: true,
-        accessibility: true,
-        responsive: [
-            {
-                breakpoint: 1024,
-                settings: {
-                    slidesToShow: 4,
-                    slidesToScroll: 1,
-                },
-            },
-            {
-                breakpoint: 640,
-                settings: {
-                    slidesToShow: 2,
-                    slidesToScroll: 1,
-                },
-            },
-        ],
-    };
+    const [emblaRef, emblaApi] = useEmblaCarousel({
+        loop: true,
+    });
 
     return (
         <section className="py-8 sm:px-0 border-b border-slate-200">
@@ -172,32 +144,39 @@ export default function TrustedBrands() {
                 {/* Slick carousel */}
                 <div className="relative">
                     {/* Slider */}
-                    <div className="overflow-hidden ">
-                        <Slider ref={sliderRef} {...settings}>
-                            {brands.map((brand) => (
-                                <div key={brand.name} className="px-1">
-                                    <div className="flex h-[100px] flex-col items-center justify-center bg-white px-1.5 transition duration-300 sm:h-[110px]">
-                                        <BrandMark
-                                            type={brand.logo}
-                                            color={brand.color}
-                                        />
-
-                                        <span
-                                            className={`mt-1 whitespace-nowrap text-center leading-none text-slate-800 ${brand.style}`}
+                    <div className="overflow-hidden">
+                        <div ref={emblaRef} className="embla">
+                            <div className="embla__viewport overflow-hidden">
+                                <div className="embla__container flex">
+                                    {brands.map((brand) => (
+                                        <div
+                                            key={brand.name}
+                                            className="embla__slide px-1 shrink-0 w-full sm:w-[25%] lg:w-[14.28%]"
                                         >
-                                            {brand.name}
-                                        </span>
+                                            <div className="flex h-[100px] flex-col items-center justify-center bg-white px-1.5 transition duration-300 sm:h-[110px]">
+                                                <BrandMark
+                                                    type={brand.logo}
+                                                    color={brand.color}
+                                                />
 
-                                        <span
-                                            className="mt-1.5 text-center text-[7px] font-medium uppercase tracking-[0.15em]"
-                                            style={{ color: brand.color }}
-                                        >
-                                            {brand.subtitle}
-                                        </span>
-                                    </div>
+                                                <span
+                                                    className={`mt-1 whitespace-nowrap text-center leading-none text-slate-800 ${brand.style}`}
+                                                >
+                                                    {brand.name}
+                                                </span>
+
+                                                <span
+                                                    className="mt-1.5 text-center text-[7px] font-medium uppercase tracking-[0.15em]"
+                                                    style={{ color: brand.color }}
+                                                >
+                                                    {brand.subtitle}
+                                                </span>
+                                            </div>
+                                        </div>
+                                    ))}
                                 </div>
-                            ))}
-                        </Slider>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

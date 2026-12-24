@@ -1,7 +1,7 @@
 "use client";
 
-import Slider from "react-slick";
-import { useRef, useState } from "react";
+import useEmblaCarousel from "embla-carousel-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import Image from "next/image";
 import type { GalleryImage } from "@/data/Products";
@@ -29,20 +29,23 @@ export default function ProductGallery({
               ? images.map((src) => ({ src, alt: "" }))
               : fallbackImages.map((src) => ({ src, alt: "" }));
 
-    const sliderRef = useRef<Slider>(null);
+    const [emblaRef, emblaApi] = useEmblaCarousel({
+        loop: gallery.length > 1,
+    });
     const [activeIndex, setActiveIndex] = useState(0);
 
-    const goPrev = () => sliderRef.current?.slickPrev();
-    const goNext = () => sliderRef.current?.slickNext();
-    const goTo = (index: number) => sliderRef.current?.slickGoTo(index);
+    const goPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
+    const goNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
+    const goTo = useCallback((index: number) => emblaApi?.scrollTo(index), [emblaApi]);
 
-    const settings = {
-        dots: false,
-        arrows: false,
-        infinite: gallery.length > 1,
-        speed: 500,
-        beforeChange: (_: number, next: number) => setActiveIndex(next),
-    };
+    useEffect(() => {
+        if (!emblaApi) return;
+        const handler = (api: any) => setActiveIndex(api.selectedScrollSnap());
+        emblaApi.on("select", handler);
+        return () => {
+            emblaApi.off("select", handler);
+        };
+    }, [emblaApi]);
 
     return (
         <div
@@ -78,27 +81,30 @@ export default function ProductGallery({
                 ))}
             </div>
             <div className="relative md:w-4/5 z-1">
-                <Slider ref={sliderRef} {...settings}>
-                    {gallery.map((image, index) => (
-                        <div
-                            key={`${image.src}-${index}`}
-                            className="relative w-full aspect-square overflow-hidden rounded-lg bg-[#f5f5f5]"
-                        >
-                            <Image
-                                src={image.src}
-                                alt={image.alt || `feature ${index + 1}`}
-                                fill
-                                priority={index === 0}
-                                sizes="(max-width: 768px) 100vw, 40vw"
-                                className="object-cover"
-                            />
+                <div ref={emblaRef} className="embla">
+                    <div className="embla__viewport overflow-hidden">
+                        <div className="embla__container flex">
+                            {gallery.map((image, index) => (
+                                <div
+                                    key={`${image.src}-${index}`}
+                                    className="embla__slide relative min-w-full w-full aspect-square overflow-hidden rounded-lg bg-[#f5f5f5] shrink-0"
+                                >
+                                    <Image
+                                        src={image.src}
+                                        alt={image.alt || `feature ${index + 1}`}
+                                        fill
+                                        priority={index === 0}
+                                        sizes="(max-width: 768px) 100vw, 40vw"
+                                        className="object-cover"
+                                    />
+                                </div>
+                            ))}
                         </div>
-                    ))}
-                </Slider>
+                    </div>
+                </div>
 
                 {gallery.length > 1 && (
                     <>
-                        {/* Custom Buttons */}
                         <button
                             type="button"
                             onClick={goPrev}

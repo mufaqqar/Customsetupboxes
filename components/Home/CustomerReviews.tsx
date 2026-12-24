@@ -1,6 +1,6 @@
 "use client";
 
-import Slider from "react-slick";
+import useEmblaCarousel from "embla-carousel-react";
 import {
     FiAward,
     FiPackage,
@@ -9,7 +9,7 @@ import {
 } from "react-icons/fi";
 import { FaStar } from "react-icons/fa";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
-import { useRef } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 // Your content data
 const reviews = [
@@ -67,30 +67,22 @@ const stats = [
 ];
 
 export default function CustomerReviews() {
-    const sliderRef = useRef<Slider>(null);
+    const [emblaRef, emblaApi] = useEmblaCarousel({
+        loop: true,
+    });
+    const [activeIndex, setActiveIndex] = useState(0);
 
-    const goNext = () => sliderRef.current?.slickNext();
-    const goPrev = () => sliderRef.current?.slickPrev();
+    const goNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
+    const goPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
 
-    const settings = {
-        dots: false,
-        infinite: true,
-        speed: 500,
-        slidesToShow: 3,
-        slidesToScroll: 1,
-        autoplay: false,
-        arrows: false, // Disabled default arrows to use custom ones
-        responsive: [
-            {
-                breakpoint: 1024,
-                settings: { slidesToShow: 2, slidesToScroll: 1 },
-            },
-            {
-                breakpoint: 640,
-                settings: { slidesToShow: 1, slidesToScroll: 1 },
-            },
-        ],
-    };
+    useEffect(() => {
+        if (!emblaApi) return;
+        const handler = (api: any) => setActiveIndex(api.selectedScrollSnap());
+        emblaApi.on("select", handler);
+        return () => {
+            emblaApi.off("select", handler);
+        };
+    }, [emblaApi]);
 
     return (
         <section className="w-full bg-[#fcfcfc] py-16">
@@ -130,52 +122,59 @@ export default function CustomerReviews() {
 
                 {/* REVIEW CAROUSEL */}
                 <div className="relative pb-12">
-                    <Slider ref={sliderRef} {...settings}>
-                        {reviews.map((review) => (
-                            <div key={review.company} className="px-3">
-                                <article className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col h-full min-h-[280px]">
-                                    {/* Top Row: Stars & Verified */}
-                                    <div className="flex items-center justify-between mb-4">
-                                        <div className="flex items-center gap-1 text-[#00b67a]">
-                                            {Array.from({ length: 5 }).map((_, i) => (
-                                                <FaStar key={i} size={14} />
-                                            ))}
-                                        </div>
-                                        <div className="flex items-center gap-1 text-[#00b67a] text-xs font-medium">
-                                            <FiCheckCircle size={14} />
-                                            Verified buyer
-                                        </div>
-                                    </div>
+                    <div ref={emblaRef} className="embla">
+                        <div className="embla__viewport overflow-hidden">
+                            <div className="embla__container flex">
+                                {reviews.map((review) => (
+                                    <div
+                                        key={review.company}
+                                        className="embla__slide min-w-full px-3 shrink-0"
+                                    >
+                                        <article className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col h-full min-h-[280px]">
+                                            {/* Top Row: Stars & Verified */}
+                                            <div className="flex items-center justify-between mb-4">
+                                                <div className="flex items-center gap-1 text-[#00b67a]">
+                                                    {Array.from({ length: 5 }).map((_, i) => (
+                                                        <FaStar key={i} size={14} />
+                                                    ))}
+                                                </div>
+                                                <div className="flex items-center gap-1 text-[#00b67a] text-xs font-medium">
+                                                    <FiCheckCircle size={14} />
+                                                    Verified buyer
+                                                </div>
+                                            </div>
 
-                                    {/* Review Text */}
-                                    <p className="text-sm text-desc leading-relaxed flex-grow mb-6">
-                                        {review.review}
-                                    </p>
-
-                                    {/* Reviewer Info */}
-                                    <div className="flex items-center gap-3 mt-auto">
-                                        <div
-                                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
-                                            style={{ backgroundColor: review.color }}
-                                        >
-                                            {review.initials}
-                                        </div>
-                                        <div>
-                                            <h3 className="text-sm font-bold text-primary">
-                                                {review.reviewer}
-                                            </h3>
-                                            <p className="text-xs text-desc">
-                                                {review.subtitle} • {review.company}
+                                            {/* Review Text */}
+                                            <p className="text-sm text-desc leading-relaxed flex-grow mb-6">
+                                                {review.review}
                                             </p>
-                                        </div>
+
+                                            {/* Reviewer Info */}
+                                            <div className="flex items-center gap-3 mt-auto">
+                                                <div
+                                                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
+                                                    style={{ backgroundColor: review.color }}
+                                                >
+                                                    {review.initials}
+                                                </div>
+                                                <div>
+                                                    <h3 className="text-sm font-bold text-primary">
+                                                        {review.reviewer}
+                                                    </h3>
+                                                    <p className="text-xs text-desc">
+                                                        {review.subtitle} • {review.company}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </article>
                                     </div>
-                                </article>
+                                ))}
                             </div>
-                        ))}
-                    </Slider>
+                        </div>
+                    </div>
 
                     {/* Custom Navigation Buttons (Bottom Center) */}
-                    <div className="absolute bottom-0 left-0 right-0 flex items-center justify-center gap-4">
+                    <div className="absolute bottom-0 left-0 right-0 flex items-center justify-center gap-4 z-10">
                         <button
                             onClick={goPrev}
                             className="flex h-8 w-8 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-500 hover:bg-gray-50 hover:text-primary transition-colors duration-200"

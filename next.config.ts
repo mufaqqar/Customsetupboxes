@@ -45,9 +45,9 @@ function wordpressImagePatterns(): RemotePattern[] {
     pathname: "/**",
   });
     // Allow flag images from FlagCDN (used in the header region switcher).
-  patterns.set("flowing-skyblue-toad-59.hostingersite.com", {
+  patterns.set("https://flowing-skyblue-toad-59.hostingersite.com", {
     protocol: "https",
-    hostname: "hostingersite.com",
+    hostname: "flowing-skyblue-toad-59.hostingersite.com",
     pathname: "/**",
   });
 

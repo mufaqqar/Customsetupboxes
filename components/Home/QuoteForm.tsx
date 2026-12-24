@@ -58,7 +58,15 @@ function readFileAsBase64(file: File): Promise<string> {
     });
 }
 
-export default function QuoteForm() {
+export default function QuoteForm({
+    open = true,
+    onClose,
+}: {
+    open?: boolean;
+    onClose?: () => void;
+}) {
+    if (!open) return null;
+
     const router = useRouter();
     const { items, clearCart } = useCart();
     const [data, setData] = useState<FormData>(initialData);
@@ -161,7 +169,17 @@ export default function QuoteForm() {
         <section className="w-full bg-white py-12 px-4 sm:px-6 lg:px-8">
             <div className="mx-auto w-full max-w-[1320px]">
                 {/* Header */}
-                <div className="mb-8 text-center">
+                <div className="relative mb-8 text-center">
+                    {onClose && (
+                        <button
+                            type="button"
+                            onClick={onClose}
+                            className="absolute right-4 top-4 rounded-full bg-slate-100 p-2 text-slate-600 hover:bg-slate-200 transition"
+                            aria-label="Close quote form"
+                        >
+                            <span className="text-[18px] leading-none">&times;</span>
+                        </button>
+                    )}
                     <h2 className="text-[32px] font-bold leading-tight text-title sm:text-[38px]">
                         Get Custom Quote
                     </h2>

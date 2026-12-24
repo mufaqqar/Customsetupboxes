@@ -25,29 +25,20 @@ body {
   color: var(--desc);
 }
 
-/* Scrollbar styling */
-.scrollDiv::-webkit-scrollbar,
-.quote-wrapper::-webkit-scrollbar {
-  width: 8px;
-  height: 2px;
+.scrollDiv::-webkit-scrollbar {
+  width: 6px;
 }
 
-.scrollDiv::-webkit-scrollbar-track,
-.quote-wrapper::-webkit-scrollbar-track {
-  background: var(--primary);
+.scrollDiv::-webkit-scrollbar-track {
+  background: #e2e6ea;
   border-radius: 10px;
 }
 
-.scrollDiv::-webkit-scrollbar-thumb,
-.quote-wrapper::-webkit-scrollbar-thumb {
-  background: var(--secondary);
+.scrollDiv::-webkit-scrollbar-thumb {
+  background: var(--RC_Green, #0b6623);
+  border-radius: 10px;
 }
 
-.scrollDiv::-webkit-scrollbar-thumb:hover,
-.quote-wrapper::-webkit-scrollbar-thumb:hover {
-  background: var(--secondary);
-  /* darker on hover */
-}
 
 .scrollContent h2 {
   @apply md:text-[32px] md:leading-none text-2xl font-extrabold text-primary mb-4;
@@ -80,24 +71,6 @@ body {
 
 .scrollContent a {
   @apply text-primary hover:underline;
-}
-
-.CatSlider .slick-dots li button:before {
-  content: " ";
-  opacity: 1;
-  background-color: var(--RC_border);
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  position: absolute;
-  top: 30;
-  left: 0;
-  border: 1px solid transparent;
-}
-
-.CatSlider .slick-dots li.slick-active button:before {
-  opacity: 1;
-  border: 1px solid var(--primary)
 }
 
 .spec-table {

@@ -9,6 +9,13 @@ import TrustedBrands from "@/components/Home/TrustedBrands";
 import { notFound } from "next/navigation";
 import { getProduct, getProducts } from "@/lib/wordpress";
 import { absoluteUrl, siteConfig } from "@/lib/site";
+import BoxStyles from "@/components/Product/BoxStyles";
+import ScrollContent from "@/components/Home/ScrollContent";
+import OurProcess from "@/components/Category/OurProcess";
+import CapabilitiesAndFaqSection from "@/components/Category/CapabilitiesAndFaqSection";
+import CustomerReviews from "@/components/Home/CustomerReviews";
+import BrandCtaBanner from "@/components/Category/BrandCtaBanner";
+import QuoteForm from "@/components/Product/QuoteForm";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -115,12 +122,15 @@ export default async function ProductPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
       />
       <ProBanner data={product} />
-      <Feature />
-      <ProTabs />
-      <RelatedPRoducts slug={slug} />
-      <PackagingSteps />
       <TrustedBrands />
-      <CTA />
+      <ProTabs />
+      <BoxStyles />
+      <ScrollContent />
+      <OurProcess />
+      <CapabilitiesAndFaqSection />
+      <CustomerReviews />
+      <RelatedPRoducts slug={slug} />
+      <BrandCtaBanner />    
     </main>
   );
 }
