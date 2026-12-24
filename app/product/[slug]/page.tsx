@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import Feature from "@/components/Product/Feature";
 import ProBanner from "@/components/Product/ProBanner";
 import ProTabs from "@/components/Product/ProTabs";
 import RelatedPRoducts from "@/components/Product/RelatedPRoducts";
-import CTA from "@/components/Home/CTA";
-import PackagingSteps from "@/components/Home/PackagingSteps";
 import TrustedBrands from "@/components/Home/TrustedBrands";
 import { notFound } from "next/navigation";
 import { getProduct, getProducts } from "@/lib/wordpress";
@@ -15,7 +12,6 @@ import OurProcess from "@/components/Category/OurProcess";
 import CapabilitiesAndFaqSection from "@/components/Category/CapabilitiesAndFaqSection";
 import CustomerReviews from "@/components/Home/CustomerReviews";
 import BrandCtaBanner from "@/components/Category/BrandCtaBanner";
-import QuoteForm from "@/components/Product/QuoteForm";
 
 type Props = {
   params: Promise<{ slug: string }>;

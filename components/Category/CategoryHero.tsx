@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { FiChevronRight, FiArrowRight, FiCheck } from "react-icons/fi";
 import { FaHome, FaLeaf, FaGem, FaTruck, FaHeadset } from "react-icons/fa";

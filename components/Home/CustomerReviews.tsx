@@ -9,7 +9,7 @@ import {
 } from "react-icons/fi";
 import { FaStar } from "react-icons/fa";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback } from "react";
 
 // Your content data
 const reviews = [
@@ -70,19 +70,9 @@ export default function CustomerReviews() {
     const [emblaRef, emblaApi] = useEmblaCarousel({
         loop: true,
     });
-    const [activeIndex, setActiveIndex] = useState(0);
 
     const goNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
     const goPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
-
-    useEffect(() => {
-        if (!emblaApi) return;
-        const handler = (api: any) => setActiveIndex(api.selectedScrollSnap());
-        emblaApi.on("select", handler);
-        return () => {
-            emblaApi.off("select", handler);
-        };
-    }, [emblaApi]);
 
     return (
         <section className="w-full bg-[#fcfcfc] py-16">

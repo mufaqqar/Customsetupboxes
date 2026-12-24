@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
     FaArrowLeft,
@@ -11,12 +12,12 @@ import {
     FaPlus,
 } from "react-icons/fa";
 import { FiSearch, FiHome } from "react-icons/fi";
-import { MdOutlineCloudUpload, MdOutlineEmail } from "react-icons/md";
+import { MdOutlineEmail } from "react-icons/md";
 import { HiOutlineCube, HiOutlineTruck } from "react-icons/hi";
 import { LuTimer } from "react-icons/lu";
 import { useCart } from "../Cart/CartProvider";
-import QuoteForm from "@/components/Home/QuoteForm";
 import type { Product } from "@/data/Products";
+import QuoteForm from "./QuoteForm";
 
 const ProBanner = ({ data }: { data: Product }) => {
     const { addItem } = useCart();
@@ -29,11 +30,31 @@ const ProBanner = ({ data }: { data: Product }) => {
     const unitPrice = 0.30;
     const originalPrice = 0.50;
 
+    // Lock scroll & close on Escape when modal is open
+    useEffect(() => {
+        if (!quoteOpen) return;
+
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "Escape") setQuoteOpen(false);
+        };
+
+        document.addEventListener("keydown", handleKeyDown);
+        document.body.style.overflow = "hidden";
+
+        return () => {
+            document.removeEventListener("keydown", handleKeyDown);
+            document.body.style.overflow = "";
+        };
+    }, [quoteOpen]);
+
     function handleAddToCart() {
         addItem({
-            ...data,
-            quantity,
-        } as any);
+            slug: data.slug,
+            name: data.name,
+            image: data.image,
+            startingPrice: data.startingPrice,
+            category: data.category,
+        });
         setAdded(true);
         window.setTimeout(() => setAdded(false), 2500);
     }
@@ -46,15 +67,15 @@ const ProBanner = ({ data }: { data: Product }) => {
         data.gallery && data.gallery.length > 0
             ? data.gallery
             : [
-                "/images/gallery/1.jpg",
-                "/images/gallery/2.jpg",
-                "/images/gallery/3.jpg",
-                "/images/gallery/4.jpg",
-                "/images/gallery/5.jpg",
-                "/images/gallery/6.jpg",
-                "/images/gallery/7.jpg",
-                "/images/gallery/8.jpg",
-            ];
+                  "/images/gallery/1.jpg",
+                  "/images/gallery/2.jpg",
+                  "/images/gallery/3.jpg",
+                  "/images/gallery/4.jpg",
+                  "/images/gallery/5.jpg",
+                  "/images/gallery/6.jpg",
+                  "/images/gallery/7.jpg",
+                  "/images/gallery/8.jpg",
+              ];
 
     return (
         <section className="pt-6 pb-12 text-primary">
@@ -108,10 +129,11 @@ const ProBanner = ({ data }: { data: Product }) => {
                                         key={idx}
                                         type="button"
                                         onClick={() => setActiveImage(idx)}
-                                        className={`relative flex-shrink-0 w-[120px] h-[88px] rounded-xl overflow-hidden bg-primary/5 border-2 transition ${activeImage === idx
+                                        className={`relative flex-shrink-0 w-[120px] h-[88px] rounded-xl overflow-hidden bg-primary/5 border-2 transition ${
+                                            activeImage === idx
                                                 ? "border-RC_Green"
                                                 : "border-transparent hover:border-RC_border"
-                                            }`}
+                                        }`}
                                     >
                                         <img
                                             src={img}
@@ -260,15 +282,26 @@ const ProBanner = ({ data }: { data: Product }) => {
                             </button>
                         </div>
 
-                        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-8">
-                            
-                            <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-                                <QuoteForm
-                                    open={quoteOpen}
-                                    onClose={() => setQuoteOpen(false)}
-                                />
+                        {/* Quote Modal */}
+                        {quoteOpen && (
+                            <div
+                                className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-black/50 backdrop-blur-sm"
+                                onClick={() => setQuoteOpen(false)}
+                                role="dialog"
+                                aria-modal="true"
+                                aria-label="Get a custom quote"
+                            >
+                                <div
+                                    className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[14px]"
+                                    onClick={(e) => e.stopPropagation()}
+                                >
+                                    <QuoteForm
+                                        productName={data.name}
+                                        onClose={() => setQuoteOpen(false)}
+                                    />
+                                </div>
                             </div>
-                        </div>
+                        )}
 
                         <p className="text-center text-[13px] text-desc mt-3">
                             Need a custom size, design or finish? Request

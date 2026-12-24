@@ -65,8 +65,6 @@ export default function QuoteForm({
     open?: boolean;
     onClose?: () => void;
 }) {
-    if (!open) return null;
-
     const router = useRouter();
     const { items, clearCart } = useCart();
     const [data, setData] = useState<FormData>(initialData);
@@ -74,6 +72,8 @@ export default function QuoteForm({
     const [error, setError] = useState("");
     const [submitting, setSubmitting] = useState(false);
     const fileRef = useRef<HTMLInputElement>(null);
+
+    if (!open) return null;
 
     function update(name: keyof FormData, value: string) {
         setData((current) => ({ ...current, [name]: value }));

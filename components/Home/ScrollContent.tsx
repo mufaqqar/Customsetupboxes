@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Image from "next/image";
 
 const ScrollContent = () => {
     return (
@@ -16,11 +16,13 @@ const ScrollContent = () => {
                 {/* Main 2-Column Layout */}
                 <div className="flex md:flex-row flex-col gap-8 lg:gap-12 items-start">
                     {/* LEFT: Tall Rounded Image */}
-                    <div className="md:w-2/5 w-full rounded-2xl overflow-hidden bg-primary/5 aspect-[4/4.6] border border-[#e2e6ea]">
-                        <img
+                    <div className="relative md:w-2/5 w-full rounded-2xl overflow-hidden bg-primary/5 aspect-[4/4.6] border border-[#e2e6ea]">
+                        <Image
                             src="/images/p2.jpg"
                             alt="Custom Kraft Soap Boxes for Your Brand"
-                            className="w-full h-full object-cover"
+                            fill
+                            sizes="(max-width: 768px) 100vw, 40vw"
+                            className="object-cover"
                         />
                     </div>
 

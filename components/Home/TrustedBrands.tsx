@@ -1,8 +1,6 @@
 "use client";
 
 import useEmblaCarousel from "embla-carousel-react";
-import { useRef } from "react";
-import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
 const brands = [
     {
@@ -134,7 +132,7 @@ function BrandMark({
 }
 
 export default function TrustedBrands() {
-    const [emblaRef, emblaApi] = useEmblaCarousel({
+    const [emblaRef] = useEmblaCarousel({
         loop: true,
     });
 

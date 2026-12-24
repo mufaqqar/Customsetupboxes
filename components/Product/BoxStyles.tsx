@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 
 const boxStyles = [
@@ -63,10 +64,12 @@ const BoxStyles = () => {
                         >
                             {/* Image Area */}
                             <div className="relative w-full aspect-[4/3.2] bg-primary/5 overflow-hidden">
-                                <img
+                                <Image
                                     src={style.image}
                                     alt={style.title}
-                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                    fill
+                                    sizes="(max-width: 768px) 100vw, 25vw"
+                                    className="object-cover group-hover:scale-105 transition-transform duration-300"
                                 />
                             </div>
 

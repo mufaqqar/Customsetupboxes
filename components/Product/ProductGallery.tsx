@@ -1,7 +1,8 @@
 "use client";
 
 import useEmblaCarousel from "embla-carousel-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import type { EmblaCarouselType } from "embla-carousel";
+import { useCallback, useEffect, useState } from "react";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import Image from "next/image";
 import type { GalleryImage } from "@/data/Products";
@@ -40,7 +41,7 @@ export default function ProductGallery({
 
     useEffect(() => {
         if (!emblaApi) return;
-        const handler = (api: any) => setActiveIndex(api.selectedScrollSnap());
+        const handler = (api: EmblaCarouselType) => setActiveIndex(api.selectedScrollSnap());
         emblaApi.on("select", handler);
         return () => {
             emblaApi.off("select", handler);
